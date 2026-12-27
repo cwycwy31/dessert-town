@@ -16,6 +16,17 @@ const {chromium}=require('playwright'),{pathToFileURL}=require('url'),path=requi
   await p.goto(pathToFileURL(path.resolve(process.argv[2]||'work/play/index.html')).href);
   const tap=q=>p.tap(q),town=()=>p.waitForFunction(()=>view==='town'&&tab===0&&$('greenway')?.width===2200);
   await town();
+  const atlas=await p.evaluate(async()=>{
+   const facades=[...document.querySelectorAll('#frontages .shopPlot [data-frame]')];
+   const url=getComputedStyle(facades[0],':before').backgroundImage;
+   const sheet=new Image();sheet.src=url.slice(5,-2);
+   await sheet.decode();
+   return [facades.map(f=>+f.dataset.frame),sheet.naturalWidth,sheet.naturalHeight,
+    marketFrames.every(([x,y,w,h])=>x>=0&&y>=0&&x+w<=sheet.naturalWidth&&y+h<=sheet.naturalHeight)]
+  });
+  assert.deepEqual(atlas,[[5,1,2,3,4],1254,1254,true]);
+  assert.equal(await p.locator('.seedBed .soil').count(),4);
+  assert.equal(await p.locator('.seedBed img').count(),0);
   assert(await p.evaluate(()=>$('walkMusic').paused&&$('bgMusic').paused));
   await tap('[data-do=house-0]');
   await p.waitForFunction(()=>$('walkMusic').currentTime>.04&&!$('walkMusic').paused&&window.played.length>0);

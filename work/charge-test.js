@@ -52,15 +52,23 @@ console.log('PASS charge boundaries, overflow, area, special creation and 256 sk
    const pads=[...document.querySelectorAll('.tank')];
    const bar=box('#meters'),hero=box('#helper .baker'),dock=box('.worktop'),board=box('#board');
    const hot=sel=>{const b=box(sel);return document.elementFromPoint(b.left+b.width/2,b.top+b.height/2)?.closest(sel)};
-   return [board.bottom<bar.top,board.bottom<hero.top,hero.right<=bar.left,hero.bottom<dock.top,bar.bottom<=dock.top,
-    box('.partnerLine').bottom<=bar.top,dock.bottom<=innerHeight,box('.hud').bottom<board.top,
+   return [board.bottom<bar.top,board.bottom<hero.top,Math.abs(hero.left+hero.right-board.left-board.right)<1,
+    pads[1].getBoundingClientRect().right<=hero.left,pads[2].getBoundingClientRect().left>=hero.right,hero.bottom<dock.top,bar.bottom<=dock.top,
+    box('.partnerLine').top>=bar.bottom,box('.partnerLine').bottom<=dock.top+.5,dock.bottom<=innerHeight,box('.hud').bottom<board.top,
     Math.abs(box('.sugar').width*328/408-board.width)<.2,
     Math.abs(box('.sugar').left+box('.sugar').width*40/408-board.left)<.2,
-    ['#oven','#recipe','#hint','#helper','#pause','[data-tool="jar"]'].every(hot),$('streak').hidden,
+    ['#oven','#recipe','#hint','#helper','#pause',...['row','plus','paint','jar'].map(id=>'[data-tool="'+id+'"]')].every(hot),$('streak').hidden,
     pads.length===4&&pads.every(el=>{const r=el.getBoundingClientRect();return r.height>=38&&document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)?.closest('.tank')===el})]
   });assert(check.every(Boolean),width+'x'+height+' '+check);
  }
  await p.setViewportSize({width:390,height:844});
+ const plus=p.locator('[data-tool=plus]');
+ await p.evaluate(()=>{state.heat=50;updateHud()});
+ const initial=await p.evaluate(()=>[state.moves,state.heat]);
+ await plus.hover();await p.mouse.down();await p.waitForSelector('#toolTip:not([hidden])',{timeout:1500});
+ assert.match(await p.innerText('#toolTip'),/增加 3 步/);
+ await p.mouse.up();assert.deepEqual(await p.evaluate(()=>[state.moves,state.heat]),initial);
+ await plus.tap();assert.equal(await p.evaluate(()=>state.moves),initial[0]+3);
  await p.evaluate(()=>{progress.reduce=true;startLevel(0)});
  await p.tap('[data-jar=blueberry]');
  assert.equal(await p.locator('.flavorRule').count(),4);

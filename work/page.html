@@ -50,11 +50,29 @@
    <nav id="townNav"></nav>
  </section>
  <section id="game" class="screen">
-  <header><button class="round" data-go="map" aria-label="返回关卡"><svg><use href="#back"/></svg></button><h2 id="levelTitle"></h2><button id="pause" class="round" aria-label="暂停"><svg><use href="#pauseIcon"/></svg></button></header>
+  <svg class="awning" viewBox="0 0 390 30" preserveAspectRatio="none" aria-hidden="true">
+   <defs>
+    <pattern id="valance" x="0" y="0" width="86.6667" height="30" patternUnits="userSpaceOnUse">
+     <path fill="#fff3d6" d="M0 0h43.34v13a21.67 14 0 0 1-43.34 0Z"/>
+     <path fill="#ed8377" d="M43.33 0h43.34v13a21.67 14 0 0 1-43.34 0Z"/>
+     <path fill="none" stroke="#964131" stroke-opacity=".16" stroke-width="1.5" stroke-dasharray="2 3" d="M2 11C4 26 39 26 41 11M46 11C48 26 82 26 84 11"/>
+    </pattern>
+   </defs>
+   <path fill="url(#valance)" d="M0 0h390v30H0z"/>
+  </svg>
+  <header>
+   <button class="round" data-go="map" aria-label="返回关卡"><svg><use href="#back"/></svg></button>
+   <h2 id="levelTitle"></h2>
+   <button id="recipe" class="round" aria-label="查看合成图鉴" title="合成图鉴"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/><path d="m5 9 4 1m6 0 4-1"/></svg></button>
+   <button id="pause" class="round" aria-label="暂停"><svg><use href="#pauseIcon"/></svg></button>
+  </header>
   <div class="hud">
-    <div class="stat"><small id="unit">剩余步数</small><b id="moves"></b></div>
-    <div class="stat order" id="targets"></div>
-    <div class="stat"><small>得分</small><b id="score"></b></div>
+    <div class="stat tally">
+     <div class="points"><svg aria-hidden="true"><use href="#star"/></svg><small class="readOnly">得分</small><b id="score"></b></div>
+     <button id="oven" aria-label="热力说明" title="热力与道具"><svg><use href="#flame"/></svg><span id="heat"></span><i><b id="heatBar"></b></i></button>
+    </div>
+    <div class="stat order" id="targets" aria-label="本关目标"></div>
+    <div class="stat counter"><small id="unit">剩余步数</small><b id="moves"></b></div>
   </div>
   <div class="board-wrap">
     <div id="board" class="board" aria-label="八行八列甜点棋盘"><div id="slots" class="slots"></div><div id="piecesLayer" class="piecesLayer"></div><div id="overlays"></div><div id="fx" aria-hidden="true"></div></div>
@@ -62,6 +80,7 @@
   <section id="partner" aria-label="伙伴合击">
    <div id="helperAura"></div>
    <button id="helper" aria-label="和伙伴打招呼"></button>
+   <div id="toolTip" role="status" hidden></div>
    <div class="partnerLine">
     <div id="combo" aria-live="polite"></div>
     <div id="streak" hidden><small>连消</small><b></b></div>
@@ -69,17 +88,13 @@
    <div id="meters" aria-label="四色伙伴技能"></div>
   </section>
   <section class="worktop" aria-label="道具和热力">
-   <div class="tool-strip">
-    <button id="oven" aria-label="热力说明"><svg><use href="#flame"/></svg>热力<i><b id="heatBar"></b></i><span id="heat"></span></button>
-    <button id="recipe" aria-label="查看合成图鉴"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>合成图鉴</button>
-   </div>
   <button id="skipEncore" class="chip" hidden>跳过庆祝 ›</button>
   <div class="tool-dock" aria-label="道具栏">
-   <button id="hint"><i><svg><use href="#bulb"/></svg></i>提示</button>
-   <button data-tool="row"><i></i>清一行</button>
+   <button id="hint" aria-label="提示" title="提示"><i><svg><use href="#bulb"/></svg></i><span>提示</span></button>
+   <button data-tool="row"><i></i><span>清一行</span></button>
    <button data-tool="plus"><i></i><span id="more">加三步</span></button>
    <button data-tool="paint"><i></i><span id="paintText">变目标</span></button>
-   <button data-tool="jar"><i></i>消同色</button>
+   <button data-tool="jar"><i></i><span>消同色</span></button>
   </div>
   </section>
  </section>

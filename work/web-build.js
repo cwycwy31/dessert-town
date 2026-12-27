@@ -4,16 +4,16 @@ const out=path.resolve('docs');
 fs.mkdirSync(out,{recursive:true});
 const raw=fs.readFileSync('work/play/index.html','utf8');
 const sprites=require('./sprites.json');
-const large={atlas:'map',roads:'roads',patisserie:'patisserie',village:'village'};
+const large={atlas:'map',roads:'roads',patisserie:'patisserie',village:'village',market:'market'};
 const sizes={berry:128,mint:128,lemon:128,blueberry:128,candy:128,cookie:128,street:360,home:800,order:560,top:680,side:48,bar:460,tool0:110,tool1:110,tool2:110,tool3:110,cake1:180,cake2:180,cake3:180};
 const loader=`<style>
-#gameBoot{position:fixed;inset:0;z-index:2147483646;background:radial-gradient(ellipse at 50% 42%,#fff9df,#f8edd8 60%,#dfe9d0);display:flex;flex-direction:column;justify-content:center;align-items:center;color:#80391e;font:600 15px system-ui;text-align:center}
-#gameBoot strong{font:900 38px system-ui;color:#ae392a;text-shadow:0 3px #fff8da}
+#gameBoot{position:fixed;inset:0;z-index:2147483646;background:#fff6dd;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#80391e;font:600 15px system-ui;text-align:center}
+#gameBoot strong{font:900 38px system-ui;color:#ae392a;letter-spacing:2px}
 #gameBoot p{margin:14px 0;line-height:1.55;padding:0 22px}
-#gameBoot i{font-style:normal;font-size:58px;animation:popBerry .64s ease-in-out alternate infinite}
+#gameBoot i{width:48px;height:4px;background:#d7473e;border-radius:3px;animation:popBerry 1s ease-in-out infinite}
 #gameBoot a{color:#fff;background:#c04a18;padding:10px 30px;border-radius:36px;text-decoration:none}
 @keyframes popBerry{to{transform:translateY(-9px) rotate(9deg)}}@media(prefers-reduced-motion:reduce){#gameBoot i{animation:none}}
-</style></head><body><div id="gameBoot" role="status"><i>🍓</i><strong>甜点小镇</strong><p id="bootLine">正在打开小镇…</p><a id="bootRetry" hidden href="./?play=6">重新加载</a><noscript>请用支持 JavaScript 的浏览器打开</noscript></div>
+</style></head><body><div id="gameBoot" role="status"><strong>甜点小镇</strong><i></i><p id="bootLine">正在打开小镇…</p><a id="bootRetry" hidden href="./?play=6">重新加载</a><noscript>请用支持 JavaScript 的浏览器打开</noscript></div>
 <script>
 (function(){
  var box=document.getElementById("gameBoot"),tip=document.getElementById("bootLine"),retry=document.getElementById("bootRetry");

@@ -9,12 +9,12 @@ function questText(q){
  const missing=P.recipes[i].filter(k=>!p.stock[k]).map(k=>supplies[k]).join('、');
  const replay=!!p.stars[level],play=replay?'重玩第 '+level+' 关提星':'通过第 '+level+' 关';
  switch(action){
-  case 'star':return [j?'开设'+shopName:'赚第一颗星，修好小屋',j?'还差 '+(cost-stars)+' 星，开店可卖'+cake:play+'，开店卖草莓纸杯糕。',replay?'去提星':'去闯关'];
+  case 'star':return [j?'开设'+shopName:'修好草莓小屋',j?'还差 '+(cost-stars)+' 星，开店可卖'+cake:play+'赚星星，开店卖纸杯糕',replay?'去提星':'去闯关'];
   case 'previous':return ['先开设'+shops[j-1],'相邻摊位开张后才能继续。','去看看'];
   case 'open':return ['开设'+shopName,'用 '+cost+' 颗星开店，解锁'+cake+'。','去开店'];
   case 'select':return ['换回'+cake,who+'在等这份甜点。其他库存会保留。','换招牌'];
   case 'bake':return ['做一份'+cake,who+'来下单啦，食材已备好。','去烘焙'];
-  case 'sell':return ['把甜点交给'+who,'点交单或顾客气泡，收取 '+price+' 金币。','去交单'];
+  case 'sell':return ['把甜点交给'+who,cake+'已装盒，交单收 '+price+' 金币','去交单'];
   case 'close':return ['已交单，收银打烊','结算后可领「'+giftName(j)+'」。','去结算'];
   case 'gift':return [shopName+'开张礼',giftName(j)+' · 三消时免费用','领取'];
   case 'full':return ['今天已满客','先打烊，明天再招待'+who+'。','去打烊'];
@@ -47,7 +47,7 @@ function renderQuest(){
  bar.dataset.step=key;
  bar.innerHTML='<button class="logPage" data-do="journal" aria-label="查看开店手记和后续奖励">'+
   (a==='gift'?giftArt(j):dessertArt(q.i,41))+'<span><small>'+tag+'  ›</small><b>'+title+'</b><em>'+line+'</em></span></button>'+
-  '<button id="routeGo" data-do="'+(isTill?'finish':here?'journal':'route')+'" class="'+(here?'subtle':'')+'">'+(here?'步骤':label)+'</button>';
+  '<button id="routeGo" data-do="'+(isTill?'finish':here?'journal':'route')+'" class="'+(here||target===$('start')?'subtle':'')+'">'+(here?'步骤':label)+'</button>';
  const next=currentTarget(q);
  next?.classList.add('nextAction');
  if(old&&old!==key&&!lowMotion.matches)bar.animate([{translate:'0 -6px',opacity:.6},{translate:'0 0',opacity:1}],{duration:240});

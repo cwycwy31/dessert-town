@@ -79,7 +79,7 @@ $('town').addEventListener('click',e=>{
   if(shop&&!p.built[shop-1])return changeShop(shop-1);
   const left=P.costs[shop][p.built[shop]]-P.free(p);
   if(!P.upgrade(p,shop)){toast('还需 '+left+' 颗星，去闯关或提升星级');return}
-  order=shop*2+p.built[shop]-1;M.select(p,shop,order);deskOpen=true;save();drawTown();recenter(true);shopEffect(shop,'开业啦');celebrate();counterCue('coins');toast('解锁了'+dishes[order]);return;
+  order=shop*2+p.built[shop]-1;M.select(p,shop,order);deskOpen=true;save();drawTown();recenter(true);shopEffect(shop,dishes[order]+'上架');celebrate();counterCue('coins');return;
  }
  if(a==='buy'){
   if(!M.buy(p,k)){toast('金币不够，完成订单或闯关赚金币');return}

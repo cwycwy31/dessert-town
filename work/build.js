@@ -4,7 +4,7 @@ const gameCore=read('oven.js').replace("require('./boosts')",()=>"("+read('boost
 const music='data:audio/wav;base64,'+fs.readFileSync('work/cafe.wav').toString('base64');
 art.atlas='data:image/webp;base64,'+fs.readFileSync('work/map.webp').toString('base64');
 art.village='data:image/webp;base64,'+fs.readFileSync('work/village.webp').toString('base64');
-for(const id of ['roads','patisserie'])art[id]='data:image/webp;base64,'+fs.readFileSync('work/'+id+'.webp').toString('base64');
+for(const id of ['roads','patisserie','market'])art[id]='data:image/webp;base64,'+fs.readFileSync('work/'+id+'.webp').toString('base64');
 const stories=JSON.parse(read('stories.json'));
 const candy=['berry','lemon','mint','blueberry','candy','cookie'];
 const vars=Object.entries(art).filter(([k])=>!candy.includes(k)&&k!=='home').map(([k,url])=>'--'+k+':url("'+url+'");').join('\n');

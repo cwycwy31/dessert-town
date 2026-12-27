@@ -3,9 +3,6 @@
 // remain independent, depth-sorted objects during camera moves.
 const M=P.market;
 const plots=[[-86,78,131],[107,88,110],[-104,-79,106],[102,-85,101],[-6,-192,122]];
-function miniature(id,size){
- return id<6?paintedHouse(id,size):paintedProp(id,size)
-}
 const parcSize=1100;
 let parkMap=null;
 const waterline=x=>183+14*Math.sin(x/86+.45)+x*.105;
@@ -32,8 +29,8 @@ function boothModels(){
    if(level===2&&!p.market.seats[j])yard+=atGround(x+(j%2===0?-43:43),y+2,15,20);
    for(let t=0;t<p.market.seats[j];t++)yard+=atGround(x+(x>0?1:-1)*(t?29:53),y+(t?47:23),14,31,'patio');
   }
-  if(old)yard+=atGround(x+38,y+13,7,p.market.trial===1?55:39,'starterCart');
-  const size=w*(level===2?1.02:old?.94:open?.94:.84);
+  if(old)yard+=atGround(x+45,y+14,7,p.market.trial===1?54:42,'starterCart');
+  const size=w*(level===2?1:old?.83:open?.9:.81);
   return yard+'<button type="button" data-do="house-'+j+'" class="shopPlot paint'+s+(open?' trading':' closed')+(j===shop&&deskOpen?' focusShop':'')+'" style="'+position(x,y+12)+';--w:'+size+'px" aria-label="'+shops[j]+'，'+(open?'营业中':'未开业')+'"><span class="shopBody">'+miniature(old?5:j,size)+light+(open?'<span class="chimney"></span>':'')+'</span>'+(next||j===shop&&deskOpen||open&&!j?'<b>'+tag+sign+'</b>':'')+'</button>'
  }).join('');
 }
@@ -125,9 +122,8 @@ function mountPark(el){
  '<div id="trailBar" aria-live="polite"></div><div id="districtHUD"></div><button id="riverTrip" data-do="river"></button><div id="lens"><button id="zoomIn" aria-label="放大地图">+</button><button id="zoomOut" aria-label="缩小地图">−</button><button id="locatePark" aria-label="全镇视角"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg></button></div><div id="counterDesk"></div>';
  parkMap={x:195,y:310,z:1,root,stage:$('parkSurface'),plane:$('parkPlane')};
  const m=parkMap;
- $('landmarks').innerHTML=atGround(0,16,6,63,'fountain')+atGround(-87,282,7,83)+
-  '<button class="marketStop" data-do="stock" style="'+position(-87,286)+'">食材市集</button>'+
-  Array.from({length:12},(_,i)=>{const x=i*36-189;return '<i class="glint" style="'+position(x,waterline(x)+Math.sin(i)*20,2)+';animation-delay:-'+(i*1.213)+'s"></i>'}).join('');
+ $('landmarks').innerHTML=atGround(0,16,6,58,'fountain')+atGround(-98,353,7,81)+
+  '<button class="marketStop" data-do="stock" style="'+position(-98,356)+'">食材市集</button>';
  paintGround($('greenway'));
  $('zoomIn').onclick=()=>zoomMap(m.z+.23);$('zoomOut').onclick=()=>zoomMap(m.z-.23);
  $('locatePark').onclick=()=>{deskOpen=false;drawTown();recenter()};
@@ -173,13 +169,13 @@ function refreshOrchard(){
  let beds='';
  for(let x=0;x<2;x++)for(let y=0;y<2;y++){
   const dx=(x-y)*32,dy=(x+y)*16;
-  beds+='<span class="seedBed" style="left:'+(dx+65)+'px;top:'+(dy+25)+'px">'+miniature(15,53)+(m.crop?image(C.TYPES[fruit]):'')+'</span>';
+  beds+='<span class="seedBed" style="left:'+(dx+65)+'px;top:'+(dy+25)+'px">'+gardenBed(m.crop,ripe,fruit)+'</span>';
  }
- $('farmPlot').innerHTML='<button class="orchard '+(ripe?'ripe':'')+'" data-do="farm" style="'+position(30,202)+'">'+beds+'<b>'+(!m.crop?'播种':ripe?'收获 × 3':'打烊后成熟')+'</b></button>'
+ $('farmPlot').innerHTML='<button class="orchard '+(ripe?'ripe':'')+'" data-do="farm" style="'+position(16,277)+'">'+beds+'<b>'+(!m.crop?'播种':ripe?'收获 × 3':'打烊后成熟')+'</b></button>'
 }
 function toOrchard(){
  deskOpen=false;drawTown();
  const m=parkMap;
 $('riverTrip').hidden=true;
- m.z=1.19;m.x=196;m.y=(114+$('counterDesk').offsetTop)/2-230*m.z;setCamera(true);
+ m.z=1.19;m.x=196;m.y=(114+$('counterDesk').offsetTop)/2-295*m.z;setCamera(true);
 }

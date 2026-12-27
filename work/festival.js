@@ -37,7 +37,7 @@ function pop(type=0,depth=1){
 }
 function audioButton(){
  for(const b of document.querySelectorAll('.audio')){
-  b.innerHTML='<span class="gear">⚙</span>';b.setAttribute('aria-label','游戏设置');b.onclick=settings;
+  b.innerHTML='<svg class="gear" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 2h4l.6 2.5 2.2.9 2.1-1.3 2.9 3-1.4 2.1.9 2.3 1 .2v2l-1.6.5-.9 2.2 1.2 2-2.9 2.6-2.2-1.4-2 .8-.4 1.6h-3.6l-.5-1.8-2.2-.9-2 1.2-2.7-2.7 1.3-2.2-.9-2.1-1.5-.5V10l2-.5.9-2.1-1-1.8L6 3.3l1.7 1.2 1.9-.7z"/><circle cx="12" cy="12" r="3.2"/></svg>';b.setAttribute('aria-label','游戏设置');b.onclick=settings;
  }
 }
 function renderMap(){drawIsland()}
@@ -104,7 +104,7 @@ safeBind('modalMap',returnFromLevel);
 safeBind('restart',()=>startLevel(state.id));safeBind('pause',pause);
 safeBind('oven',()=>{
  if(!ready())return;
- modal('烤箱热力','每消掉一颗甜点获得 1 点热力，最多攒 50 点。道具旁的数字表示所需热力，带 × 的数字表示库存。每种道具每局可用一次，优先使用库存。','继续游戏',null,1,'','<div class="manual costs">'+tools.map(b=>'<p><i style="background-image:var(--tool'+tools.indexOf(b)+')"></i><span>'+b.textContent.trim()+'　'+C.COST[b.dataset.tool]+' 点</span></p>').join('')+'</div>');
+ modal('烤箱热力','每消一颗加 1 点热力，上限 50。长按道具看用途。角标显示所需热力，× 代表库存。每种每局限用一次，优先用库存。','继续游戏',null,1,'','<div class="manual costs">'+tools.map(b=>'<p><i style="background-image:var(--tool'+tools.indexOf(b)+')"></i><span>'+b.textContent.trim()+'　'+C.COST[b.dataset.tool]+' 点</span></p>').join('')+'</div>');
 });
 function ready(){return view==='game'&&state&&!state.locked&&!state.finished&&$('modal').hidden}
 function stopTimer(){
@@ -127,6 +127,7 @@ document.addEventListener('visibilitychange',()=>{
  else if(state.hiddenPause){state.hiddenPause=false;if(ready())pause();else if(state.locked)state.pauseAfter=true}
 });
 function startLevel(id){
+ clearToolPreview();
  const viaMap=id>0&&(view==='map'||view==='game'&&!!state?.viaMap);
  show('game');pop();$('helper').innerHTML=buddyArt(progress.buddy,85);
  const seed=id&&id!==-3?(Date.now()+id)>>>0:dateKey();
@@ -170,7 +171,8 @@ function updateHud(){
   b.classList.toggle('stocked',!!qty&&!used);
   b.disabled=used;b.classList.toggle('cold',!used&&s.heat<cost);b.classList.toggle('hot',!used&&s.heat>=cost);
   b.firstElementChild.dataset.count=used?'✓':qty?'×'+qty:cost;
-  b.setAttribute('aria-label',b.textContent.trim()+'，'+(used?'已用':qty?'库存 '+qty:'需要 '+cost+' 热力'));
+  b.title=b.textContent.trim();
+  b.setAttribute('aria-label',b.title+'，'+(used?'已用':qty?'库存 '+qty:'需要 '+cost+' 热力'));
   b.classList.toggle('armed',s.tool===t);b.setAttribute('aria-pressed',s.tool===t);
  }
 }

@@ -1,5 +1,5 @@
 /* Isometric market scene. The plane is the sole camera transform. */
-#townContent.park{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background:#cad9ad}
+#townContent.park{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background:#bade82}
 #parkSurface{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab}
 #parkSurface:active{cursor:grabbing}
 #parkPlane{position:absolute;top:0;left:0;width:0;height:0;transform-origin:0 0;overflow:visible;will-change:transform}
@@ -9,23 +9,22 @@
 .landProp,.shopPlot *,.pedestrian{pointer-events:none}
 .shopPlot{width:var(--w);touch-action:none}
 .shopBody{display:flex;justify-content:center;position:relative}
-.landProp:before{content:"";position:absolute;bottom:0;left:0;right:0;height:39%;border-radius:50%;background:radial-gradient(ellipse,#6e421779 10%,#8e572354 43%,transparent 72%);z-index:-1}
-.landProp .miniature{filter:drop-shadow(1px 3px 1px #64381737)}
-.paint1 .shopBody .miniature,.style1 .miniature{filter:hue-rotate(315deg) saturate(1.12) drop-shadow(1px 3px 1px #64381737)}
-.paint2 .shopBody .miniature,.style2 .miniature{filter:hue-rotate(171deg) brightness(1.1) drop-shadow(1px 3px 1px #64381737)}
-.shopPlot.closed .facade{filter:saturate(.59);opacity:.92}
-.shopPlot.closed[data-do="house-0"] .facade{opacity:1;filter:none}
+.treeArt{position:absolute;translate:-50% -98%;line-height:0;pointer-events:none}
+.miniature.facade{position:relative}
+.miniature.facade:before{content:"";position:absolute;left:50%;bottom:0;translate:-50% 0;width:var(--mw);height:var(--mh);background:var(--market) var(--mp)/var(--ms) no-repeat}
+.landProp:before,.shopBody:before{content:"";position:absolute;bottom:-3%;left:9%;right:9%;height:28%;border-radius:50%;background:#84562a30}
+.paint1 .shopBody .miniature,.style1 .miniature{filter:hue-rotate(322deg)}
+.paint2 .shopBody .miniature,.style2 .miniature{filter:hue-rotate(171deg)}
+.shopPlot.closed .facade{filter:saturate(.85)}
+.shopPlot.closed[data-do="house-0"] .facade{filter:none}
 .shopPlot b,.marketStop,.floatReceipt{position:absolute;top:calc(100% - 4px);left:50%;translate:-50% 0;white-space:nowrap;background:#fff8df;color:#70431f;border-radius:16px;font-weight:800;font-size:12px;line-height:20px;padding:0 9px;box-shadow:0 2px 0 #9660376b,0 3px 5px #75300f2b}
 .shopPlot.closed b{background:#fff7dff2;color:#72523a}
 .shopPlot b svg{height:11px;width:11px;vertical-align:-1px;margin-right:3px}
 .shopPlot.focusShop b,.floatReceipt{background:#ad4828;color:#fff7d8;box-shadow:0 0 0 1.5px #fff4d7,0 3px 6px #5e332e4d}
 .floatReceipt{pointer-events:none;line-height:25px;font-size:14px}
-.garland,.chimney,.glint{position:absolute;pointer-events:none}
-.garland{bottom:38%;font-size:12px;color:#fffbbf;text-shadow:0 1px 2px #ad5728,0 0 4px #fe6b0a}
+.chimney{position:absolute;pointer-events:none}
 .chimney{width:10px;height:10px;left:64%;top:15%;background:white;border-radius:50%;animation:aroma 3s linear infinite}
 @keyframes aroma{0%{scale:.3;opacity:0}35%{opacity:.8}100%{translate:10px -27px;scale:1.6;opacity:0}}
-.glint{background:white;clip-path:polygon(50% 0,60% 38%,100% 50%,60% 63%,50% 100%,40% 63%,0 50%,40% 38%);width:11px;height:13px;animation:twinkleWater 3.6s ease-in-out infinite}
-@keyframes twinkleWater{0%,56%,100%{scale:0;opacity:0}78%{scale:1;opacity:.9}}
 .pedestrian{position:absolute;line-height:0;translate:-50% -95%;will-change:transform}
 .pedestrian:before{content:"";position:absolute;bottom:-1px;left:0;width:100%;height:22%;background:#71461f45;border-radius:50%}
 .pedestrian .baker{animation:waddle .36s ease-in-out infinite alternate}
@@ -41,7 +40,7 @@
 #lens button+button:before{content:"";width:22px;position:absolute;left:9px;top:0;border-top:1px solid #be8c593d}
 #lens svg{vertical-align:middle;stroke-width:2.3;width:21px;height:21px}
 
-#counterDesk{position:absolute;bottom:84px;left:13px;width:364px;padding:6px 12px 7px;border-radius:23px;background:linear-gradient(#fffcf0,#fff1d7);box-shadow:0 3px 12px #6743174d,inset 0 1px 1px white}
+#counterDesk{position:absolute;left:0;width:100%;padding:8px 16px 10px}
 .welcome,.deskTop,.signature,.deskOps,.recipeStock{display:flex;align-items:center;gap:8px}
 .welcome{min-height:58px}
 .deskName{display:grid;gap:4px;flex:1}
@@ -68,7 +67,7 @@
 .cashLine b{color:#9f4118}
 .tillRows{max-height:137px;overflow:auto}
 .tillRows button{min-height:40px}
-@media (prefers-reduced-motion:reduce){.pedestrian .baker,.chimney,.glint{animation:none}}
+@media (prefers-reduced-motion:reduce){.pedestrian .baker,.chimney{animation:none}}
 
 #budget .coinMark{display:inline-grid;place-items:center;margin-left:9px;width:16px;height:16px;background:#ffcf56;color:#ae510d;border:2px solid #ed9924;box-shadow:inset 1px 1px #fff1a0;border-radius:50%;font-size:10px;line-height:1}
 #budget .coinMark:after{content:"✦"}
@@ -77,6 +76,7 @@
 #riverTrip{display:flex;align-items:center;gap:5px;justify-content:center;position:absolute;left:13px;background:#fff9e9f5;box-shadow:0 2px 6px #55360833;border-radius:20px;padding:4px 13px 4px 9px;height:39px}
 .orchard{position:absolute;line-height:0;width:130px;height:109px;touch-action:none}
 .seedBed{position:absolute;translate:-50% -50%}
+.seedBed .soil{width:54px;height:54px;stroke:none}
 .seedBed img{position:absolute;width:18px;left:50%;top:8px;translate:-50% 0;filter:drop-shadow(0 2px 1px #69350c57)}
 .ripe .seedBed img{width:33px;top:-12px}
 .orchard b,.marketStop{position:absolute;left:50%;top:77px;background:#fffae8;border-radius:17px;translate:-50% 0;font-size:13px;white-space:nowrap;line-height:25px;padding:0 11px;box-shadow:0 2px 1px #8d632077}
@@ -87,29 +87,33 @@
 .buyer>i{position:absolute;top:0;left:4px;background:#fffdf5;box-shadow:0 1px 3px #87432763;border-radius:14px;padding:3px;line-height:0;animation:bobble 2s ease-in-out infinite}
 .buyer>i:after{content:"";position:absolute;left:10px;bottom:-3px;border-top:5px solid #fffdf5;border-inline:5px solid transparent}
 #parkPlane .marketStop{translate:-50% -10px;width:92px;height:34px}
-.gentle .pedestrian .baker,.gentle .chimney,.gentle .glint,.gentle .buyer>i{animation:none}
+.gentle .pedestrian .baker,.gentle .chimney,.gentle .buyer>i{animation:none}
 
 /* Town is the front door. The map keeps the centre, with one compact dock. */
 #town{color:#57493b;background:#eae6ce}
 #town header{height:72px;padding:10px 14px 9px;display:flex;gap:7px;justify-content:space-between;align-items:center}
-#town.inPark header{position:absolute;top:0;z-index:3;background:linear-gradient(#faf6e8 0%,#faf7e9dc 68%,#faf6ea00);height:91px;padding-bottom:29px;pointer-events:none}
+#town.inPark header{position:absolute;top:0;z-index:3;background:#fff5d9;height:64px;padding:9px 15px;pointer-events:none}
+#town.inPark:not(:has(#townContent.onTrail)) header:after,#trailBar:after{
+ content:"";position:absolute;inset:auto 0 -7px;height:7px;pointer-events:none;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='7'%3E%3Cpath fill='%23e8755e' d='M0 0H26Q13 14 0 0'/%3E%3Cpath fill='%23fff5d9' d='M26 0H52Q39 14 26 0'/%3E%3C/svg%3E") repeat-x
+}
 #town header button{pointer-events:auto}
-#town #wardrobe{position:static;background:#ffefd9;width:45px;height:45px;border-radius:50%;border:2px solid #fffcf3;box-shadow:0 2px 5px #5541231c;flex:none;justify-content:center}
+#town #wardrobe{position:static;background:none;width:45px;height:45px;border:0;box-shadow:none;flex:none;justify-content:center}
 #town #wardrobe .baker{animation:breath 4s ease-in-out infinite}
-#townDay{display:grid;text-align:left;flex:auto;line-height:1.3;color:#4d4937}
+#townDay{display:grid;text-align:left;flex:auto;line-height:1.3;color:#883922}
 #townDay b{font-size:18px;letter-spacing:.6px}
-#town #townDay small{color:#706448;font-size:12px;font-weight:600}
-#town header .audio,#budget{display:flex;align-items:center;justify-content:center;min-height:40px;color:#5c513e;background:#fffcf1ed;border-radius:21px;box-shadow:0 2px 6px #3a473b11}
+#town #townDay small{color:#835337;font-size:12px;font-weight:600}
+#town header .audio,#budget{display:flex;align-items:center;justify-content:center;min-height:40px;color:#774024;background:none;border-radius:8px;box-shadow:none}
 #town header .audio{width:40px}
-#town header .gear{font:22px/1 system-ui}
-#budget{gap:4px;font-size:14px;font-weight:700;padding:0 13px}
+#town header .gear{width:22px;height:22px;stroke-width:2}
+#budget{gap:4px;font-size:15px;font-weight:750;padding:0 9px}
 #budget .coinMark{margin-left:6px}
 #town.inPark #ledgerBack,#town:not(.inPark) :is(#townDay,#wardrobe,#pier),#town.inPark #townNav{display:none}
 #ledgerBack{order:-1;display:flex;align-items:center;gap:3px;height:40px;margin-right:auto}
-#pier{position:absolute;inset:auto 13px 13px;z-index:2;background:#fffcf3;display:grid;grid-template-columns:1fr 2.2fr 1fr;align-items:center;padding:8px 5px 9px;box-shadow:0 5px 19px #413f2729,0 1px 2px #52543811;border-radius:27px}
-#pier button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;font-size:13px;color:#625743;min-height:56px}
-#pier svg{width:25px;height:25px;stroke-width:1.9;fill:#eee9d3;color:#716d54}
-#pier #start{display:flex;flex-direction:row;color:#fff9eb;min-height:56px;border-radius:20px;gap:10px;background:#bd5945;box-shadow:0 3px #994833,inset 0 1px #d88666}
+#pier{position:absolute;inset:auto 0 0;z-index:2;background:#fff5d9;display:grid;grid-template-columns:1fr 2.2fr 1fr;align-items:center;padding:10px 4px 14px}
+#pier button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;font-size:13px;color:#7a4024;min-height:56px}
+#pier svg{width:25px;height:25px;stroke-width:1.9;fill:#ffe4a3;color:#9a542b}
+#pier #start{display:flex;flex-direction:row;color:#fff9eb;min-height:56px;border-radius:8px;gap:10px;background:#d94536;box-shadow:0 3px #ac3623}
 #pier #start b{font-size:20px;letter-spacing:.4px}
 #town #playStage{font-size:13px;font-weight:600;color:#fff2dc;border-left:1px solid #ffefcb5c;padding-left:10px}
 #shopMenu{position:absolute;bottom:94px;left:13px;width:364px;padding:14px;z-index:4;border-radius:24px;background:#fffcf3;box-shadow:0 2px 24px #5244282b;animation:visitMenu .18s ease-out}
@@ -120,38 +124,34 @@
 #closeBusiness{font-size:22px}
 #menuLinks{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0}
 #menuLinks .townTab{display:grid;place-items:center;gap:5px;padding:5px 0}
-#menuLinks .sculpt{filter:saturate(.67)}
+#menuLinks .sculpt{filter:none}
 #menuLinks .bookTill{grid-column:span 5;background:#e0e9d4;min-height:42px;border-radius:14px;color:#425535}
 #menuFoot button{flex:1;height:36px;color:#805639;font-size:13px}
-#townContent:not(.expanded) #counterDesk{bottom:96px;visibility:hidden;height:0;padding:0}
-#counterDesk{bottom:97px;box-shadow:0 4px 16px #43452824;background:#fffaf0;border-radius:22px}
-#counterDesk .treat{border:0;background:#618061;box-shadow:0 2px #436249;text-shadow:none;min-height:41px;font-weight:700}
-#counterDesk .signature{background:#efe8d8}
+#townContent:not(.expanded) #counterDesk{bottom:96px;visibility:hidden;height:0;padding:0;border:0}
+#counterDesk{bottom:80px;background:#fff9e8;border-bottom:1px solid #f1d9b1}
+#counterDesk .treat{border:0;border-radius:8px;background:#388151;box-shadow:0 2px #24663b;text-shadow:none;min-height:41px;font-weight:700}
+#counterDesk .signature{background:none;border-top:1px solid #ecd2ab;border-radius:0}
 #counterDesk .deskTop .houseLink{background:#f9e7d4;color:#955133}
 #counterDesk .deskOps button,#counterDesk b{color:#594834}
 #districtHUD{top:78px;justify-content:flex-end}
-#districtHUD .salesBadge{background:#fff9ea;color:#544c39;min-height:37px;font-size:13px}
-#lens,#riverTrip{background:#fffcf1dd;color:#57563e;box-shadow:0 1px 6px #48361916}
+#districtHUD .salesBadge{border-radius:7px;background:#fff9ea;color:#544c39;min-height:37px;font-size:13px}
+#lens,#riverTrip{background:#fff9e9;color:#59412e;box-shadow:0 2px #875a3838;border-radius:8px}
 #lens button{color:#57563e}
 #riverTrip svg{stroke-width:2;fill:#c3d3a0;width:20px;height:20px}
 #riverTrip{padding:5px 13px;font-size:13px}
-#townContent .miniature:not(.facade){filter:saturate(.6) brightness(1.02)}
-#town .facade{background:none;stroke:none;fill:none;overflow:visible}
-#town .shopPlot b{font-size:12.5px;font-weight:700;line-height:22px;background:#fffbee;box-shadow:0 2px 4px #64422629;color:#745039;top:calc(100% - 5px)}
+#town .facade{background:none}
+#town .shopPlot b{font-size:12.5px;font-weight:750;line-height:22px;background:#fff8db;box-shadow:none;color:#783821;border-radius:6px;top:calc(100% - 2px)}
 #town .focusShop b{background:#68513e;color:#fff8e4}
 #town .landProp:not(.patio){pointer-events:none}
-#town .pedestrian .baker{filter:saturate(.72) drop-shadow(0 1px 1px #52291930)}
-#townContent .bunting{position:absolute;width:47px;height:8px;bottom:38%;left:17%;background:repeating-linear-gradient(90deg,#df794e 0 9px,#f9e7b8 9px 18px);clip-path:polygon(0 0,100% 0,90% 100%,80% 0,70% 100%,60% 0,50% 100%,40% 0,30% 100%,20% 0,10% 100%);rotate:24deg}
+#town .pedestrian .baker{filter:none}
+#townContent .bunting{position:absolute;width:44px;height:8px;bottom:30%;right:7%;background:#fff4ce;clip-path:polygon(0 0,100% 0,90% 100%,80% 0,70% 100%,60% 0,50% 100%,40% 0,30% 100%,20% 0,10% 100%);rotate:-19deg}
 #town header+#townContent.ledger{height:auto;background:#fff9e9;border:0;box-shadow:none}
 
-#modalIcon .facade,.themePick .facade{background:none;stroke:none;fill:none;display:block;margin:auto}
+#modalIcon .facade,.themePick .facade{background:none;display:block;margin:auto}
 
-#townContent.park:before{content:"";position:absolute;z-index:0;bottom:0;left:0;width:100%;height:123px;pointer-events:none;background:linear-gradient(transparent,#ececdaee 62%);isolation:isolate}
 #parkSurface{z-index:-1}
 #townContent.park{isolation:isolate}
-#town header .gear{display:grid;place-items:center}
 #shopMenu .menuHead button:active,#shopMenu #menuFoot button:active{color:#b4513e}
-#town .facade{shape-rendering:geometricPrecision}
 
 #budget.largeCount{font-size:12px;gap:2px;padding:0 7px}
 #budget.largeCount .coinMark{margin-left:2px}

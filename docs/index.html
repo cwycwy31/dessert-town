@@ -6,13 +6,13 @@
 <meta name="theme-color" content="#e2e8d9">
 <title>甜点小镇 · 甜品街</title>
 <style>
-#gameBoot{position:fixed;inset:0;z-index:2147483646;background:radial-gradient(ellipse at 50% 42%,#fff9df,#f8edd8 60%,#dfe9d0);display:flex;flex-direction:column;justify-content:center;align-items:center;color:#80391e;font:600 15px system-ui;text-align:center}
-#gameBoot strong{font:900 38px system-ui;color:#ae392a;text-shadow:0 3px #fff8da}
+#gameBoot{position:fixed;inset:0;z-index:2147483646;background:#fff6dd;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#80391e;font:600 15px system-ui;text-align:center}
+#gameBoot strong{font:900 38px system-ui;color:#ae392a;letter-spacing:2px}
 #gameBoot p{margin:14px 0;line-height:1.55;padding:0 22px}
-#gameBoot i{font-style:normal;font-size:58px;animation:popBerry .64s ease-in-out alternate infinite}
+#gameBoot i{width:48px;height:4px;background:#d7473e;border-radius:3px;animation:popBerry 1s ease-in-out infinite}
 #gameBoot a{color:#fff;background:#c04a18;padding:10px 30px;border-radius:36px;text-decoration:none}
 @keyframes popBerry{to{transform:translateY(-9px) rotate(9deg)}}@media(prefers-reduced-motion:reduce){#gameBoot i{animation:none}}
-</style></head><body><div id="gameBoot" role="status"><i>🍓</i><strong>甜点小镇</strong><p id="bootLine">正在打开小镇…</p><a id="bootRetry" hidden href="./?play=6">重新加载</a><noscript>请用支持 JavaScript 的浏览器打开</noscript></div>
+</style></head><body><div id="gameBoot" role="status"><strong>甜点小镇</strong><i></i><p id="bootLine">正在打开小镇…</p><a id="bootRetry" hidden href="./?play=6">重新加载</a><noscript>请用支持 JavaScript 的浏览器打开</noscript></div>
 <script>
 (function(){
  var box=document.getElementById("gameBoot"),tip=document.getElementById("bootLine"),retry=document.getElementById("bootRetry");
@@ -44,7 +44,8 @@
 --atlas:url("map-v5.webp");
 --village:url("village-v5.webp");
 --roads:url("roads-v5.webp");
---patisserie:url("patisserie-v5.webp");}</style>
+--patisserie:url("patisserie-v5.webp");
+--market:url("market-v5.webp");}</style>
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--ink:#703517;--rose:#bf3d37;--cream:#fff5d8;--gold:#f8b550}
 body{margin:0;overflow:hidden;background:#f4d6a6;color:var(--ink);font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-size:14px;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
@@ -515,59 +516,88 @@ button[data-do=town]{background:linear-gradient(#fffced,#ffcd69)}
 /* Play screen. The app is scaled uniformly from 390 × 694 through 390 × 900. */
 #game.screen{
  --room:calc(var(--height,694px) - 694px);
- --paper:#fffaf1;--cocoa:#59372b;--sub:#8a6656;
+ --cocoa:#62392b;--sea:#853820;
  color:var(--cocoa);font-variant-numeric:tabular-nums;
  justify-content:start;gap:0;
- padding:calc(4px + var(--room)*.07) 0 calc(9px + var(--room)*.105);
- background:linear-gradient(180deg,#ffe6cd 0%,#fff1df 28%,#fff1dd 71%,#ffe4c9);
+ padding:calc(16px + var(--room)*.115) 0 0;
+ background:#ffe2b4;
 }
-#game.screen.on:before{
- inset:0;opacity:.13;filter:none;
- background:var(--street) center bottom/cover no-repeat;
- mask-image:linear-gradient(#000,transparent 22%,transparent 61%,#000 94%);
+#game[data-chapter="1"]{background:#f6eabe}
+#game[data-chapter="2"]{background:#f3ded4}
+#game[data-chapter="3"]{background:#ffe3cc}
+#game[data-chapter="4"]{background:#f2dedf}
+#game[data-chapter="5"]{background:#ffdcce}
+#game.screen.on:before{content:none}
+body:has(#game.on){background:#f7d8a7}
+body:has(#game.on):before{opacity:.1}
+#game .awning{position:absolute;top:0;left:0;width:100%;height:calc(15px + var(--room)*.065);
+ stroke:none;pointer-events:none}
+#game header{height:44px;padding:0 9px;gap:3px}
+#game header .round{
+ height:44px;width:44px;font-size:17px;color:var(--sea);padding:0;
+ background:none;border:none;box-shadow:none
 }
-#game.screen.on:not([data-chapter="0"]):before{background-image:var(--roads);background-position:var(--roadPos) 85%;background-size:500% auto}
-body:has(#game.on){background:#fae9d7}
-body:has(#game.on):before{opacity:.13}
-#game header{height:calc(44px + var(--room)*.07);padding:0 14px}
-#game header .round{height:44px;width:44px;font-size:17px;color:#764937;background:radial-gradient(circle,#fffaf1 56%,transparent 59%);border:none;box-shadow:none}
-#game header .round svg{stroke-width:3.4}
-#game #levelTitle{background:none;text-shadow:none;font-size:19px;line-height:1.3;letter-spacing:.035em;font-weight:850}
-#levelTitle small{vertical-align:1px;border-right:1px solid #ce9d7b;color:#87553b;font-size:14px;letter-spacing:0;font-weight:650}
+#game header .round svg{stroke-width:3.5}
+#game #recipe svg{width:21px;height:21px;stroke-width:2.2}
+#game #levelTitle{flex:1;text-align:left;padding-left:6px;color:#683429;background:none;text-shadow:none;font-size:18px;line-height:1.3;letter-spacing:.035em;font-weight:850}
+#levelTitle small{vertical-align:1px;border-right:1px solid #bd9167;color:#783f25;font-size:14px;letter-spacing:0;font-weight:750}
 
-/* One status surface. Label, collected quantity, and total stay on stable baselines. */
+/* The order plate stays centered regardless of the length of the score. */
 #game .hud{
- margin-top:calc(4px + var(--room)*.045);width:360px;height:calc(60px + var(--room)*.08);
- grid-template-columns:77px 1fr 83px;background:var(--paper);border:0;border-radius:21px;
- box-shadow:0 2px 0 #a4633019,0 4px 13px #8c43120a;
+ margin-top:calc(4px + var(--room)*.07);width:366px;height:calc(66px + var(--room)*.08);
+ grid-template-columns:84px 1fr 84px;gap:6px;background:none;border:0;box-shadow:none;
 }
-#game .stat small{font-size:12px;font-weight:600;color:var(--sub)}
+#game .stat small{font-size:12px;font-weight:700;color:#91614b}
 #game .stat b{font-variant-numeric:tabular-nums}
-#game #moves{font-size:26px;color:#cb502f;line-height:1.28;margin-top:0}
-#game #moves.endless{font-size:17px;line-height:1.4}
-#game #moves.urgent{animation:none;color:#c11f42}
-#game #score{font-size:16px;color:#775342;line-height:1.4;margin-top:3px}
-#game .order{gap:14px;min-height:36px;border-color:#f1dfcd}
-#targets .target{gap:5px}
-#targets .target img,#targets .target>i{width:32px;height:32px;object-fit:contain;filter:drop-shadow(0 1px 1px #763a1928)}
+#game .counter,#game .order{
+ position:relative;display:flex;align-items:center;justify-content:center;height:100%;border:0;
+ border-radius:8px;box-shadow:none;background:#fff4d9
+}
+#game .counter{
+ flex-direction:column;color:#fff7d5;background:#80412c
+}
+#game #unit{color:#ffefcf;line-height:16px;letter-spacing:.08em}
+#game #moves{font-size:32px;color:#ffdf7a;line-height:1.08;margin:0;text-shadow:none}
+#game #moves.endless{font-size:20px;line-height:1.6}
+#game #moves.urgent{animation:none;color:white}
+#game .counter:has(.urgent){background:#bd313d}
+#game .order{gap:9px;min-height:36px;padding-bottom:2px}
+#targets .target{gap:4px}
+#targets .target img,#targets .target>i{width:33px;height:33px;object-fit:contain;filter:none}
+#targets .target:only-child img,#targets .target:only-child>i{width:44px;height:44px;margin-right:6px}
 #targets .target small{font-size:11.5px}
 #targets .target b{margin-top:1px;font-size:19px}
-#targets .target em{font-style:normal;font-size:14px;color:#946d57;font-weight:600;margin-left:1px}
+#targets .target em{font-style:normal;font-size:14px;color:#956146;font-weight:700}
 #targets .target.done b{font-size:13px}
+#targets .target:only-child b{font-size:23px}
+#targets .target:only-child em{font-size:17px}
+#game .tally{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#683429}
+#game .points,#game #oven{position:relative;display:flex;align-items:center;justify-content:center;width:86px;gap:3px}
+#game .points{height:27px}
+#game #score{font-size:16px;line-height:1}
+#game .points svg{width:19px;height:19px;flex:none;filter:none}
+#game #oven{height:38px;line-height:1;padding-bottom:6px;font:750 13px Arial}
+#game #oven svg{width:17px;height:20px}
+#game #oven i{position:absolute;bottom:2px;left:7px;right:7px;height:5px;background:#d6a976;border-radius:20px;box-shadow:none}
+#game #heatBar{background:#ef6b27}
+#game #heat{font-size:13px}
 
-/* The rim and cells share the same origin. No artwork contains a second grid. */
-#game .board-wrap{width:360px;height:360px;margin-top:calc(12px + var(--room)*.09);filter:none;
- background:linear-gradient(#fff8e8,#ffe8c4);border-radius:23px;
- box-shadow:inset 0 2px 0 #fffdf7, 0 3px 0 #e4b47e,0 6px 10px #924d1d20,0 0 0 1px #edc8a4}
-#game .board{top:8px;left:8px;width:344px;height:344px;border-radius:15px;
- background:#f0cda9;box-shadow:inset 0 1px 3px #b57e5655,0 1px #fff9eb}
+/* One wafer rim, one inset tray. Cell, piece, effect and touch coordinates match. */
+#game .board-wrap{width:376px;height:376px;margin-top:calc(13px + var(--room)*.14);filter:none;
+ background:#efaf62;border-radius:13px;
+ box-shadow:0 0 0 2px #884525,0 4px #884525}
+#game .board{top:8px;left:8px;width:360px;height:360px;border-radius:7px;
+ background:#6a9ca9;box-shadow:0 0 0 2px #804528}
 #game .slots{border-radius:inherit;overflow:hidden}
+#game .slot{--tile:#c8e9ea}
+#game .slot:is(:nth-child(16n+2),:nth-child(16n+4),:nth-child(16n+6),:nth-child(16n+8),
+ :nth-child(16n+9),:nth-child(16n+11),:nth-child(16n+13),:nth-child(16n+15)){--tile:#a1d4df}
 #game .slot[data-jam="0"]:not(.chosen,.suggest,.missing,:focus-visible):before{
- inset:1px;border-radius:7px;background:#f8e1c8;box-shadow:inset 0 1px 1px #fff1df88
+ inset:.55px;border-radius:4px;background:var(--tile);box-shadow:none
 }
-#game .slot.missing:before{background:#c8956d;box-shadow:inset 0 3px 5px #8b512e55}
-#game .slot.suggest:before,#game .slot.chosen:before{animation:none;background:#ffecbb;box-shadow:inset 0 0 0 2px #ec8051}
-#game .slot.suggest,#game .slot.chosen{outline:2px solid #e77747!important;outline-offset:-2px!important}
+#game .slot.missing:before{background:#41748a;box-shadow:inset 0 3px 5px #21425c8c}
+#game .slot.suggest:before,#game .slot.chosen:before{animation:none;background:#fff2ab;box-shadow:inset 0 0 0 3px #ff9946}
+#game .slot.suggest,#game .slot.chosen{outline:2px solid #e86622!important;outline-offset:-2px!important}
 #game .slot[data-jam="1"]:before{background:#ec95a1;box-shadow:inset 0 0 0 1px #d7657c}
 #game .slot[data-jam="2"]:before{background:linear-gradient(140deg,#b74f70 48%,#a84167 49%);box-shadow:inset 0 0 0 2px #903357,inset 0 0 0 3px #fac0bc}
 #game .slot:not([data-jam="0"]):after{right:4px;bottom:4px;width:5px;height:5px}
@@ -577,7 +607,7 @@ body:has(#game.on):before{opacity:.13}
 #game .tile.iceLayer.frosted{background:linear-gradient(145deg,#d9f9ff90,#78a9fd5e 48%,#ebfdffa6 50%,#6595ef7d 57%);box-shadow:inset 0 0 0 2px #e2f5ff,inset 0 0 0 4px #5488db}
 #game .tile.tied:before,#game .tile.tied:after{height:4px;border-color:#675f68}
 #game .tile.glaze{box-shadow:inset 0 0 0 3px #e5a23b,inset 0 0 7px 3px #ffb60055}
-#game .piece img{width:79%;height:79%;filter:drop-shadow(0 1.4px 1px #6d391836)}
+#game .piece img{width:82%;height:82%;filter:none}
 #game .piece[data-type=candy] img{width:84%;height:84%}
 #game .piece.sel img{transform:scale(1.1)}
 #game .piece:before{animation:none}
@@ -585,59 +615,58 @@ body:has(#game.on):before{opacity:.13}
 /* The original effect canvas has 40 units of bleed on all four edges. */
 #game .sugar{inset:50% auto auto 50%;transform:translate(-50%,-50%);width:calc(100% * 408 / 328);height:auto}
 
-/* Give the companion one short line. Live streaks share the line with the tip. */
-#partner{position:relative;--pulse:#fb8558;flex:1;min-height:0;display:grid;grid-template-columns:88px 1fr;
- grid-template-rows:32px 48px;align-content:center;align-items:center;width:360px;isolation:isolate;
- padding-top:4px}
-#helperAura{position:absolute;left:43px;top:50%;translate:-50% -50%;width:76px;height:76px;pointer-events:none}
-#partner #helper{position:relative;left:auto;top:auto;width:86px;height:80px;display:grid;place-items:center;grid-column:1;grid-row:1/3}
-#partner #helper .baker{font-size:min(78px,calc(66px + var(--room)*.12))!important;animation:none}
-#partner #helper .paw.right{animation:none}
-#partner #helper:before{content:"";width:70%;height:10px;position:absolute;top:93%;border-radius:50%;background:radial-gradient(ellipse,#74341636,transparent 73%)}
-#partner .partnerLine{display:flex;align-items:center;justify-content:space-between;min-width:0;gap:4px;padding:0 7px;grid-column:2;grid-row:1}
-#partner #combo{position:static;font-size:13px;font-weight:650;color:#794a34;line-height:1.32;text-shadow:none;white-space:normal;text-align:left;text-wrap:balance;overflow-wrap:anywhere}
+/* The middle column is reserved for the animated baker and its effects. */
+#partner{position:relative;--pulse:#fb8558;--hero:min(88px,calc(62px + var(--room)*.18));
+ flex:1;min-height:0;display:grid;grid-template-rows:var(--hero) auto;grid-template-columns:1fr;
+ align-content:center;align-items:center;justify-items:center;width:360px;isolation:isolate;
+ row-gap:calc(2px + var(--room)*.06);padding-top:6px}
+#helperAura,#partner #helper,#meters{grid-column:1;grid-row:1}
+#helperAura{position:relative;width:var(--hero);height:var(--hero);pointer-events:none}
+#partner #helper{position:relative;left:auto;top:auto;width:92px;height:var(--hero);display:grid;place-items:center}
+#partner #helper .baker{font-size:var(--hero)!important;filter:drop-shadow(0 2px 1px #73382036)}
+#partner #toolTip{grid-area:2/1;color:#fff9e7;background:#27536a;padding:5px 10px;font-size:13px;line-height:16px;border-radius:6px;font-weight:650}
+#partner #toolTip:not([hidden])+.partnerLine{visibility:hidden}
+#partner .partnerLine{display:flex;align-items:center;justify-content:center;gap:10px;min-height:25px;grid-column:1;grid-row:2}
+#partner #combo{position:static;font-size:13px;font-weight:700;color:#704733;line-height:1.24;text-shadow:none;white-space:normal;text-align:center;text-wrap:balance;overflow-wrap:anywhere}
 #streak{flex:none;display:flex;align-items:baseline;gap:3px;color:#805131;line-height:1}
 #streak small{font-size:12px;font-weight:700}
 #streak b{font:900 italic 23px/1 Arial;letter-spacing:-1px}
 #streak.lively{color:#287199}#streak.blazing{color:#bc3951}#streak.magical{color:#8d389a}
-#meters{display:grid;grid-template-columns:repeat(4,1fr);grid-row:2;grid-column:2;isolation:isolate}
-.tank{position:relative;display:grid;grid-template-columns:26px 21px;grid-template-rows:27px 5px;align-items:center;justify-content:center;gap:3px;height:48px;padding:3px 3px 6px;border-radius:12px}
-.tank img{width:25px;height:25px;object-fit:contain}
-.tank b{font:750 15px Arial;color:#654032;text-align:center}
-.tank i{display:block;height:5px;background:#e7cdb2;grid-column:1/3;border-radius:8px;overflow:hidden}
-.tank em{display:block;height:100%;background:var(--juice);border-radius:inherit;transition:width .2s ease-out}
-.tank.charged{background:#fffaf0;box-shadow:inset 0 0 0 1.5px var(--juice)}
-.tank[data-extra]:after{content:attr(data-extra);position:absolute;right:0;top:-6px;background:#fffaf1;color:var(--cocoa);border:1px solid var(--juice);border-radius:12px;padding:0 4px;font:700 11px Arial}
-.tank:active{background:#fff8ec}
+#meters{display:grid;grid-template-columns:58px 58px 104px 58px 58px;isolation:isolate}
+.tank{position:relative;display:grid;place-items:center;height:52px;border-radius:50%}
+.tank:nth-child(3){grid-column:4}
+.tank i,.tank i:after{position:absolute;border-radius:50%;z-index:-1}
+.tank i{width:40px;height:40px;inset:6px 9px;background:conic-gradient(var(--juice) var(--fill),#c49b6b 0)}
+.tank i:after{content:"";inset:3px;background:#f1fbf6}
+.tank img{width:24px;height:24px;object-fit:contain;translate:-1px -1px}
+.tank b{position:absolute;bottom:1px;right:3px;min-width:19px;height:19px;padding:0 2px;
+ font:800 12px/17px Arial;color:#fff;text-align:center;border-radius:12px;background:#73432c;border:1px solid #fffef5}
+.tank.charged i:after{inset:5px}
+.tank.charged b{background:#963b40}
+.tank[data-extra]:after{content:attr(data-extra);position:absolute;right:1px;top:-6px;background:#fffaf1;color:var(--cocoa);border:1px solid var(--juice);border-radius:12px;padding:0 4px;font:700 11px Arial}
 
-/* The heat meter explains the costs directly underneath it. */
-#game .worktop{width:360px;height:calc(108px + var(--room)*.13);border-radius:22px;background:#fffbf4ed;
- display:flex;flex-direction:column;align-items:center;box-shadow:0 2px 0 #9b5f2c18;flex:none}
-.tool-strip{width:326px;display:flex;justify-content:space-between;align-items:center;height:calc(42px + var(--room)*.05);border-bottom:1px solid #f1dfcd}
-#game .tool-strip button{height:100%;font-size:12.5px;font-weight:650;display:flex;gap:6px;align-items:center;color:#764d37;padding:0;background:none}
-#game #oven svg{width:16px;height:19px}
-#game #oven i{position:static;width:76px;height:6px;background:#eddac5;border-radius:20px;box-shadow:none}
-#game #heatBar{background:#ed994a}
-#game #heat{font:650 12px Arial;color:#815538;min-width:44px;text-align:left}
-#game #recipe svg{width:16px;height:16px;stroke-width:2;color:#995936}
-#game .tool-dock{flex:1;width:348px;justify-content:space-around;background:none;box-shadow:none;border:none;min-height:0}
-#game .tool-dock button{width:65px;min-height:56px;line-height:16px;font-size:12px;color:#6d4736;font-weight:650;gap:2px}
-#game .tool-dock i{width:36px;height:36px;filter:none}
+/* Individual porcelain buttons. Keep tool names available to help and assistive technology. */
+#game .tool-dock button>span,#game .readOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#game .worktop{display:flex;align-items:center;justify-content:center;flex:none;height:calc(68px + var(--room)*.165);
+ width:100%;position:relative;isolation:isolate;padding-bottom:calc(1px + var(--room)*.055)}
+#game .worktop:before{content:"";position:absolute;inset:0;z-index:-1;background:#fff2d2}
+#game .tool-dock{position:relative;width:362px;justify-content:space-around;background:none;box-shadow:none;border:none;height:62px}
+#game .tool-dock button{width:62px;height:58px;position:relative;-webkit-touch-callout:none}
+#game .tool-dock #hint:before{content:"";position:absolute;width:44px;height:44px;border-radius:50%;background:#ffdda3}
+#game .tool-dock i{width:44px;height:44px;filter:none;border-radius:50%;margin-bottom:2px}
 #game #hint i{border:0;box-shadow:none;background:none}
-#game #hint svg{width:30px;height:30px}
-#game .tool-dock .cold i{filter:saturate(.48);opacity:.8}
-#game .tool-dock [data-tool] i:after{line-height:14px;height:15px;min-width:18px;border:1px solid #fffaf1;font-weight:700;right:-8px;bottom:0;background:#f0e5d8;color:#806352}
-#game .tool-dock .hot i:after{background:#e3edcf;color:#46612a}
-#game .tool-dock .armed i{outline:2px solid #cf6839;background-color:#ffebc3}
-#game .tool-dock .armed i:after{background:#bc5227;color:white}
-#game .tool-dock button:disabled{opacity:.48}
-#game .tool-dock [data-tool] i:after{font-size:11px}
-#game #heat{font-size:13px}
-#game #skipEncore{bottom:calc(18px + var(--room)*.13)}
-@media(prefers-reduced-motion:reduce){.tank em{transition:none}}
+#game #hint svg{width:32px;height:32px}
+#game .tool-dock .cold i{filter:saturate(.64)}
+#game .tool-dock [data-tool] i:after{height:18px;line-height:16px;min-width:21px;border:1.5px solid #fffaf1;font-weight:800;right:-6px;bottom:-3px;background:#865f4b;color:#fff;font-size:12px;box-shadow:none}
+#game .tool-dock .hot i:after,#game .tool-dock .stocked i:after{background:#468448}
+#game .tool-dock .armed i{outline:3px solid #c54922;outline-offset:2px;transform:none}
+#game .tool-dock .armed i:after{background:#bc5227}
+#game .tool-dock button:disabled{opacity:.59}
+#game #skipEncore{bottom:calc(10px + var(--room)*.1)}
+body.gentle #partner #helper .baker{animation:none}
 
 /* Isometric market scene. The plane is the sole camera transform. */
-#townContent.park{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background:#cad9ad}
+#townContent.park{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background:#bade82}
 #parkSurface{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab}
 #parkSurface:active{cursor:grabbing}
 #parkPlane{position:absolute;top:0;left:0;width:0;height:0;transform-origin:0 0;overflow:visible;will-change:transform}
@@ -647,23 +676,22 @@ body:has(#game.on):before{opacity:.13}
 .landProp,.shopPlot *,.pedestrian{pointer-events:none}
 .shopPlot{width:var(--w);touch-action:none}
 .shopBody{display:flex;justify-content:center;position:relative}
-.landProp:before{content:"";position:absolute;bottom:0;left:0;right:0;height:39%;border-radius:50%;background:radial-gradient(ellipse,#6e421779 10%,#8e572354 43%,transparent 72%);z-index:-1}
-.landProp .miniature{filter:drop-shadow(1px 3px 1px #64381737)}
-.paint1 .shopBody .miniature,.style1 .miniature{filter:hue-rotate(315deg) saturate(1.12) drop-shadow(1px 3px 1px #64381737)}
-.paint2 .shopBody .miniature,.style2 .miniature{filter:hue-rotate(171deg) brightness(1.1) drop-shadow(1px 3px 1px #64381737)}
-.shopPlot.closed .facade{filter:saturate(.59);opacity:.92}
-.shopPlot.closed[data-do="house-0"] .facade{opacity:1;filter:none}
+.treeArt{position:absolute;translate:-50% -98%;line-height:0;pointer-events:none}
+.miniature.facade{position:relative}
+.miniature.facade:before{content:"";position:absolute;left:50%;bottom:0;translate:-50% 0;width:var(--mw);height:var(--mh);background:var(--market) var(--mp)/var(--ms) no-repeat}
+.landProp:before,.shopBody:before{content:"";position:absolute;bottom:-3%;left:9%;right:9%;height:28%;border-radius:50%;background:#84562a30}
+.paint1 .shopBody .miniature,.style1 .miniature{filter:hue-rotate(322deg)}
+.paint2 .shopBody .miniature,.style2 .miniature{filter:hue-rotate(171deg)}
+.shopPlot.closed .facade{filter:saturate(.85)}
+.shopPlot.closed[data-do="house-0"] .facade{filter:none}
 .shopPlot b,.marketStop,.floatReceipt{position:absolute;top:calc(100% - 4px);left:50%;translate:-50% 0;white-space:nowrap;background:#fff8df;color:#70431f;border-radius:16px;font-weight:800;font-size:12px;line-height:20px;padding:0 9px;box-shadow:0 2px 0 #9660376b,0 3px 5px #75300f2b}
 .shopPlot.closed b{background:#fff7dff2;color:#72523a}
 .shopPlot b svg{height:11px;width:11px;vertical-align:-1px;margin-right:3px}
 .shopPlot.focusShop b,.floatReceipt{background:#ad4828;color:#fff7d8;box-shadow:0 0 0 1.5px #fff4d7,0 3px 6px #5e332e4d}
 .floatReceipt{pointer-events:none;line-height:25px;font-size:14px}
-.garland,.chimney,.glint{position:absolute;pointer-events:none}
-.garland{bottom:38%;font-size:12px;color:#fffbbf;text-shadow:0 1px 2px #ad5728,0 0 4px #fe6b0a}
+.chimney{position:absolute;pointer-events:none}
 .chimney{width:10px;height:10px;left:64%;top:15%;background:white;border-radius:50%;animation:aroma 3s linear infinite}
 @keyframes aroma{0%{scale:.3;opacity:0}35%{opacity:.8}100%{translate:10px -27px;scale:1.6;opacity:0}}
-.glint{background:white;clip-path:polygon(50% 0,60% 38%,100% 50%,60% 63%,50% 100%,40% 63%,0 50%,40% 38%);width:11px;height:13px;animation:twinkleWater 3.6s ease-in-out infinite}
-@keyframes twinkleWater{0%,56%,100%{scale:0;opacity:0}78%{scale:1;opacity:.9}}
 .pedestrian{position:absolute;line-height:0;translate:-50% -95%;will-change:transform}
 .pedestrian:before{content:"";position:absolute;bottom:-1px;left:0;width:100%;height:22%;background:#71461f45;border-radius:50%}
 .pedestrian .baker{animation:waddle .36s ease-in-out infinite alternate}
@@ -679,7 +707,7 @@ body:has(#game.on):before{opacity:.13}
 #lens button+button:before{content:"";width:22px;position:absolute;left:9px;top:0;border-top:1px solid #be8c593d}
 #lens svg{vertical-align:middle;stroke-width:2.3;width:21px;height:21px}
 
-#counterDesk{position:absolute;bottom:84px;left:13px;width:364px;padding:6px 12px 7px;border-radius:23px;background:linear-gradient(#fffcf0,#fff1d7);box-shadow:0 3px 12px #6743174d,inset 0 1px 1px white}
+#counterDesk{position:absolute;left:0;width:100%;padding:8px 16px 10px}
 .welcome,.deskTop,.signature,.deskOps,.recipeStock{display:flex;align-items:center;gap:8px}
 .welcome{min-height:58px}
 .deskName{display:grid;gap:4px;flex:1}
@@ -706,7 +734,7 @@ body:has(#game.on):before{opacity:.13}
 .cashLine b{color:#9f4118}
 .tillRows{max-height:137px;overflow:auto}
 .tillRows button{min-height:40px}
-@media (prefers-reduced-motion:reduce){.pedestrian .baker,.chimney,.glint{animation:none}}
+@media (prefers-reduced-motion:reduce){.pedestrian .baker,.chimney{animation:none}}
 
 #budget .coinMark{display:inline-grid;place-items:center;margin-left:9px;width:16px;height:16px;background:#ffcf56;color:#ae510d;border:2px solid #ed9924;box-shadow:inset 1px 1px #fff1a0;border-radius:50%;font-size:10px;line-height:1}
 #budget .coinMark:after{content:"✦"}
@@ -715,6 +743,7 @@ body:has(#game.on):before{opacity:.13}
 #riverTrip{display:flex;align-items:center;gap:5px;justify-content:center;position:absolute;left:13px;background:#fff9e9f5;box-shadow:0 2px 6px #55360833;border-radius:20px;padding:4px 13px 4px 9px;height:39px}
 .orchard{position:absolute;line-height:0;width:130px;height:109px;touch-action:none}
 .seedBed{position:absolute;translate:-50% -50%}
+.seedBed .soil{width:54px;height:54px;stroke:none}
 .seedBed img{position:absolute;width:18px;left:50%;top:8px;translate:-50% 0;filter:drop-shadow(0 2px 1px #69350c57)}
 .ripe .seedBed img{width:33px;top:-12px}
 .orchard b,.marketStop{position:absolute;left:50%;top:77px;background:#fffae8;border-radius:17px;translate:-50% 0;font-size:13px;white-space:nowrap;line-height:25px;padding:0 11px;box-shadow:0 2px 1px #8d632077}
@@ -725,29 +754,33 @@ body:has(#game.on):before{opacity:.13}
 .buyer>i{position:absolute;top:0;left:4px;background:#fffdf5;box-shadow:0 1px 3px #87432763;border-radius:14px;padding:3px;line-height:0;animation:bobble 2s ease-in-out infinite}
 .buyer>i:after{content:"";position:absolute;left:10px;bottom:-3px;border-top:5px solid #fffdf5;border-inline:5px solid transparent}
 #parkPlane .marketStop{translate:-50% -10px;width:92px;height:34px}
-.gentle .pedestrian .baker,.gentle .chimney,.gentle .glint,.gentle .buyer>i{animation:none}
+.gentle .pedestrian .baker,.gentle .chimney,.gentle .buyer>i{animation:none}
 
 /* Town is the front door. The map keeps the centre, with one compact dock. */
 #town{color:#57493b;background:#eae6ce}
 #town header{height:72px;padding:10px 14px 9px;display:flex;gap:7px;justify-content:space-between;align-items:center}
-#town.inPark header{position:absolute;top:0;z-index:3;background:linear-gradient(#faf6e8 0%,#faf7e9dc 68%,#faf6ea00);height:91px;padding-bottom:29px;pointer-events:none}
+#town.inPark header{position:absolute;top:0;z-index:3;background:#fff5d9;height:64px;padding:9px 15px;pointer-events:none}
+#town.inPark:not(:has(#townContent.onTrail)) header:after,#trailBar:after{
+ content:"";position:absolute;inset:auto 0 -7px;height:7px;pointer-events:none;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='7'%3E%3Cpath fill='%23e8755e' d='M0 0H26Q13 14 0 0'/%3E%3Cpath fill='%23fff5d9' d='M26 0H52Q39 14 26 0'/%3E%3C/svg%3E") repeat-x
+}
 #town header button{pointer-events:auto}
-#town #wardrobe{position:static;background:#ffefd9;width:45px;height:45px;border-radius:50%;border:2px solid #fffcf3;box-shadow:0 2px 5px #5541231c;flex:none;justify-content:center}
+#town #wardrobe{position:static;background:none;width:45px;height:45px;border:0;box-shadow:none;flex:none;justify-content:center}
 #town #wardrobe .baker{animation:breath 4s ease-in-out infinite}
-#townDay{display:grid;text-align:left;flex:auto;line-height:1.3;color:#4d4937}
+#townDay{display:grid;text-align:left;flex:auto;line-height:1.3;color:#883922}
 #townDay b{font-size:18px;letter-spacing:.6px}
-#town #townDay small{color:#706448;font-size:12px;font-weight:600}
-#town header .audio,#budget{display:flex;align-items:center;justify-content:center;min-height:40px;color:#5c513e;background:#fffcf1ed;border-radius:21px;box-shadow:0 2px 6px #3a473b11}
+#town #townDay small{color:#835337;font-size:12px;font-weight:600}
+#town header .audio,#budget{display:flex;align-items:center;justify-content:center;min-height:40px;color:#774024;background:none;border-radius:8px;box-shadow:none}
 #town header .audio{width:40px}
-#town header .gear{font:22px/1 system-ui}
-#budget{gap:4px;font-size:14px;font-weight:700;padding:0 13px}
+#town header .gear{width:22px;height:22px;stroke-width:2}
+#budget{gap:4px;font-size:15px;font-weight:750;padding:0 9px}
 #budget .coinMark{margin-left:6px}
 #town.inPark #ledgerBack,#town:not(.inPark) :is(#townDay,#wardrobe,#pier),#town.inPark #townNav{display:none}
 #ledgerBack{order:-1;display:flex;align-items:center;gap:3px;height:40px;margin-right:auto}
-#pier{position:absolute;inset:auto 13px 13px;z-index:2;background:#fffcf3;display:grid;grid-template-columns:1fr 2.2fr 1fr;align-items:center;padding:8px 5px 9px;box-shadow:0 5px 19px #413f2729,0 1px 2px #52543811;border-radius:27px}
-#pier button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;font-size:13px;color:#625743;min-height:56px}
-#pier svg{width:25px;height:25px;stroke-width:1.9;fill:#eee9d3;color:#716d54}
-#pier #start{display:flex;flex-direction:row;color:#fff9eb;min-height:56px;border-radius:20px;gap:10px;background:#bd5945;box-shadow:0 3px #994833,inset 0 1px #d88666}
+#pier{position:absolute;inset:auto 0 0;z-index:2;background:#fff5d9;display:grid;grid-template-columns:1fr 2.2fr 1fr;align-items:center;padding:10px 4px 14px}
+#pier button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;font-size:13px;color:#7a4024;min-height:56px}
+#pier svg{width:25px;height:25px;stroke-width:1.9;fill:#ffe4a3;color:#9a542b}
+#pier #start{display:flex;flex-direction:row;color:#fff9eb;min-height:56px;border-radius:8px;gap:10px;background:#d94536;box-shadow:0 3px #ac3623}
 #pier #start b{font-size:20px;letter-spacing:.4px}
 #town #playStage{font-size:13px;font-weight:600;color:#fff2dc;border-left:1px solid #ffefcb5c;padding-left:10px}
 #shopMenu{position:absolute;bottom:94px;left:13px;width:364px;padding:14px;z-index:4;border-radius:24px;background:#fffcf3;box-shadow:0 2px 24px #5244282b;animation:visitMenu .18s ease-out}
@@ -758,38 +791,34 @@ body:has(#game.on):before{opacity:.13}
 #closeBusiness{font-size:22px}
 #menuLinks{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0}
 #menuLinks .townTab{display:grid;place-items:center;gap:5px;padding:5px 0}
-#menuLinks .sculpt{filter:saturate(.67)}
+#menuLinks .sculpt{filter:none}
 #menuLinks .bookTill{grid-column:span 5;background:#e0e9d4;min-height:42px;border-radius:14px;color:#425535}
 #menuFoot button{flex:1;height:36px;color:#805639;font-size:13px}
-#townContent:not(.expanded) #counterDesk{bottom:96px;visibility:hidden;height:0;padding:0}
-#counterDesk{bottom:97px;box-shadow:0 4px 16px #43452824;background:#fffaf0;border-radius:22px}
-#counterDesk .treat{border:0;background:#618061;box-shadow:0 2px #436249;text-shadow:none;min-height:41px;font-weight:700}
-#counterDesk .signature{background:#efe8d8}
+#townContent:not(.expanded) #counterDesk{bottom:96px;visibility:hidden;height:0;padding:0;border:0}
+#counterDesk{bottom:80px;background:#fff9e8;border-bottom:1px solid #f1d9b1}
+#counterDesk .treat{border:0;border-radius:8px;background:#388151;box-shadow:0 2px #24663b;text-shadow:none;min-height:41px;font-weight:700}
+#counterDesk .signature{background:none;border-top:1px solid #ecd2ab;border-radius:0}
 #counterDesk .deskTop .houseLink{background:#f9e7d4;color:#955133}
 #counterDesk .deskOps button,#counterDesk b{color:#594834}
 #districtHUD{top:78px;justify-content:flex-end}
-#districtHUD .salesBadge{background:#fff9ea;color:#544c39;min-height:37px;font-size:13px}
-#lens,#riverTrip{background:#fffcf1dd;color:#57563e;box-shadow:0 1px 6px #48361916}
+#districtHUD .salesBadge{border-radius:7px;background:#fff9ea;color:#544c39;min-height:37px;font-size:13px}
+#lens,#riverTrip{background:#fff9e9;color:#59412e;box-shadow:0 2px #875a3838;border-radius:8px}
 #lens button{color:#57563e}
 #riverTrip svg{stroke-width:2;fill:#c3d3a0;width:20px;height:20px}
 #riverTrip{padding:5px 13px;font-size:13px}
-#townContent .miniature:not(.facade){filter:saturate(.6) brightness(1.02)}
-#town .facade{background:none;stroke:none;fill:none;overflow:visible}
-#town .shopPlot b{font-size:12.5px;font-weight:700;line-height:22px;background:#fffbee;box-shadow:0 2px 4px #64422629;color:#745039;top:calc(100% - 5px)}
+#town .facade{background:none}
+#town .shopPlot b{font-size:12.5px;font-weight:750;line-height:22px;background:#fff8db;box-shadow:none;color:#783821;border-radius:6px;top:calc(100% - 2px)}
 #town .focusShop b{background:#68513e;color:#fff8e4}
 #town .landProp:not(.patio){pointer-events:none}
-#town .pedestrian .baker{filter:saturate(.72) drop-shadow(0 1px 1px #52291930)}
-#townContent .bunting{position:absolute;width:47px;height:8px;bottom:38%;left:17%;background:repeating-linear-gradient(90deg,#df794e 0 9px,#f9e7b8 9px 18px);clip-path:polygon(0 0,100% 0,90% 100%,80% 0,70% 100%,60% 0,50% 100%,40% 0,30% 100%,20% 0,10% 100%);rotate:24deg}
+#town .pedestrian .baker{filter:none}
+#townContent .bunting{position:absolute;width:44px;height:8px;bottom:30%;right:7%;background:#fff4ce;clip-path:polygon(0 0,100% 0,90% 100%,80% 0,70% 100%,60% 0,50% 100%,40% 0,30% 100%,20% 0,10% 100%);rotate:-19deg}
 #town header+#townContent.ledger{height:auto;background:#fff9e9;border:0;box-shadow:none}
 
-#modalIcon .facade,.themePick .facade{background:none;stroke:none;fill:none;display:block;margin:auto}
+#modalIcon .facade,.themePick .facade{background:none;display:block;margin:auto}
 
-#townContent.park:before{content:"";position:absolute;z-index:0;bottom:0;left:0;width:100%;height:123px;pointer-events:none;background:linear-gradient(transparent,#ececdaee 62%);isolation:isolate}
 #parkSurface{z-index:-1}
 #townContent.park{isolation:isolate}
-#town header .gear{display:grid;place-items:center}
 #shopMenu .menuHead button:active,#shopMenu #menuFoot button:active{color:#b4513e}
-#town .facade{shape-rendering:geometricPrecision}
 
 #budget.largeCount{font-size:12px;gap:2px;padding:0 7px}
 #budget.largeCount .coinMark{margin-left:2px}
@@ -797,31 +826,29 @@ body:has(#game.on):before{opacity:.13}
 #wardrobe .baker{pointer-events:none}
 
 /* The one active errand stays above the village, separate from the camera. */
-#trailBar{position:absolute;left:13px;right:13px;top:72px;height:76px;display:flex;align-items:center;padding:7px 10px 7px 9px;gap:5px;background:#fffdf4f7;border-radius:19px;box-shadow:0 2px 12px #38432c18,0 1px 0 #6e765023}
+#trailBar{position:absolute;left:0;right:0;top:64px;height:76px;display:flex;align-items:center;padding:6px 15px 8px;gap:8px;background:#fff5d9;border-top:1px solid #efd8ae}
 .logPage{display:flex;align-items:center;flex:1;text-align:left;gap:9px;min-width:0;min-height:58px}
 .logPage .sculpt,.giftArt{display:block;background-repeat:no-repeat;flex:none}
 .giftArt{height:41px;width:41px;background-size:contain;background-position:center}
 .logPage>span:last-child{display:grid;gap:2px;flex:1}
-#town .logPage small{font-size:11.5px;color:#507450;font-weight:750;line-height:15px}
+#town .logPage small{font-size:11.5px;color:#a44830;font-weight:750;line-height:15px}
 .logPage b{font-size:16px;line-height:21px;color:#51392c}
 .logPage em{font-weight:550;color:#76614d;font-size:12px;line-height:16px;font-style:normal}
-#routeGo,.questLink{border-radius:16px;background:#557557;padding:0 11px;color:#fffcf0;height:39px;font-size:13px;white-space:nowrap}
+#routeGo,.questLink{border-radius:7px;background:#36774d;padding:0 11px;color:#fffcf0;height:39px;font-size:13px;white-space:nowrap}
 #routeGo.subtle{background:#e7eddb;color:#46614a}
 #townContent.onTrail #districtHUD{top:155px}
 #town.on~#toast{top:30%}
-#town .nextAction:not(.shopPlot){outline:2px solid #e0ac4a;outline-offset:2px}
+#town #routeGo.subtle{background:none;color:#945032;padding-right:3px}
 #town .nextAction.shopPlot b{background:#517551;color:#fffdf2}
 #town .nextAction.shopPlot:after{content:"";position:absolute;top:-14px;left:50%;translate:-50% 0;border-top:14px solid #44724a;border-inline:11px solid transparent;filter:drop-shadow(0 2px 1px #fff9e0)}
 @media(prefers-reduced-motion:no-preference){
  body:not(.gentle) #town .nextAction.shopPlot:after{animation:labelHop 1.4s ease-in-out infinite}
- body:not(.gentle) #town .nextAction:not(.shopPlot){animation:coachPulse 1.7s ease-out 3}
  body:not(.gentle) #board.learnSwap:after{animation:swipeCue 1.6s ease-in-out infinite}
 }
-@keyframes coachPulse{45%{outline-offset:5px;outline-color:#e0a74955}}
 @keyframes labelHop{50%{translate:-50% -5px}}
 #board.learnSwap:after{content:"↓";position:absolute;left:56.25%;top:34%;z-index:8;border-radius:50%;background:#fffef0ea;box-shadow:0 2px 5px #7a231942;border:1.5px solid #fff7da;width:25px;height:25px;line-height:23px;font-size:22px;text-align:center;font-weight:900;color:#af452c;pointer-events:none;translate:-50% 0}
 @keyframes swipeCue{0%,90%,100%{opacity:0;transform:translateY(-9px)}20%{opacity:1;transform:translateY(-9px)}66%,80%{opacity:1;transform:translateY(24px)}85%{opacity:0;transform:translateY(24px)}}
-.openingPerk{display:flex;align-items:center;gap:10px;margin:4px 0;padding:7px 10px;border-radius:13px;background:#f5ebd8;color:#6b5241;font-size:13px;line-height:18px}
+.openingPerk{display:flex;align-items:center;gap:10px;margin:4px 0;padding:7px 0 2px;border-top:1px solid #f0dbbb;color:#6b5241;font-size:13px;line-height:18px}
 #town .openingPerk b{font-size:14px}
 #town .openingPerk small{display:block;color:#785840;font-weight:550}
 .tryCart{display:block;width:100%;height:37px;color:#885435;font-size:13px}
@@ -887,11 +914,29 @@ body:has(#game.on):before{opacity:.13}
    <nav id="townNav"></nav>
  </section>
  <section id="game" class="screen">
-  <header><button class="round" data-go="map" aria-label="返回关卡"><svg><use href="#back"/></svg></button><h2 id="levelTitle"></h2><button id="pause" class="round" aria-label="暂停"><svg><use href="#pauseIcon"/></svg></button></header>
+  <svg class="awning" viewBox="0 0 390 30" preserveAspectRatio="none" aria-hidden="true">
+   <defs>
+    <pattern id="valance" x="0" y="0" width="86.6667" height="30" patternUnits="userSpaceOnUse">
+     <path fill="#fff3d6" d="M0 0h43.34v13a21.67 14 0 0 1-43.34 0Z"/>
+     <path fill="#ed8377" d="M43.33 0h43.34v13a21.67 14 0 0 1-43.34 0Z"/>
+     <path fill="none" stroke="#964131" stroke-opacity=".16" stroke-width="1.5" stroke-dasharray="2 3" d="M2 11C4 26 39 26 41 11M46 11C48 26 82 26 84 11"/>
+    </pattern>
+   </defs>
+   <path fill="url(#valance)" d="M0 0h390v30H0z"/>
+  </svg>
+  <header>
+   <button class="round" data-go="map" aria-label="返回关卡"><svg><use href="#back"/></svg></button>
+   <h2 id="levelTitle"></h2>
+   <button id="recipe" class="round" aria-label="查看合成图鉴" title="合成图鉴"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/><path d="m5 9 4 1m6 0 4-1"/></svg></button>
+   <button id="pause" class="round" aria-label="暂停"><svg><use href="#pauseIcon"/></svg></button>
+  </header>
   <div class="hud">
-    <div class="stat"><small id="unit">剩余步数</small><b id="moves"></b></div>
-    <div class="stat order" id="targets"></div>
-    <div class="stat"><small>得分</small><b id="score"></b></div>
+    <div class="stat tally">
+     <div class="points"><svg aria-hidden="true"><use href="#star"/></svg><small class="readOnly">得分</small><b id="score"></b></div>
+     <button id="oven" aria-label="热力说明" title="热力与道具"><svg><use href="#flame"/></svg><span id="heat"></span><i><b id="heatBar"></b></i></button>
+    </div>
+    <div class="stat order" id="targets" aria-label="本关目标"></div>
+    <div class="stat counter"><small id="unit">剩余步数</small><b id="moves"></b></div>
   </div>
   <div class="board-wrap">
     <div id="board" class="board" aria-label="八行八列甜点棋盘"><div id="slots" class="slots"></div><div id="piecesLayer" class="piecesLayer"></div><div id="overlays"></div><div id="fx" aria-hidden="true"></div></div>
@@ -899,6 +944,7 @@ body:has(#game.on):before{opacity:.13}
   <section id="partner" aria-label="伙伴合击">
    <div id="helperAura"></div>
    <button id="helper" aria-label="和伙伴打招呼"></button>
+   <div id="toolTip" role="status" hidden></div>
    <div class="partnerLine">
     <div id="combo" aria-live="polite"></div>
     <div id="streak" hidden><small>连消</small><b></b></div>
@@ -906,17 +952,13 @@ body:has(#game.on):before{opacity:.13}
    <div id="meters" aria-label="四色伙伴技能"></div>
   </section>
   <section class="worktop" aria-label="道具和热力">
-   <div class="tool-strip">
-    <button id="oven" aria-label="热力说明"><svg><use href="#flame"/></svg>热力<i><b id="heatBar"></b></i><span id="heat"></span></button>
-    <button id="recipe" aria-label="查看合成图鉴"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>合成图鉴</button>
-   </div>
   <button id="skipEncore" class="chip" hidden>跳过庆祝 ›</button>
   <div class="tool-dock" aria-label="道具栏">
-   <button id="hint"><i><svg><use href="#bulb"/></svg></i>提示</button>
-   <button data-tool="row"><i></i>清一行</button>
+   <button id="hint" aria-label="提示" title="提示"><i><svg><use href="#bulb"/></svg></i><span>提示</span></button>
+   <button data-tool="row"><i></i><span>清一行</span></button>
    <button data-tool="plus"><i></i><span id="more">加三步</span></button>
    <button data-tool="paint"><i></i><span id="paintText">变目标</span></button>
-   <button data-tool="jar"><i></i>消同色</button>
+   <button data-tool="jar"><i></i><span>消同色</span></button>
   </div>
   </section>
  </section>
@@ -1758,7 +1800,7 @@ function pop(type=0,depth=1){
 }
 function audioButton(){
  for(const b of document.querySelectorAll('.audio')){
-  b.innerHTML='<span class="gear">⚙</span>';b.setAttribute('aria-label','游戏设置');b.onclick=settings;
+  b.innerHTML='<svg class="gear" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 2h4l.6 2.5 2.2.9 2.1-1.3 2.9 3-1.4 2.1.9 2.3 1 .2v2l-1.6.5-.9 2.2 1.2 2-2.9 2.6-2.2-1.4-2 .8-.4 1.6h-3.6l-.5-1.8-2.2-.9-2 1.2-2.7-2.7 1.3-2.2-.9-2.1-1.5-.5V10l2-.5.9-2.1-1-1.8L6 3.3l1.7 1.2 1.9-.7z"/><circle cx="12" cy="12" r="3.2"/></svg>';b.setAttribute('aria-label','游戏设置');b.onclick=settings;
  }
 }
 function renderMap(){drawIsland()}
@@ -1825,7 +1867,7 @@ safeBind('modalMap',returnFromLevel);
 safeBind('restart',()=>startLevel(state.id));safeBind('pause',pause);
 safeBind('oven',()=>{
  if(!ready())return;
- modal('烤箱热力','每消掉一颗甜点获得 1 点热力，最多攒 50 点。道具旁的数字表示所需热力，带 × 的数字表示库存。每种道具每局可用一次，优先使用库存。','继续游戏',null,1,'','<div class="manual costs">'+tools.map(b=>'<p><i style="background-image:var(--tool'+tools.indexOf(b)+')"></i><span>'+b.textContent.trim()+'　'+C.COST[b.dataset.tool]+' 点</span></p>').join('')+'</div>');
+ modal('烤箱热力','每消一颗加 1 点热力，上限 50。长按道具看用途。角标显示所需热力，× 代表库存。每种每局限用一次，优先用库存。','继续游戏',null,1,'','<div class="manual costs">'+tools.map(b=>'<p><i style="background-image:var(--tool'+tools.indexOf(b)+')"></i><span>'+b.textContent.trim()+'　'+C.COST[b.dataset.tool]+' 点</span></p>').join('')+'</div>');
 });
 function ready(){return view==='game'&&state&&!state.locked&&!state.finished&&$('modal').hidden}
 function stopTimer(){
@@ -1848,6 +1890,7 @@ document.addEventListener('visibilitychange',()=>{
  else if(state.hiddenPause){state.hiddenPause=false;if(ready())pause();else if(state.locked)state.pauseAfter=true}
 });
 function startLevel(id){
+ clearToolPreview();
  const viaMap=id>0&&(view==='map'||view==='game'&&!!state?.viaMap);
  show('game');pop();$('helper').innerHTML=buddyArt(progress.buddy,85);
  const seed=id&&id!==-3?(Date.now()+id)>>>0:dateKey();
@@ -1891,7 +1934,8 @@ function updateHud(){
   b.classList.toggle('stocked',!!qty&&!used);
   b.disabled=used;b.classList.toggle('cold',!used&&s.heat<cost);b.classList.toggle('hot',!used&&s.heat>=cost);
   b.firstElementChild.dataset.count=used?'✓':qty?'×'+qty:cost;
-  b.setAttribute('aria-label',b.textContent.trim()+'，'+(used?'已用':qty?'库存 '+qty:'需要 '+cost+' 热力'));
+  b.title=b.textContent.trim();
+  b.setAttribute('aria-label',b.title+'，'+(used?'已用':qty?'库存 '+qty:'需要 '+cost+' 热力'));
   b.classList.toggle('armed',s.tool===t);b.setAttribute('aria-pressed',s.tool===t);
  }
 }
@@ -2216,7 +2260,7 @@ $('town').addEventListener('click',e=>{
   if(shop&&!p.built[shop-1])return changeShop(shop-1);
   const left=P.costs[shop][p.built[shop]]-P.free(p);
   if(!P.upgrade(p,shop)){toast('还需 '+left+' 颗星，去闯关或提升星级');return}
-  order=shop*2+p.built[shop]-1;M.select(p,shop,order);deskOpen=true;save();drawTown();recenter(true);shopEffect(shop,'开业啦');celebrate();counterCue('coins');toast('解锁了'+dishes[order]);return;
+  order=shop*2+p.built[shop]-1;M.select(p,shop,order);deskOpen=true;save();drawTown();recenter(true);shopEffect(shop,dishes[order]+'上架');celebrate();counterCue('coins');return;
  }
  if(a==='buy'){
   if(!M.buy(p,k)){toast('金币不够，完成订单或闯关赚金币');return}
@@ -2315,30 +2359,26 @@ function paintGround(canvas){
  const stroke=(p,c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.stroke(p)};
  const line=(d,c,w)=>stroke(new Path2D(d),c,w);
  g.lineJoin=g.lineCap='round';
- const grass=g.createLinearGradient(20,-360,-60,298);
- grass.addColorStop(0,'#adcaab');grass.addColorStop(.5,'#d3dbad');grass.addColorStop(1,'#bed3a7');
- g.fillStyle=grass;g.fillRect(-r,-r,n,n);
- for(let k=0;k<1250;k++)oval(rand()*n-r,rand()*n-r,rand()*35+6,rand()*21+4,k%2?'#fcf4b525':'#7aa38915');
+ g.fillStyle='#bade82';g.fillRect(-r,-r,n,n);
+ for(let k=0;k<590;k++)oval(rand()*n-r,rand()*n-r,rand()*34+10,rand()*16+6,k%2?'#faf7970d':'#6fbc7208');
  // Paths join the square to the residential lane, orchard and river landing.
  const ways=new Path2D('M-540 -150Q-358 -195 -193 -124T-65 -43Q25 0 125 63T279 104L520 15 M-473 191Q-294 145 -212 110Q-159 89 -97 79Q-17 68 6 -3Q41 -73 106 -76T306 -173L491 -292 M-262 -153Q-105 -228 -12 -187Q57 -164 52 -125Q49 -83 106 -76 M-25 -193Q-145 -169 -167 -74T-176 87 M1 17Q64 46 28 108Q11 137 -12 171L-37 222Q-51 252 -96 273Q-170 303 -58 358T227 336 M-56 249Q-5 283 89 268Q169 255 205 308 M54 74Q143 139 192 93 M-10 -190Q40 -228 -7 -329L-111 -412');
  function paths(){
-  stroke(ways,'#91aa826b',28);stroke(ways,'#efdbb8',26);stroke(ways,'#f7e9cd',22);
-  g.setLineDash([1.4,8,2.1,14]);stroke(ways,'#e1caa241',14);g.setLineDash([]);
+  stroke(ways,'#97c56d',28);stroke(ways,'#f4d29a',26);stroke(ways,'#ffedc6',23);
+  g.setLineDash([1.4,16,1,24]);stroke(ways,'#e5b77e55',2);g.setLineDash([]);
  }
  paths();
  for(const [x,y,w] of plots){
-  oval(x,y-5,w*.56,w*.245,'#a4b48570');oval(x,y-7,w*.56,w*.23,'#f0dcbb');
-  oval(x,y-8,w*.54,w*.216,'#f9edcf')
+  oval(x,y-3,w*.53,w*.218,'#efcb94');
+  oval(x,y-5,w*.53,w*.217,'#ffedc6')
  }
- oval(0,1,52,31,'#d9c7a8');oval(0,0,51,30,'#f8ebd1');
- oval(0,1,40,24,'#d9c7a8');oval(0,1,38,22,'#f8ebd1');
- for(let i=0;i<28;i++)oval(45*Math.cos(i*Math.PI/14),27*Math.sin(i*Math.PI/14),2.5,1.2,'#ead5b3');
+ oval(0,1,48,27,'#f1cc94');oval(0,-1,48,27,'#ffedc6');
  const river=new Path2D();river.moveTo(-r-10,waterline(-r-10));
  for(let x=-r;x<=r+10;x+=3)river.lineTo(x,waterline(x));
- for(const [c,w] of [['#aabb8a',83],['#e6ceab',77],['#fae8c4',73],['#bfdfcd',69],['#94cfc7',63],['#86c4c2',46]])stroke(river,c,w);
- for(let k=0;k<360;k++){
+ for(const [c,w] of [['#93c86a',81],['#f4cc8e',76],['#ffeab5',72],['#a0eddf',67],['#62d2d8',59],['#51c6d9',40]])stroke(river,c,w);
+ for(let k=0;k<148;k++){
   const x=rand()*n-r,y=waterline(x)+(rand()-.5)*58;
-  oval(x,y,rand()*6+1,.5+rand()*.6,rand()<.7?'#f2fff7a1':'#559a9639');
+  oval(x,y,rand()*6+1,.5+rand()*.6,rand()<.6?'#d6fcf791':'#318c982b');
   if(k%17===0){oval(x,y,5,2.1,'#73a989');oval(x-1,y-1,4,1.5,'#b6d19d');oval(x,y-2,1.8,1.7,'#fff6da')}
  }
  g.save();g.translate(-23,waterline(-23));g.rotate(.42);
@@ -2355,101 +2395,60 @@ function paintGround(canvas){
  g.restore();
  function tufts(x,y){
   g.save();g.translate(x,y);
-  line('M-4 -3l2 3m2 -4v3m4 -1 2 -2','#7d9d706b',1.4);
+  line('M-4 -3l2 3m2 -4v3m4 -1 2 -2','#68a84861',1.4);
   if(rand()<.22){oval(-4,-4,1.9,1.6,'#fff8d8');oval(2,-3,1.6,1.7,'#e3ab64')}g.restore()
  }
- function tree(x,y,s,k){
-  const [lo,mid,hi]=[['#658e79','#83ac85','#a7c583'],['#ba8278','#e5a697','#f5c6ad'],['#658a73','#7ca488','#96bc97'],['#899b5e','#a7b768','#c3ce81']][k];
-  g.save();g.translate(x,y);g.scale(s,s);
-  oval(4,1,22,8,'#66896643');
-  line('M0 1V-23M0 -8L9 -19M0 -12L-12 -20','#946845',4);
-  line('M-1 0V-17','#c6935e',1.5);
-  for(const [a,b,z] of [[-9,-26,13],[8,-28,13],[0,-39,15]]){
-   oval(a,b,z,z*.99,lo);oval(a-1,b-3,z*.98,z*.92,mid);
-   oval(a-4,b-7,z*.71,z*.6,hi);
-   for(let i=0;i<11;i++)oval(a+rand()*17-10,b+rand()*13-13,1.5+rand()*2,1+rand()*.9,rand()>.5?'#fff7c448':'#49764f20')
-  }
-  if(k===3)for(const [a,b] of [[-13,-30],[7,-41],[12,-24]]){oval(a,b,3.6,3.8,'#d77750');oval(a-1,b-1,1.3,1.3,'#fbb575')}
-  g.restore()
- }
-
-
  const occupied=(x,y)=>Math.abs(y-waterline(x))<46||plots.some(([a,b,w])=>Math.abs(x-a)<w*.58&&y>b-w&&y<b+w*.2)||g.isPointInStroke(ways,(x+r)*2,(y+r)*2);
  g.lineWidth=31;
- for(let k=0;k<1500;k++){
+ for(let k=0;k<1160;k++){
   const x=rand()*n-r,y=rand()*n-r;
   if(!occupied(x,y)&&Math.hypot(x,y)>47)tufts(x,y)
  }
- const grove=[[-130,-224,1.17,2],[-95,-232,.77,0],[85,-193,1.09,1],[122,-179,.72,2],[-192,-54,.86,0],[-132,-20,.65,3],[193,-85,1,2],[58,5,.67,3],[176,51,1.2,1],[-172,90,1.2,1],[-174,130,.53,0],[-142,250,1.05,3],[139,329,1.1,3],[155,290,.86,2],[48,359,1.1,1],[-6,353,.83,2]];
+ const grove=[[-130,-224,1.17,2],[-95,-232,.77,0],[85,-193,1.09,1],[122,-179,.72,2],[-198,-54,.86,0],[-132,-23,.69,3],[193,-85,1,2],[58,5,.67,3],[176,51,1.2,1],[-172,90,1.2,1],[-158,105,.63,2],[-142,250,1.05,3],[164,335,.9,3],[177,309,.8,2],[-23,357,.92,1],[-48,349,.61,2]];
  for(let x=-515;x<535;x+=43)for(let y=-470;y<520;y+=49){
   const a=x+rand()*30,b=y+rand()*33;
-  if(Math.abs(a)<194&&b>-274&&b<365||occupied(a,b)||rand()<.39)continue;
+  if(Math.abs(a)<208&&b>-290&&b<429||occupied(a,b)||rand()<.44||grove.some(([x,y])=>Math.hypot(a-x,b-y)<41))continue;
   grove.push([a,b,.68+rand()*.73,[0,2,0,3,0,2,1][Math.floor(rand()*7)]])
  }
- grove.sort((a,b)=>a[1]-b[1]);grove.forEach(v=>tree(...v));
- for(let i=0;i<60000;i++)oval(rand()*n-r,rand()*n-r,.58,.45,rand()<.5?'#fff9e32b':'#623b2310');
+ grove.sort((a,b)=>a[1]-b[1]);
+ const canopy=grove.map(([x,y,s,k])=>{
+  const id=[10,9,11,8][k],size=(k===2?45:54)*s;
+  oval(x,y,size*.38,size*.13,'#57763435');
+  return groveArt(x,y,size,id)
+ });
+ $('landmarks').insertAdjacentHTML('beforeend',canopy.join(''));
+
 }
 
-// Drawn in a shared 2:1 axonometric coordinate system. All shops sit on the same baseline.
-function paintedHouse(kind,size){
- const [roof,shade,trim,wall,glass]=[
-  ['#cc6756','#9f493e','#d98771','#fff0cd','#779b97'],
-  ['#739c89','#577d72','#aac8a4','#fff0c4','#9dbeb2'],
-  ['#7b83a2','#535972','#a6abc0','#f8e1be','#86a19e'],
-  ['#d9a24d','#aa6d38','#f0c276','#ffe9ba','#799489'],
-  ['#b9786b','#8b544d','#db9d83','#ffe8cc','#83a3a4'],
-  ['#b98063','#895a43','#d6a07b','#f9e0ba','#7d9d99']
- ][kind];
- const berry=kind===0||kind===5,honey=kind===3,glasshouse=kind===1,spire=kind===2||kind===4;
- const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
- const path=(d,fill,stroke='',sw=1)=>'<path d="'+d+'" fill="'+fill+'" '+(stroke?'stroke="'+stroke+'" stroke-width="'+sw+'"':'')+'/>';
- const circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
- function windowPane(x,y,w,h){
-  return '<g transform="translate('+x+' '+y+')"><rect width="'+w+'" height="'+h+'" rx="'+w/2+'" fill="'+glass+'" stroke="#ffefd4" stroke-width="3"/>'+
-   '<path d="M1 '+h+'h'+(w-2)+'M'+w/2+' 0v'+h+'M0 '+(h*.48)+'h'+w+'" stroke="#ffeacc" stroke-width="2"/>'+
-   '<path d="m2 10 5 -5v4l-5 5" fill="#fff8dc" opacity=".33"/><rect y="'+h+'" x="-2" width="'+(w+4)+'" height="3" rx="1" fill="#ae7950"/></g>'
- }
- const back=spire?'<g transform="translate(106 0)">'+path('M-12 65V36H13V73Z','#eccf9f')+path('M-18 40Q-5 24 0 7Q5 25 18 40Q0 50 -18 40',roof)+path('M0 7Q5 27 18 40L6 43Z',shade)+circle(0,7,3.5,'#e7b354')+(kind===4?path('M0 8V-1L17 3L0 7',roof):'')+windowPane(-5,45,9,14)+'</g>':path('M103 54V22L115 18L124 23V65Z','#e3a983')+path('M115 18L124 23V65L115 64Z','#bf7958')+path('M99 20L114 15L128 21L115 27Z','#fff1d5')+path('M99 20L115 27L128 21V28L115 34L99 27Z','#ce8a63');
- const side=path('M98 151V69L144 52V126Z','#d6b185')+
-  '<g transform="matrix(1 -.5 0 1 99 89)">'+windowPane(6,6,11,27)+windowPane(26,6,11,27)+'<path d="M1 53H45V61H1" fill="#b28262"/></g>';
- const main=path('M20 114V59L55 31L99 88V151Z',wall)+path('M20 114V107L99 143V151Z','#c08c69');
- const front='<g transform="matrix(1 .455 0 1 20 56)">'+
-  '<rect x="30" y="12" width="21" height="47" rx="10" fill="#a46a4d"/><rect x="33" y="15" width="15" height="46" rx="7" fill="'+(honey?'#8e6045':shade)+'"/><rect x="35" y="19" width="11" height="18" rx="5" fill="#ffdf95"/>'+circle(45,43,1.7,'#ffe7a2')+windowPane(6,18,18,24)+windowPane(56,18,17,24)+
-  '<path d="M25 60H55L46 68H16Z" fill="#dfb67f"/><path d="M25 58H55L46 65H16Z" fill="#ffeece"/>'+
-  repeat(2,i=>'<g transform="translate('+(3+i*51)+' 41)"><path d="M0 1h24l-3 8H3Z" fill="#b76b50"/>'+repeat(5,k=>circle(4+k*4,k%2?-3:-1,4,k%2?'#739768':'#93ae69'))+circle(6,-4,2,'#f9d47a')+circle(15,-5,2,'#ffeabb')+'</g>')+'</g>';
- const canopy='<g transform="matrix(1 .46 0 1 22 65)">'+path('M0 0H74L66 19H-9Z','#a8744d')+
- repeat(9,i=>'<g transform="translate('+(i*8.4)+' 0)">'+path('M0 0H8.6L-.4 14H-9Z',i%2?'#fff4d9':trim)+path('M-9 14H-.4V17Q-4.6 23 -9 17Z',i%2?'#f8e5ba':roof)+'</g>')+'</g>';
- const tiles=path('M52 29L101 8L153 65L99 92Z',glasshouse?'#95b8ac':roof)+
- repeat(5,i=>'<path d="M'+(57+i*9)+' '+(36+i*12)+'l50 -23" stroke="'+(glasshouse?'#f5e6b8':shade)+'" opacity=".55" stroke-width="2"/>')+
- repeat(5,i=>'<path d="M'+(62+i*9)+' '+(24-i*4)+'l47 62" stroke="'+(glasshouse?'#f8edcf':trim)+'" opacity=".75" stroke-width="'+(glasshouse?2:1.6)+'"/>')+
- path('M99 92L153 65V71L99 99Z',shade)+path('M9 57L52 23L105 92L99 97L51 37L14 65Z',shade)+path('M9 55L51 22L102 3L107 9L53 30L14 61Z',trim)+path('M11 61L52 29L103 95','none','#ffefcb',4)+path('M51 22L102 3','none','#ffe6ba',3);
-
- const badge=berry?path('M42 52Q49 45 55 51Q66 51 61 61Q57 69 51 66Q40 60 42 52','#bb5041')+path('M51 52L45 46L51 48L55 44L55 49L61 49L56 53','#64875a')+circle(48,55,1,'#ffe4a4')+circle(56,59,1,'#ffe4a4')+circle(52,62,1,'#ffe4a4'):
-  honey?path('M45 52L53 47L61 52V61L53 66L45 61Z','#eeb244')+path('M46 55L60 59M46 59L58 63','none','#8e5733',2):
-  glasshouse?circle(53,56,8,'#f8c746')+path('M53 49Q52 42 61 45Q60 51 53 49','#708c52'):
-  kind===2?path('M52 46L55 54L64 56L55 59L52 68L49 59L42 56L49 54Z','#edb45a'):circle(53,56,8,'#b87c54')+path('M53 50V56L59 57','none','#fff1ce',2);
- const sign=circle(53,56,12,'#ffefcc')+badge;
- const tower=kind===4?'<g transform="translate(135 38)">'+path('M-13 14V80L2 89L15 81V14Z','#f9ddb3')+path('M2 89V14H15V81Z','#dcac82')+path('M-18 22L0 -14L20 22Q0 34 -18 22',roof)+path('M0 -14L20 22L9 26Z',shade)+circle(0,-14,3,'#ffcd6a')+windowPane(-7,37,12,24)+'</g>':'';
- const cupola=kind===2?'<g transform="translate(104 46)"><path d="M-27 -10V7L-5 18L28 3V-13" fill="#fbdda3"/><path d="M-5 18V-4L28 -15V3" fill="#d3a76e"/><path d="M-31 -9A31 30 0 0 1 31 -12Q5 3 -31 -9" fill="#5f7196"/><path d="M-22 -11Q-17 -32 0 -40Q-8 -24 -7 -6" fill="#8e9fbc"/><path d="M-32 -9Q5 4 33 -11" stroke="#fff1bd" stroke-width="4"/><circle cy="-42" r="4" fill="#f0bb6d"/><g transform="rotate(-26) translate(13 -10)"><path d="M0 -4H29V5H0Z" fill="#ad764b"/><path d="M6 -7H29V2H6Z" fill="#fab95c"/><path d="M25 -9H30V5H25Z" fill="#6c5b59"/></g></g>':'';
- const keep=kind===4?'<g transform="translate(28 0)">'+path('M-13 92V42H15V94L2 101Z','#f8dcab')+path('M-21 47L0 2L19 48Q-4 58 -21 47',roof)+path('M0 2L19 48L6 52Z',shade)+windowPane(-5,60,10,19)+circle(0,3,3,'#f9cc70')+'</g>':'';
- const conservatory=glasshouse?'<g>'+path('M8 69Q7 32 57 18Q97 1 107 7Q146 18 153 62L102 86Q78 32 52 37Z','#aed1bb','#fff3c8',4)+
-  repeat(5,i=>path('M'+(7+i*12)+' '+(67-i*6)+'Q'+(50+i*12)+' '+(4-i*6)+' '+(102+i*12)+' '+(87-i*6),'none','#fcf0c4',3))+
-  path('M100 90L156 62M92 72L149 45M71 49L131 20','none','#fff4d6',3)+path('M103 93L146 71V121L103 143Z','#83afa1','#f6eac2',4)+
-  repeat(3,i=>path('M'+(112+i*12)+' '+(88-i*6)+'v50','none','#fff3cd',3))+path('M100 111L144 91M100 134L144 114','none','#ffebba',3)+'</g>':'';
- const bee=honey?'<g transform="translate(112 50)">'+repeat(4,k=>'<rect x="'+(-25+k*3)+'" y="'+(-8-k*10)+'" rx="7" width="'+(50-k*6)+'" height="14" fill="'+(k%2?'#ecb75e':'#f4c975')+'" stroke="#b77545" stroke-width="2"/>')+path('M-4 4V-4A5 5 0 0 1 6 -4V4Z','#895537')+'</g>':'';
- return '<svg class="miniature facade"  aria-hidden="true" style="width:'+size+'px;height:'+size+'px" viewBox="0 -2 164 164" stroke-linejoin="round" stroke-linecap="round">'+
-  '<ellipse fill="#725e43" opacity=".17" cx="83" cy="124" rx="78" ry="28"/>'+
-  '<g transform="'+(kind===1||kind===3?'translate(163 0) scale(-1 1)':'translate(0 0)')+'">'+keep+side+main+front+tiles+(glasshouse||honey||kind===2?'':back)+conservatory+cupola+bee+canopy+sign+tower+'</g></svg>';
+// Source rectangles in the 1254px market atlas. Rows are not equally spaced.
+// Keep the castle flag, roof tops and cart wheels in their own clipping boxes.
+const marketFrames=[
+ [16,7,284,302],[327,9,289,305],[648,7,264,305],[957,9,281,307],
+ [7,312,301,319],[317,332,305,288],[639,330,288,290],[953,328,292,300],
+ [10,638,296,284],[326,629,292,294],[664,628,240,294],[950,682,289,218],
+ [21,969,289,272],[405,930,119,311],[636,932,295,304],[947,961,299,268]
+];
+function miniature(id,size){
+ const [x,y,w,h]=marketFrames[id],edge=Math.max(w,h);
+ // Preserve each object's proportions, center it on its plot, and align its feet.
+ const style='width:'+size+'px;height:'+size+'px;--mw:'+100*w/edge+'%;--mh:'+100*h/edge+
+  '%;--ms:'+125400/w+'% '+125400/h+'%;--mp:'+100*x/(1254-w)+'% '+100*y/(1254-h)+'%';
+ return '<span class="miniature facade" aria-hidden="true" data-frame="'+id+'" style="'+style+'"></span>'
+}
+function groveArt(x,y,size,id){
+ return '<span class="treeArt" style="left:'+x+'px;top:'+y+'px">'+miniature(id,size)+'</span>'
 }
 
-function paintedProp(id,size){
- const props={
-  6:'<ellipse cx="50" cy="71" rx="47" ry="22" fill="#b29c7c"/><ellipse cx="50" cy="66" rx="47" ry="22" fill="#fff2cf"/><ellipse cx="50" cy="66" rx="39" ry="17" fill="#79baba"/><ellipse cx="50" cy="69" rx="35" ry="13" fill="#96d6d2"/><path d="M35 70Q47 64 45 39H55Q54 61 67 71Q52 81 35 70" fill="#cfb693"/><path d="M24 34Q50 19 76 34Q54 74 24 34" fill="#dcc39c"/><ellipse cx="50" cy="34" rx="26" ry="9" fill="#fff5d8"/><ellipse cx="50" cy="34" rx="20" ry="6" fill="#99cfcb"/><path d="M44 35L47 17H53L57 35Z" fill="#f1dbb0"/><circle cx="50" cy="14" r="7" fill="#e3aa50"/><path d="M49 22Q24 10 22 54M52 22Q76 10 79 54M18 66H29M65 65H76" fill="none" stroke="#ebfcf2" stroke-width="3" stroke-linecap="round"/>',
-  7:'<path d="M4 62H80V86H4Z" fill="#c07857"/><path d="M7 32V62H76V31M80 67l16-9" stroke="#875b44" stroke-width="5"/><path d="M1 36L12 15H72L84 36V43Q76 50 67 42Q59 52 51 42Q42 52 34 42Q25 52 17 42Q9 50 1 43Z" fill="#be6052"/><path d="M24 15L17 36V42Q25 52 34 42V36L36 15ZM48 15L51 36V42Q59 52 67 42V36L60 15Z" fill="#fff1cd"/><path d="M0 62H81" stroke="#f1cf99" stroke-width="6"/><g fill="#eed2a5" stroke="#8a5e48" stroke-width="5"><circle cx="16" cy="85" r="11"/><circle cx="67" cy="85" r="11"/></g><path d="M17 58a8 7 0 0 1 16 0M40 58a8 8 0 0 1 16 0" fill="#de9b57"/>',
-  14:'<ellipse cx="50" cy="83" rx="43" ry="13" fill="#779769" opacity=".4"/><path d="M50 31V83M16 70V84M83 70V84" stroke="#8a654d" stroke-width="7"/><ellipse cx="50" cy="63" rx="26" ry="12" fill="#fff0c8"/><ellipse cx="15" cy="69" rx="12" ry="6" fill="#bf855b"/><ellipse cx="84" cy="69" rx="12" ry="6" fill="#bf855b"/><path d="M5 37Q50 -18 95 37Q50 63 5 37" fill="#cb6c5a"/><path d="M23 44L50 9L76 44L60 48L50 15L41 48Z" fill="#fff0ce"/>',
-  15:'<path d="M2 50L50 25L98 50V64L50 90L2 65Z" fill="#b18358"/><path d="M4 49L50 24L96 49L50 75Z" fill="#d7a766"/>'+Array.from({length:9},(_,i)=>'<ellipse cx="'+(50+(i%3-Math.floor(i/3))*14)+'" cy="'+(26+(i%3+Math.floor(i/3))*8)+'" rx="15" ry="12" fill="'+['#7a9959','#a3b966','#91b679'][i%3]+'"/>').join('')
- };
- return '<svg class="miniature facade" aria-hidden="true" style="width:'+size+'px;height:'+size+'px" viewBox="0 0 100 100" stroke="none" fill="none">'+props[id]+'</svg>'
+// Empty beds show soil. A filled bed uses only the currently sown ingredient.
+function gardenBed(planted,ripe,fruit){
+ if(ripe&&fruit===0)return miniature(15,54);
+ return '<svg class="soil" viewBox="0 0 60 60" aria-hidden="true">'+
+  '<path fill="#af6337" d="m2 29 28-14 28 14v10L30 53 2 39Z"/>'+
+  '<path fill="#d89455" d="m2 29 28 14v10L2 39Z"/>'+
+  '<path fill="#995f38" stroke="#f6bb79" stroke-width="3" d="m2 29 28-14 28 14-28 14Z"/>'+
+  (planted?'<path fill="#83b744" d="M29 33Q8 35 8 21Q27 19 29 33M31 34Q33 20 52 22Q50 35 31 34"/>':
+   '<path stroke="#c48858" stroke-width="2" d="m15 30 13-7m-5 11 14-7m-5 10 12-6"/>')+
+  '</svg>'+(planted?image(C.TYPES[fruit]):'')
 }
 
 // Town coordinates use an oblique projection: an east/west tile is 2 × its depth.
@@ -2457,9 +2456,6 @@ function paintedProp(id,size){
 // remain independent, depth-sorted objects during camera moves.
 const M=P.market;
 const plots=[[-86,78,131],[107,88,110],[-104,-79,106],[102,-85,101],[-6,-192,122]];
-function miniature(id,size){
- return id<6?paintedHouse(id,size):paintedProp(id,size)
-}
 const parcSize=1100;
 let parkMap=null;
 const waterline=x=>183+14*Math.sin(x/86+.45)+x*.105;
@@ -2486,8 +2482,8 @@ function boothModels(){
    if(level===2&&!p.market.seats[j])yard+=atGround(x+(j%2===0?-43:43),y+2,15,20);
    for(let t=0;t<p.market.seats[j];t++)yard+=atGround(x+(x>0?1:-1)*(t?29:53),y+(t?47:23),14,31,'patio');
   }
-  if(old)yard+=atGround(x+38,y+13,7,p.market.trial===1?55:39,'starterCart');
-  const size=w*(level===2?1.02:old?.94:open?.94:.84);
+  if(old)yard+=atGround(x+45,y+14,7,p.market.trial===1?54:42,'starterCart');
+  const size=w*(level===2?1:old?.83:open?.9:.81);
   return yard+'<button type="button" data-do="house-'+j+'" class="shopPlot paint'+s+(open?' trading':' closed')+(j===shop&&deskOpen?' focusShop':'')+'" style="'+position(x,y+12)+';--w:'+size+'px" aria-label="'+shops[j]+'，'+(open?'营业中':'未开业')+'"><span class="shopBody">'+miniature(old?5:j,size)+light+(open?'<span class="chimney"></span>':'')+'</span>'+(next||j===shop&&deskOpen||open&&!j?'<b>'+tag+sign+'</b>':'')+'</button>'
  }).join('');
 }
@@ -2579,9 +2575,8 @@ function mountPark(el){
  '<div id="trailBar" aria-live="polite"></div><div id="districtHUD"></div><button id="riverTrip" data-do="river"></button><div id="lens"><button id="zoomIn" aria-label="放大地图">+</button><button id="zoomOut" aria-label="缩小地图">−</button><button id="locatePark" aria-label="全镇视角"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg></button></div><div id="counterDesk"></div>';
  parkMap={x:195,y:310,z:1,root,stage:$('parkSurface'),plane:$('parkPlane')};
  const m=parkMap;
- $('landmarks').innerHTML=atGround(0,16,6,63,'fountain')+atGround(-87,282,7,83)+
-  '<button class="marketStop" data-do="stock" style="'+position(-87,286)+'">食材市集</button>'+
-  Array.from({length:12},(_,i)=>{const x=i*36-189;return '<i class="glint" style="'+position(x,waterline(x)+Math.sin(i)*20,2)+';animation-delay:-'+(i*1.213)+'s"></i>'}).join('');
+ $('landmarks').innerHTML=atGround(0,16,6,58,'fountain')+atGround(-98,353,7,81)+
+  '<button class="marketStop" data-do="stock" style="'+position(-98,356)+'">食材市集</button>';
  paintGround($('greenway'));
  $('zoomIn').onclick=()=>zoomMap(m.z+.23);$('zoomOut').onclick=()=>zoomMap(m.z-.23);
  $('locatePark').onclick=()=>{deskOpen=false;drawTown();recenter()};
@@ -2627,15 +2622,15 @@ function refreshOrchard(){
  let beds='';
  for(let x=0;x<2;x++)for(let y=0;y<2;y++){
   const dx=(x-y)*32,dy=(x+y)*16;
-  beds+='<span class="seedBed" style="left:'+(dx+65)+'px;top:'+(dy+25)+'px">'+miniature(15,53)+(m.crop?image(C.TYPES[fruit]):'')+'</span>';
+  beds+='<span class="seedBed" style="left:'+(dx+65)+'px;top:'+(dy+25)+'px">'+gardenBed(m.crop,ripe,fruit)+'</span>';
  }
- $('farmPlot').innerHTML='<button class="orchard '+(ripe?'ripe':'')+'" data-do="farm" style="'+position(30,202)+'">'+beds+'<b>'+(!m.crop?'播种':ripe?'收获 × 3':'打烊后成熟')+'</b></button>'
+ $('farmPlot').innerHTML='<button class="orchard '+(ripe?'ripe':'')+'" data-do="farm" style="'+position(16,277)+'">'+beds+'<b>'+(!m.crop?'播种':ripe?'收获 × 3':'打烊后成熟')+'</b></button>'
 }
 function toOrchard(){
  deskOpen=false;drawTown();
  const m=parkMap;
 $('riverTrip').hidden=true;
- m.z=1.19;m.x=196;m.y=(114+$('counterDesk').offsetTop)/2-230*m.z;setCamera(true);
+ m.z=1.19;m.x=196;m.y=(114+$('counterDesk').offsetTop)/2-295*m.z;setCamera(true);
 }
 
 // The shop drawer and the end-of-day till both use the same inventory as the recipe book.
@@ -2815,12 +2810,12 @@ function questText(q){
  const missing=P.recipes[i].filter(k=>!p.stock[k]).map(k=>supplies[k]).join('、');
  const replay=!!p.stars[level],play=replay?'重玩第 '+level+' 关提星':'通过第 '+level+' 关';
  switch(action){
-  case 'star':return [j?'开设'+shopName:'赚第一颗星，修好小屋',j?'还差 '+(cost-stars)+' 星，开店可卖'+cake:play+'，开店卖草莓纸杯糕。',replay?'去提星':'去闯关'];
+  case 'star':return [j?'开设'+shopName:'修好草莓小屋',j?'还差 '+(cost-stars)+' 星，开店可卖'+cake:play+'赚星星，开店卖纸杯糕',replay?'去提星':'去闯关'];
   case 'previous':return ['先开设'+shops[j-1],'相邻摊位开张后才能继续。','去看看'];
   case 'open':return ['开设'+shopName,'用 '+cost+' 颗星开店，解锁'+cake+'。','去开店'];
   case 'select':return ['换回'+cake,who+'在等这份甜点。其他库存会保留。','换招牌'];
   case 'bake':return ['做一份'+cake,who+'来下单啦，食材已备好。','去烘焙'];
-  case 'sell':return ['把甜点交给'+who,'点交单或顾客气泡，收取 '+price+' 金币。','去交单'];
+  case 'sell':return ['把甜点交给'+who,cake+'已装盒，交单收 '+price+' 金币','去交单'];
   case 'close':return ['已交单，收银打烊','结算后可领「'+giftName(j)+'」。','去结算'];
   case 'gift':return [shopName+'开张礼',giftName(j)+' · 三消时免费用','领取'];
   case 'full':return ['今天已满客','先打烊，明天再招待'+who+'。','去打烊'];
@@ -2853,7 +2848,7 @@ function renderQuest(){
  bar.dataset.step=key;
  bar.innerHTML='<button class="logPage" data-do="journal" aria-label="查看开店手记和后续奖励">'+
   (a==='gift'?giftArt(j):dessertArt(q.i,41))+'<span><small>'+tag+'  ›</small><b>'+title+'</b><em>'+line+'</em></span></button>'+
-  '<button id="routeGo" data-do="'+(isTill?'finish':here?'journal':'route')+'" class="'+(here?'subtle':'')+'">'+(here?'步骤':label)+'</button>';
+  '<button id="routeGo" data-do="'+(isTill?'finish':here?'journal':'route')+'" class="'+(here||target===$('start')?'subtle':'')+'">'+(here?'步骤':label)+'</button>';
  const next=currentTarget(q);
  next?.classList.add('nextAction');
  if(old&&old!==key&&!lowMotion.matches)bar.animate([{translate:'0 -6px',opacity:.6},{translate:'0 0',opacity:1}],{duration:240});
@@ -3225,7 +3220,7 @@ function resetImpact(){
 }
 function buildMeters(){
  const bar=$('meters');
- bar.innerHTML=C.flavors.map(t=>'<button class="tank" data-jar="'+t+'" style="--juice:'+hues[t]+'">'+image(t)+'<b>0</b><i><em></em></i></button>').join('');
+ bar.innerHTML=C.flavors.map(t=>'<button class="tank" data-jar="'+t+'" style="--juice:'+hues[t]+'">'+image(t)+'<b>0</b><i></i></button>').join('');
  $('streak').hidden=true;
  refreshMeters(state);
 }
@@ -3233,7 +3228,7 @@ function refreshMeters(s){
  for(const el of $('meters').children){
   const t=el.dataset.jar,n=s.energy[t];
   el.querySelector('b').textContent=Math.min(12,n);
-  el.querySelector('em').style.width=Math.min(100,100*n/C.limit)+'%';
+  el.style.setProperty('--fill',Math.min(100,100*n/C.limit)+'%');
   el.classList.toggle('charged',n>=12);
   if(n>12)el.dataset.extra='+'+(n-12);else delete el.dataset.extra;
   el.setAttribute('aria-label',C.boostNames[t]+'，已收集 '+n+' 颗，每 '+C.limit+' 颗触发，点按查看规则');
@@ -3567,10 +3562,50 @@ function pay(s,k){
  s.used.add(k)
 }
 const cues={row:'点选一行，用擀面杖清掉它',paint:'点一颗普通糖，变成目标颜色',jar:'点一种颜色，清除全部同色糖'};
+// A long press is a read-only preview. Discard the follow-up click on release.
+const toolDock=document.querySelector('#game .tool-dock');
+let toolHold=null,peekTimer,peekFade,ignoreToolClick=false;
+function clearToolPreview(){
+ clearTimeout(peekTimer);clearTimeout(peekFade);
+ toolHold=null;$('toolTip').hidden=true
+}
+function toolInfo(b){
+ const id=b.dataset.tool;
+ if(!id)return '提示 · 标出可以交换的两颗甜点';
+ const text={row:'清掉选中行的甜点',jar:'清掉全盘同色甜点',
+  plus:state.id===-2?'换一份加分订单':state.id?'立即增加 3 步':'立即增加 5 秒',
+  paint:paintTarget()?'把普通甜点变成目标颜色':'把普通甜点变成横条纹糖'};
+ return b.title+' · '+text[id]
+}
+toolDock.addEventListener('contextmenu',e=>e.preventDefault());
+toolDock.addEventListener('pointerdown',e=>{
+ const b=e.target.closest('button');
+ if(!e.isPrimary||e.button!==0||!b||b.disabled||!ready())return;
+ clearToolPreview();ignoreToolClick=false;
+ toolHold={id:e.pointerId,x:e.clientX,y:e.clientY};
+ b.setPointerCapture(e.pointerId);
+ peekTimer=setTimeout(()=>{
+  if(!ready())return;
+  ignoreToolClick=true;$('toolTip').textContent=toolInfo(b);$('toolTip').hidden=false
+ },380)
+});
+toolDock.addEventListener('pointermove',e=>{
+ if(toolHold?.id===e.pointerId&&Math.hypot(e.clientX-toolHold.x,e.clientY-toolHold.y)>12){
+  ignoreToolClick=true;clearToolPreview()
+ }
+});
+toolDock.addEventListener('lostpointercapture',e=>{
+ if(e.pointerId!==toolHold?.id)return;
+ clearTimeout(peekTimer);toolHold=null;
+ if(!$('toolTip').hidden)peekFade=setTimeout(clearToolPreview,1250)
+});
+toolDock.addEventListener('click',e=>{
+ if(ignoreToolClick&&e.detail){e.stopImmediatePropagation();e.preventDefault()}
+},true);
 for(const b of tools)b.onclick=()=>{
  const id=b.dataset.tool,s=state;if(!ready()||s.used.has(id))return;
  const was=s.tool;resetPick();
- if(!progress.tools[id]&&s.heat<C.COST[id]){say('再消 '+(C.COST[id]-s.heat)+' 颗，热力就够了');return}
+ if(!progress.tools[id]&&s.heat<C.COST[id]){say(b.title+'还差 '+(C.COST[id]-s.heat)+' 点热力');return}
  if(id==='plus'){
   if(s.id===-2){const t=Object.keys(s.goals)[0];s.goals={[C.TYPES[(C.TYPES.indexOf(t)+1)%6]]:6};s.counts={};say('换了一份加分订单')}else if(s.id){s.moves+=3;say('额外获得 3 步')}else{s.deadline+=5000;tick();say('增加 5 秒')}
   pay(s,id);pop(1);

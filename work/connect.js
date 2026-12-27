@@ -215,10 +215,50 @@ function pay(s,k){
  s.used.add(k)
 }
 const cues={row:'点选一行，用擀面杖清掉它',paint:'点一颗普通糖，变成目标颜色',jar:'点一种颜色，清除全部同色糖'};
+// A long press is a read-only preview. Discard the follow-up click on release.
+const toolDock=document.querySelector('#game .tool-dock');
+let toolHold=null,peekTimer,peekFade,ignoreToolClick=false;
+function clearToolPreview(){
+ clearTimeout(peekTimer);clearTimeout(peekFade);
+ toolHold=null;$('toolTip').hidden=true
+}
+function toolInfo(b){
+ const id=b.dataset.tool;
+ if(!id)return '提示 · 标出可以交换的两颗甜点';
+ const text={row:'清掉选中行的甜点',jar:'清掉全盘同色甜点',
+  plus:state.id===-2?'换一份加分订单':state.id?'立即增加 3 步':'立即增加 5 秒',
+  paint:paintTarget()?'把普通甜点变成目标颜色':'把普通甜点变成横条纹糖'};
+ return b.title+' · '+text[id]
+}
+toolDock.addEventListener('contextmenu',e=>e.preventDefault());
+toolDock.addEventListener('pointerdown',e=>{
+ const b=e.target.closest('button');
+ if(!e.isPrimary||e.button!==0||!b||b.disabled||!ready())return;
+ clearToolPreview();ignoreToolClick=false;
+ toolHold={id:e.pointerId,x:e.clientX,y:e.clientY};
+ b.setPointerCapture(e.pointerId);
+ peekTimer=setTimeout(()=>{
+  if(!ready())return;
+  ignoreToolClick=true;$('toolTip').textContent=toolInfo(b);$('toolTip').hidden=false
+ },380)
+});
+toolDock.addEventListener('pointermove',e=>{
+ if(toolHold?.id===e.pointerId&&Math.hypot(e.clientX-toolHold.x,e.clientY-toolHold.y)>12){
+  ignoreToolClick=true;clearToolPreview()
+ }
+});
+toolDock.addEventListener('lostpointercapture',e=>{
+ if(e.pointerId!==toolHold?.id)return;
+ clearTimeout(peekTimer);toolHold=null;
+ if(!$('toolTip').hidden)peekFade=setTimeout(clearToolPreview,1250)
+});
+toolDock.addEventListener('click',e=>{
+ if(ignoreToolClick&&e.detail){e.stopImmediatePropagation();e.preventDefault()}
+},true);
 for(const b of tools)b.onclick=()=>{
  const id=b.dataset.tool,s=state;if(!ready()||s.used.has(id))return;
  const was=s.tool;resetPick();
- if(!progress.tools[id]&&s.heat<C.COST[id]){say('再消 '+(C.COST[id]-s.heat)+' 颗，热力就够了');return}
+ if(!progress.tools[id]&&s.heat<C.COST[id]){say(b.title+'还差 '+(C.COST[id]-s.heat)+' 点热力');return}
  if(id==='plus'){
   if(s.id===-2){const t=Object.keys(s.goals)[0];s.goals={[C.TYPES[(C.TYPES.indexOf(t)+1)%6]]:6};s.counts={};say('换了一份加分订单')}else if(s.id){s.moves+=3;say('额外获得 3 步')}else{s.deadline+=5000;tick();say('增加 5 秒')}
   pay(s,id);pop(1);

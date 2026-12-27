@@ -1,59 +1,88 @@
 /* Play screen. The app is scaled uniformly from 390 × 694 through 390 × 900. */
 #game.screen{
  --room:calc(var(--height,694px) - 694px);
- --paper:#fffaf1;--cocoa:#59372b;--sub:#8a6656;
+ --cocoa:#62392b;--sea:#853820;
  color:var(--cocoa);font-variant-numeric:tabular-nums;
  justify-content:start;gap:0;
- padding:calc(4px + var(--room)*.07) 0 calc(9px + var(--room)*.105);
- background:linear-gradient(180deg,#ffe6cd 0%,#fff1df 28%,#fff1dd 71%,#ffe4c9);
+ padding:calc(16px + var(--room)*.115) 0 0;
+ background:#ffe2b4;
 }
-#game.screen.on:before{
- inset:0;opacity:.13;filter:none;
- background:var(--street) center bottom/cover no-repeat;
- mask-image:linear-gradient(#000,transparent 22%,transparent 61%,#000 94%);
+#game[data-chapter="1"]{background:#f6eabe}
+#game[data-chapter="2"]{background:#f3ded4}
+#game[data-chapter="3"]{background:#ffe3cc}
+#game[data-chapter="4"]{background:#f2dedf}
+#game[data-chapter="5"]{background:#ffdcce}
+#game.screen.on:before{content:none}
+body:has(#game.on){background:#f7d8a7}
+body:has(#game.on):before{opacity:.1}
+#game .awning{position:absolute;top:0;left:0;width:100%;height:calc(15px + var(--room)*.065);
+ stroke:none;pointer-events:none}
+#game header{height:44px;padding:0 9px;gap:3px}
+#game header .round{
+ height:44px;width:44px;font-size:17px;color:var(--sea);padding:0;
+ background:none;border:none;box-shadow:none
 }
-#game.screen.on:not([data-chapter="0"]):before{background-image:var(--roads);background-position:var(--roadPos) 85%;background-size:500% auto}
-body:has(#game.on){background:#fae9d7}
-body:has(#game.on):before{opacity:.13}
-#game header{height:calc(44px + var(--room)*.07);padding:0 14px}
-#game header .round{height:44px;width:44px;font-size:17px;color:#764937;background:radial-gradient(circle,#fffaf1 56%,transparent 59%);border:none;box-shadow:none}
-#game header .round svg{stroke-width:3.4}
-#game #levelTitle{background:none;text-shadow:none;font-size:19px;line-height:1.3;letter-spacing:.035em;font-weight:850}
-#levelTitle small{vertical-align:1px;border-right:1px solid #ce9d7b;color:#87553b;font-size:14px;letter-spacing:0;font-weight:650}
+#game header .round svg{stroke-width:3.5}
+#game #recipe svg{width:21px;height:21px;stroke-width:2.2}
+#game #levelTitle{flex:1;text-align:left;padding-left:6px;color:#683429;background:none;text-shadow:none;font-size:18px;line-height:1.3;letter-spacing:.035em;font-weight:850}
+#levelTitle small{vertical-align:1px;border-right:1px solid #bd9167;color:#783f25;font-size:14px;letter-spacing:0;font-weight:750}
 
-/* One status surface. Label, collected quantity, and total stay on stable baselines. */
+/* The order plate stays centered regardless of the length of the score. */
 #game .hud{
- margin-top:calc(4px + var(--room)*.045);width:360px;height:calc(60px + var(--room)*.08);
- grid-template-columns:77px 1fr 83px;background:var(--paper);border:0;border-radius:21px;
- box-shadow:0 2px 0 #a4633019,0 4px 13px #8c43120a;
+ margin-top:calc(4px + var(--room)*.07);width:366px;height:calc(66px + var(--room)*.08);
+ grid-template-columns:84px 1fr 84px;gap:6px;background:none;border:0;box-shadow:none;
 }
-#game .stat small{font-size:12px;font-weight:600;color:var(--sub)}
+#game .stat small{font-size:12px;font-weight:700;color:#91614b}
 #game .stat b{font-variant-numeric:tabular-nums}
-#game #moves{font-size:26px;color:#cb502f;line-height:1.28;margin-top:0}
-#game #moves.endless{font-size:17px;line-height:1.4}
-#game #moves.urgent{animation:none;color:#c11f42}
-#game #score{font-size:16px;color:#775342;line-height:1.4;margin-top:3px}
-#game .order{gap:14px;min-height:36px;border-color:#f1dfcd}
-#targets .target{gap:5px}
-#targets .target img,#targets .target>i{width:32px;height:32px;object-fit:contain;filter:drop-shadow(0 1px 1px #763a1928)}
+#game .counter,#game .order{
+ position:relative;display:flex;align-items:center;justify-content:center;height:100%;border:0;
+ border-radius:8px;box-shadow:none;background:#fff4d9
+}
+#game .counter{
+ flex-direction:column;color:#fff7d5;background:#80412c
+}
+#game #unit{color:#ffefcf;line-height:16px;letter-spacing:.08em}
+#game #moves{font-size:32px;color:#ffdf7a;line-height:1.08;margin:0;text-shadow:none}
+#game #moves.endless{font-size:20px;line-height:1.6}
+#game #moves.urgent{animation:none;color:white}
+#game .counter:has(.urgent){background:#bd313d}
+#game .order{gap:9px;min-height:36px;padding-bottom:2px}
+#targets .target{gap:4px}
+#targets .target img,#targets .target>i{width:33px;height:33px;object-fit:contain;filter:none}
+#targets .target:only-child img,#targets .target:only-child>i{width:44px;height:44px;margin-right:6px}
 #targets .target small{font-size:11.5px}
 #targets .target b{margin-top:1px;font-size:19px}
-#targets .target em{font-style:normal;font-size:14px;color:#946d57;font-weight:600;margin-left:1px}
+#targets .target em{font-style:normal;font-size:14px;color:#956146;font-weight:700}
 #targets .target.done b{font-size:13px}
+#targets .target:only-child b{font-size:23px}
+#targets .target:only-child em{font-size:17px}
+#game .tally{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#683429}
+#game .points,#game #oven{position:relative;display:flex;align-items:center;justify-content:center;width:86px;gap:3px}
+#game .points{height:27px}
+#game #score{font-size:16px;line-height:1}
+#game .points svg{width:19px;height:19px;flex:none;filter:none}
+#game #oven{height:38px;line-height:1;padding-bottom:6px;font:750 13px Arial}
+#game #oven svg{width:17px;height:20px}
+#game #oven i{position:absolute;bottom:2px;left:7px;right:7px;height:5px;background:#d6a976;border-radius:20px;box-shadow:none}
+#game #heatBar{background:#ef6b27}
+#game #heat{font-size:13px}
 
-/* The rim and cells share the same origin. No artwork contains a second grid. */
-#game .board-wrap{width:360px;height:360px;margin-top:calc(12px + var(--room)*.09);filter:none;
- background:linear-gradient(#fff8e8,#ffe8c4);border-radius:23px;
- box-shadow:inset 0 2px 0 #fffdf7, 0 3px 0 #e4b47e,0 6px 10px #924d1d20,0 0 0 1px #edc8a4}
-#game .board{top:8px;left:8px;width:344px;height:344px;border-radius:15px;
- background:#f0cda9;box-shadow:inset 0 1px 3px #b57e5655,0 1px #fff9eb}
+/* One wafer rim, one inset tray. Cell, piece, effect and touch coordinates match. */
+#game .board-wrap{width:376px;height:376px;margin-top:calc(13px + var(--room)*.14);filter:none;
+ background:#efaf62;border-radius:13px;
+ box-shadow:0 0 0 2px #884525,0 4px #884525}
+#game .board{top:8px;left:8px;width:360px;height:360px;border-radius:7px;
+ background:#6a9ca9;box-shadow:0 0 0 2px #804528}
 #game .slots{border-radius:inherit;overflow:hidden}
+#game .slot{--tile:#c8e9ea}
+#game .slot:is(:nth-child(16n+2),:nth-child(16n+4),:nth-child(16n+6),:nth-child(16n+8),
+ :nth-child(16n+9),:nth-child(16n+11),:nth-child(16n+13),:nth-child(16n+15)){--tile:#a1d4df}
 #game .slot[data-jam="0"]:not(.chosen,.suggest,.missing,:focus-visible):before{
- inset:1px;border-radius:7px;background:#f8e1c8;box-shadow:inset 0 1px 1px #fff1df88
+ inset:.55px;border-radius:4px;background:var(--tile);box-shadow:none
 }
-#game .slot.missing:before{background:#c8956d;box-shadow:inset 0 3px 5px #8b512e55}
-#game .slot.suggest:before,#game .slot.chosen:before{animation:none;background:#ffecbb;box-shadow:inset 0 0 0 2px #ec8051}
-#game .slot.suggest,#game .slot.chosen{outline:2px solid #e77747!important;outline-offset:-2px!important}
+#game .slot.missing:before{background:#41748a;box-shadow:inset 0 3px 5px #21425c8c}
+#game .slot.suggest:before,#game .slot.chosen:before{animation:none;background:#fff2ab;box-shadow:inset 0 0 0 3px #ff9946}
+#game .slot.suggest,#game .slot.chosen{outline:2px solid #e86622!important;outline-offset:-2px!important}
 #game .slot[data-jam="1"]:before{background:#ec95a1;box-shadow:inset 0 0 0 1px #d7657c}
 #game .slot[data-jam="2"]:before{background:linear-gradient(140deg,#b74f70 48%,#a84167 49%);box-shadow:inset 0 0 0 2px #903357,inset 0 0 0 3px #fac0bc}
 #game .slot:not([data-jam="0"]):after{right:4px;bottom:4px;width:5px;height:5px}
@@ -63,7 +92,7 @@ body:has(#game.on):before{opacity:.13}
 #game .tile.iceLayer.frosted{background:linear-gradient(145deg,#d9f9ff90,#78a9fd5e 48%,#ebfdffa6 50%,#6595ef7d 57%);box-shadow:inset 0 0 0 2px #e2f5ff,inset 0 0 0 4px #5488db}
 #game .tile.tied:before,#game .tile.tied:after{height:4px;border-color:#675f68}
 #game .tile.glaze{box-shadow:inset 0 0 0 3px #e5a23b,inset 0 0 7px 3px #ffb60055}
-#game .piece img{width:79%;height:79%;filter:drop-shadow(0 1.4px 1px #6d391836)}
+#game .piece img{width:82%;height:82%;filter:none}
 #game .piece[data-type=candy] img{width:84%;height:84%}
 #game .piece.sel img{transform:scale(1.1)}
 #game .piece:before{animation:none}
@@ -71,53 +100,52 @@ body:has(#game.on):before{opacity:.13}
 /* The original effect canvas has 40 units of bleed on all four edges. */
 #game .sugar{inset:50% auto auto 50%;transform:translate(-50%,-50%);width:calc(100% * 408 / 328);height:auto}
 
-/* Give the companion one short line. Live streaks share the line with the tip. */
-#partner{position:relative;--pulse:#fb8558;flex:1;min-height:0;display:grid;grid-template-columns:88px 1fr;
- grid-template-rows:32px 48px;align-content:center;align-items:center;width:360px;isolation:isolate;
- padding-top:4px}
-#helperAura{position:absolute;left:43px;top:50%;translate:-50% -50%;width:76px;height:76px;pointer-events:none}
-#partner #helper{position:relative;left:auto;top:auto;width:86px;height:80px;display:grid;place-items:center;grid-column:1;grid-row:1/3}
-#partner #helper .baker{font-size:min(78px,calc(66px + var(--room)*.12))!important;animation:none}
-#partner #helper .paw.right{animation:none}
-#partner #helper:before{content:"";width:70%;height:10px;position:absolute;top:93%;border-radius:50%;background:radial-gradient(ellipse,#74341636,transparent 73%)}
-#partner .partnerLine{display:flex;align-items:center;justify-content:space-between;min-width:0;gap:4px;padding:0 7px;grid-column:2;grid-row:1}
-#partner #combo{position:static;font-size:13px;font-weight:650;color:#794a34;line-height:1.32;text-shadow:none;white-space:normal;text-align:left;text-wrap:balance;overflow-wrap:anywhere}
+/* The middle column is reserved for the animated baker and its effects. */
+#partner{position:relative;--pulse:#fb8558;--hero:min(88px,calc(62px + var(--room)*.18));
+ flex:1;min-height:0;display:grid;grid-template-rows:var(--hero) auto;grid-template-columns:1fr;
+ align-content:center;align-items:center;justify-items:center;width:360px;isolation:isolate;
+ row-gap:calc(2px + var(--room)*.06);padding-top:6px}
+#helperAura,#partner #helper,#meters{grid-column:1;grid-row:1}
+#helperAura{position:relative;width:var(--hero);height:var(--hero);pointer-events:none}
+#partner #helper{position:relative;left:auto;top:auto;width:92px;height:var(--hero);display:grid;place-items:center}
+#partner #helper .baker{font-size:var(--hero)!important;filter:drop-shadow(0 2px 1px #73382036)}
+#partner #toolTip{grid-area:2/1;color:#fff9e7;background:#27536a;padding:5px 10px;font-size:13px;line-height:16px;border-radius:6px;font-weight:650}
+#partner #toolTip:not([hidden])+.partnerLine{visibility:hidden}
+#partner .partnerLine{display:flex;align-items:center;justify-content:center;gap:10px;min-height:25px;grid-column:1;grid-row:2}
+#partner #combo{position:static;font-size:13px;font-weight:700;color:#704733;line-height:1.24;text-shadow:none;white-space:normal;text-align:center;text-wrap:balance;overflow-wrap:anywhere}
 #streak{flex:none;display:flex;align-items:baseline;gap:3px;color:#805131;line-height:1}
 #streak small{font-size:12px;font-weight:700}
 #streak b{font:900 italic 23px/1 Arial;letter-spacing:-1px}
 #streak.lively{color:#287199}#streak.blazing{color:#bc3951}#streak.magical{color:#8d389a}
-#meters{display:grid;grid-template-columns:repeat(4,1fr);grid-row:2;grid-column:2;isolation:isolate}
-.tank{position:relative;display:grid;grid-template-columns:26px 21px;grid-template-rows:27px 5px;align-items:center;justify-content:center;gap:3px;height:48px;padding:3px 3px 6px;border-radius:12px}
-.tank img{width:25px;height:25px;object-fit:contain}
-.tank b{font:750 15px Arial;color:#654032;text-align:center}
-.tank i{display:block;height:5px;background:#e7cdb2;grid-column:1/3;border-radius:8px;overflow:hidden}
-.tank em{display:block;height:100%;background:var(--juice);border-radius:inherit;transition:width .2s ease-out}
-.tank.charged{background:#fffaf0;box-shadow:inset 0 0 0 1.5px var(--juice)}
-.tank[data-extra]:after{content:attr(data-extra);position:absolute;right:0;top:-6px;background:#fffaf1;color:var(--cocoa);border:1px solid var(--juice);border-radius:12px;padding:0 4px;font:700 11px Arial}
-.tank:active{background:#fff8ec}
+#meters{display:grid;grid-template-columns:58px 58px 104px 58px 58px;isolation:isolate}
+.tank{position:relative;display:grid;place-items:center;height:52px;border-radius:50%}
+.tank:nth-child(3){grid-column:4}
+.tank i,.tank i:after{position:absolute;border-radius:50%;z-index:-1}
+.tank i{width:40px;height:40px;inset:6px 9px;background:conic-gradient(var(--juice) var(--fill),#c49b6b 0)}
+.tank i:after{content:"";inset:3px;background:#f1fbf6}
+.tank img{width:24px;height:24px;object-fit:contain;translate:-1px -1px}
+.tank b{position:absolute;bottom:1px;right:3px;min-width:19px;height:19px;padding:0 2px;
+ font:800 12px/17px Arial;color:#fff;text-align:center;border-radius:12px;background:#73432c;border:1px solid #fffef5}
+.tank.charged i:after{inset:5px}
+.tank.charged b{background:#963b40}
+.tank[data-extra]:after{content:attr(data-extra);position:absolute;right:1px;top:-6px;background:#fffaf1;color:var(--cocoa);border:1px solid var(--juice);border-radius:12px;padding:0 4px;font:700 11px Arial}
 
-/* The heat meter explains the costs directly underneath it. */
-#game .worktop{width:360px;height:calc(108px + var(--room)*.13);border-radius:22px;background:#fffbf4ed;
- display:flex;flex-direction:column;align-items:center;box-shadow:0 2px 0 #9b5f2c18;flex:none}
-.tool-strip{width:326px;display:flex;justify-content:space-between;align-items:center;height:calc(42px + var(--room)*.05);border-bottom:1px solid #f1dfcd}
-#game .tool-strip button{height:100%;font-size:12.5px;font-weight:650;display:flex;gap:6px;align-items:center;color:#764d37;padding:0;background:none}
-#game #oven svg{width:16px;height:19px}
-#game #oven i{position:static;width:76px;height:6px;background:#eddac5;border-radius:20px;box-shadow:none}
-#game #heatBar{background:#ed994a}
-#game #heat{font:650 12px Arial;color:#815538;min-width:44px;text-align:left}
-#game #recipe svg{width:16px;height:16px;stroke-width:2;color:#995936}
-#game .tool-dock{flex:1;width:348px;justify-content:space-around;background:none;box-shadow:none;border:none;min-height:0}
-#game .tool-dock button{width:65px;min-height:56px;line-height:16px;font-size:12px;color:#6d4736;font-weight:650;gap:2px}
-#game .tool-dock i{width:36px;height:36px;filter:none}
+/* Individual porcelain buttons. Keep tool names available to help and assistive technology. */
+#game .tool-dock button>span,#game .readOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#game .worktop{display:flex;align-items:center;justify-content:center;flex:none;height:calc(68px + var(--room)*.165);
+ width:100%;position:relative;isolation:isolate;padding-bottom:calc(1px + var(--room)*.055)}
+#game .worktop:before{content:"";position:absolute;inset:0;z-index:-1;background:#fff2d2}
+#game .tool-dock{position:relative;width:362px;justify-content:space-around;background:none;box-shadow:none;border:none;height:62px}
+#game .tool-dock button{width:62px;height:58px;position:relative;-webkit-touch-callout:none}
+#game .tool-dock #hint:before{content:"";position:absolute;width:44px;height:44px;border-radius:50%;background:#ffdda3}
+#game .tool-dock i{width:44px;height:44px;filter:none;border-radius:50%;margin-bottom:2px}
 #game #hint i{border:0;box-shadow:none;background:none}
-#game #hint svg{width:30px;height:30px}
-#game .tool-dock .cold i{filter:saturate(.48);opacity:.8}
-#game .tool-dock [data-tool] i:after{line-height:14px;height:15px;min-width:18px;border:1px solid #fffaf1;font-weight:700;right:-8px;bottom:0;background:#f0e5d8;color:#806352}
-#game .tool-dock .hot i:after{background:#e3edcf;color:#46612a}
-#game .tool-dock .armed i{outline:2px solid #cf6839;background-color:#ffebc3}
-#game .tool-dock .armed i:after{background:#bc5227;color:white}
-#game .tool-dock button:disabled{opacity:.48}
-#game .tool-dock [data-tool] i:after{font-size:11px}
-#game #heat{font-size:13px}
-#game #skipEncore{bottom:calc(18px + var(--room)*.13)}
-@media(prefers-reduced-motion:reduce){.tank em{transition:none}}
+#game #hint svg{width:32px;height:32px}
+#game .tool-dock .cold i{filter:saturate(.64)}
+#game .tool-dock [data-tool] i:after{height:18px;line-height:16px;min-width:21px;border:1.5px solid #fffaf1;font-weight:800;right:-6px;bottom:-3px;background:#865f4b;color:#fff;font-size:12px;box-shadow:none}
+#game .tool-dock .hot i:after,#game .tool-dock .stocked i:after{background:#468448}
+#game .tool-dock .armed i{outline:3px solid #c54922;outline-offset:2px;transform:none}
+#game .tool-dock .armed i:after{background:#bc5227}
+#game .tool-dock button:disabled{opacity:.59}
+#game #skipEncore{bottom:calc(10px + var(--room)*.1)}
+body.gentle #partner #helper .baker{animation:none}

@@ -8,7 +8,7 @@ function resetImpact(){
 }
 function buildMeters(){
  const bar=$('meters');
- bar.innerHTML=C.flavors.map(t=>'<button class="tank" data-jar="'+t+'" style="--juice:'+hues[t]+'">'+image(t)+'<b>0</b><i><em></em></i></button>').join('');
+ bar.innerHTML=C.flavors.map(t=>'<button class="tank" data-jar="'+t+'" style="--juice:'+hues[t]+'">'+image(t)+'<b>0</b><i></i></button>').join('');
  $('streak').hidden=true;
  refreshMeters(state);
 }
@@ -16,7 +16,7 @@ function refreshMeters(s){
  for(const el of $('meters').children){
   const t=el.dataset.jar,n=s.energy[t];
   el.querySelector('b').textContent=Math.min(12,n);
-  el.querySelector('em').style.width=Math.min(100,100*n/C.limit)+'%';
+  el.style.setProperty('--fill',Math.min(100,100*n/C.limit)+'%');
   el.classList.toggle('charged',n>=12);
   if(n>12)el.dataset.extra='+'+(n-12);else delete el.dataset.extra;
   el.setAttribute('aria-label',C.boostNames[t]+'，已收集 '+n+' 颗，每 '+C.limit+' 颗触发，点按查看规则');

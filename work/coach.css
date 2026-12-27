@@ -1,29 +1,27 @@
 /* The one active errand stays above the village, separate from the camera. */
-#trailBar{position:absolute;left:13px;right:13px;top:72px;height:76px;display:flex;align-items:center;padding:7px 10px 7px 9px;gap:5px;background:#fffdf4f7;border-radius:19px;box-shadow:0 2px 12px #38432c18,0 1px 0 #6e765023}
+#trailBar{position:absolute;left:0;right:0;top:64px;height:76px;display:flex;align-items:center;padding:6px 15px 8px;gap:8px;background:#fff5d9;border-top:1px solid #efd8ae}
 .logPage{display:flex;align-items:center;flex:1;text-align:left;gap:9px;min-width:0;min-height:58px}
 .logPage .sculpt,.giftArt{display:block;background-repeat:no-repeat;flex:none}
 .giftArt{height:41px;width:41px;background-size:contain;background-position:center}
 .logPage>span:last-child{display:grid;gap:2px;flex:1}
-#town .logPage small{font-size:11.5px;color:#507450;font-weight:750;line-height:15px}
+#town .logPage small{font-size:11.5px;color:#a44830;font-weight:750;line-height:15px}
 .logPage b{font-size:16px;line-height:21px;color:#51392c}
 .logPage em{font-weight:550;color:#76614d;font-size:12px;line-height:16px;font-style:normal}
-#routeGo,.questLink{border-radius:16px;background:#557557;padding:0 11px;color:#fffcf0;height:39px;font-size:13px;white-space:nowrap}
+#routeGo,.questLink{border-radius:7px;background:#36774d;padding:0 11px;color:#fffcf0;height:39px;font-size:13px;white-space:nowrap}
 #routeGo.subtle{background:#e7eddb;color:#46614a}
 #townContent.onTrail #districtHUD{top:155px}
 #town.on~#toast{top:30%}
-#town .nextAction:not(.shopPlot){outline:2px solid #e0ac4a;outline-offset:2px}
+#town #routeGo.subtle{background:none;color:#945032;padding-right:3px}
 #town .nextAction.shopPlot b{background:#517551;color:#fffdf2}
 #town .nextAction.shopPlot:after{content:"";position:absolute;top:-14px;left:50%;translate:-50% 0;border-top:14px solid #44724a;border-inline:11px solid transparent;filter:drop-shadow(0 2px 1px #fff9e0)}
 @media(prefers-reduced-motion:no-preference){
  body:not(.gentle) #town .nextAction.shopPlot:after{animation:labelHop 1.4s ease-in-out infinite}
- body:not(.gentle) #town .nextAction:not(.shopPlot){animation:coachPulse 1.7s ease-out 3}
  body:not(.gentle) #board.learnSwap:after{animation:swipeCue 1.6s ease-in-out infinite}
 }
-@keyframes coachPulse{45%{outline-offset:5px;outline-color:#e0a74955}}
 @keyframes labelHop{50%{translate:-50% -5px}}
 #board.learnSwap:after{content:"↓";position:absolute;left:56.25%;top:34%;z-index:8;border-radius:50%;background:#fffef0ea;box-shadow:0 2px 5px #7a231942;border:1.5px solid #fff7da;width:25px;height:25px;line-height:23px;font-size:22px;text-align:center;font-weight:900;color:#af452c;pointer-events:none;translate:-50% 0}
 @keyframes swipeCue{0%,90%,100%{opacity:0;transform:translateY(-9px)}20%{opacity:1;transform:translateY(-9px)}66%,80%{opacity:1;transform:translateY(24px)}85%{opacity:0;transform:translateY(24px)}}
-.openingPerk{display:flex;align-items:center;gap:10px;margin:4px 0;padding:7px 10px;border-radius:13px;background:#f5ebd8;color:#6b5241;font-size:13px;line-height:18px}
+.openingPerk{display:flex;align-items:center;gap:10px;margin:4px 0;padding:7px 0 2px;border-top:1px solid #f0dbbb;color:#6b5241;font-size:13px;line-height:18px}
 #town .openingPerk b{font-size:14px}
 #town .openingPerk small{display:block;color:#785840;font-weight:550}
 .tryCart{display:block;width:100%;height:37px;color:#885435;font-size:13px}

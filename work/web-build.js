@@ -40,7 +40,11 @@ async function build(){
   const buf=fs.readFileSync('work/'+filename+'.webp');
   const name=filename+'-v5.webp';
   fs.writeFileSync(path.join(out,name),buf);
-  urls.set('data:image/webp;base64,'+buf.toString('base64'),name);
+  // The shop and trees are mandatory on the first interactive frame. Keep the
+  // original atlas dimensions so source rectangles stay pixel-aligned.
+  const src='data:image/webp;base64,'+buf.toString('base64');
+  const cover=k==='market'?await sharp(buf).webp({quality:81,alphaQuality:88,effort:5}).toBuffer():null;
+  urls.set(src,cover?'data:image/webp;base64,'+cover.toString('base64'):name);
  }
  fs.copyFileSync('work/cafe.wav',path.join(out,'cafe-v5.wav'));
  fs.copyFileSync('work/terrace.mp3',path.join(out,'terrace-v6.mp3'));
@@ -51,7 +55,7 @@ async function build(){
  .replace(/audio\?\?=new/g,'if(!audio)audio=new')
  .replace(/progress\.(music|vibrate|reduce)\?\?=(true|false)/g,'if(progress.$1==null)progress.$1=$2')
  .replace("initSettings();buildBoardDom();show('home');audioButton();","initSettings();buildBoardDom();show('home');audioButton();window.townReady();");
- if(!html.includes('window.townReady();')||!html.includes('terrace-v6.mp3')||html.includes('data:audio')||html.includes('??='))throw Error('build mismatch');
+ if(html.includes('market-v5.webp')||!html.includes('window.townReady();')||!html.includes('terrace-v6.mp3')||html.includes('data:audio')||html.includes('??='))throw Error('build mismatch');
  fs.writeFileSync(path.join(out,'index.html'),html);
  console.log('HTML',Buffer.byteLength(html),'gzip',zlib.gzipSync(html).length);
 }

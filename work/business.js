@@ -71,6 +71,7 @@ module.exports=function business(P){
   const j=P.shopOf(i),v=status(p,j,i);
   if(!v.amount||!P.serve(p,i,key))return 0;
   p.coins+=v.price-P.price(p,i);
+  if(p.built[j]&&i===2*j&&!p.guide.delivered[j])p.guide.delivered[j]=p.market.day;
   p.market.guests[j]++;p.market.till[j]+=v.price;p.market.total+=v.price;
   return v.price
  }

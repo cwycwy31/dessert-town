@@ -60,7 +60,7 @@ function modal(title,body,label,action,art=1,extras='',details=''){
  if(state&&!state.finished){stopTimer();clearHints();drag=null}
  $('shopMenu').hidden=true;
  $('modalIcon').innerHTML='';$('modalIcon').style.setProperty('--icon','var(--cake'+art+')');$('modalTitle').textContent=title;$('modalText').textContent=body;
- $('details').innerHTML=details;$('modalNext').textContent=label;
+ $('details').innerHTML=details;delete $('modalNext').dataset.do;$('modalNext').textContent=label;
  $('modalNext').onclick=()=>{$('modal').hidden=true;action?.();if(ready()){startTimer();idle()}};
  $('extra').hidden=!extras;$('restart').hidden=extras==='map';$('modalMap').textContent=returnLabel();
  $('modal').hidden=false;$('modalNext').focus({preventScroll:true});audioButton();

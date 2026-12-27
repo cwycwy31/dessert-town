@@ -5,10 +5,12 @@ function shopDesk(){
  const title=trial?'草莓餐车':shops[j],sprite=miniature(trial?7:!level&&!j?5:j,58);
  const badge=(hint,cta)=>'<div class="welcome">'+sprite+'<div class="deskName"><b>'+title+'</b><small>'+hint+'</small></div>'+cta+close+'</div>';
  if(!v.cap){
-  if(j&&!p.built[j-1])return badge('先开设'+shops[j-1],button('house-'+(j-1),'去看看'));
-  if(!j&&!m.trial&&!P.free(p))return badge('免费试卖两份纸杯糕',button('trial','餐车试营业'));
-  if(cost>P.free(p))return badge('开业还需 '+(cost-P.free(p))+' 颗星',button('play','去闯关'));
-  return badge('开店解锁'+dishes[i],button('upgrade','开店 · '+cost+' 星'));
+  const perks='<div class="openingPerk">'+dessertArt(2*j,33)+'<span><b>'+dishes[2*j]+'</b> · 标准价 '+P.price(p,2*j)+' 金 / 份<small>每天独立接客 2 位 · 委托奖 '+giftName(j)+'</small></span></div>';
+  const permit=cost+' 星开店 · 已有 '+P.free(p)+' 星';
+  if(j&&!p.built[j-1])return badge('先开设'+shops[j-1],button('house-'+(j-1),'去看看'))+perks;
+  if(!j&&!m.trial&&!P.free(p))return badge('1 星修好，永久开店',button('play','赚星星'))+perks+button('trial','也可先用餐车免费试卖一天 ›','tryCart');
+  if(cost>P.free(p))return badge(permit,button('play','去闯关'))+perks;
+  return badge('消耗 '+cost+' 星 · 永久营业',button('upgrade','开店 · '+cost+' 星'))+perks;
  }
  const guests='已接待 '+m.guests[j]+' / '+v.cap+' 位';
  if(!deskOpen)return badge(guests+' · '+(trial?'试营业':M.rates[v.mode]+'价'),button('house-'+j,'进店经营'));
@@ -81,6 +83,12 @@ function tradingReport(){
  marketDialog('第 '+day+' 天 · 营业账本',body,
   '<div class="tillRows">'+rows+'</div>'+cash('已入账',f.earned)+cash('采购与加座',m.spent)+cash('预计今日结余',due-m.spent)+prev+
   (valid?offer('close-'+day,'收银并打烊','进入第 '+(day+1)+' 天'):''),'继续经营',null,7);
+ const q=Q.current(p);
+ if(!p.guide.quiet&&q.action==='close'){
+  $('modalText').textContent='打烊领「'+giftName(q.j)+'」。\n还会卖出 '+f.waiting+' 份招牌，收取 '+f.add+' 金。';
+  const close=$('details').querySelector('[data-biz^="close-"]');
+  if(close)close.classList.add('recommendedClose')
+ }
 }
 function endBusinessDay(day){
  const receipt=M.close(progress,dateKey(),day);

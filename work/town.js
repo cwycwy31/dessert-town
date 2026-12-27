@@ -49,7 +49,10 @@ function readStory(i,justServed=false,paid=0){
  const text=p.sold[i]?stories[i].story:stories[i].ask;
  const can=P.unlocked(p,i),goPlay=p.built[j]>=P.tier(i)&&!can,label=can?'去接单':goPlay?'去闯关':'前往'+shops[j];
  modal(dishes[i],(justServed?'收到 '+paid+' 金币 · ':'')+stories[i].name+'\n'+(justServed?stories[i].thanks+'\n':'')+text,justServed?'继续营业':label,justServed?null:goPlay?openMap:()=>changeShop(j,can?i:undefined),1,'','<div class="records">'+P.recipes[i].map(k=>supplies[k]).join(' + ')+(can?'':'<br>'+lockHint(i))+'<br>制作 '+p.book[i]+' 份　售出 '+p.sold[i]+' 份</div>'+(justServed?'':button('book','返回图鉴','chip')));
- panelPic(i)
+ panelPic(i);
+ if(justServed&&!p.guide.quiet&&Q.current(p).action==='close'){
+  $('details').insertAdjacentHTML('beforeend','<button class="chip" data-guide="settle">去收银打烊</button>')
+ }
 }
 $('town').addEventListener('click',e=>{
  const code=e.target.closest('[data-do]')?.dataset.do;if(!code)return;
@@ -59,6 +62,9 @@ $('town').addEventListener('click',e=>{
  $('shopMenu').hidden=true;
  if(a==='tab')return menu&&!v?changeShop(shop):visit(v);
  if(a==='house')return changeShop(v);
+ if(a==='route')return followQuest();
+ if(a==='journal')return showJournal();
+ if(a==='toggleGuide')return toggleGuide();
  if(businessAction(a,k))return;
  if(a==='shelf'){shelf=v;return drawTown()}
  if(a==='decor')return chooseDecor(shop);
@@ -83,6 +89,7 @@ $('town').addEventListener('click',e=>{
 });
 $('details').addEventListener('click',e=>{if(e.target.closest('[data-do="book"]'))$('modal').hidden=true});
 function victoryLink(newDish){
+ const opening=guideVictory();
  if(newDish>=10){
   const slot=button('town',dessertArt(newDish,34)+' 收到配方 · '+dishes[newDish],'chip recipeGift');
   $('details').insertAdjacentHTML('beforeend',slot);
@@ -91,6 +98,7 @@ function victoryLink(newDish){
   };return
  }
 
+ if(opening)return;
  const b=button('town',progress.built[0]?'回小镇交单':'用星星开店','chip');$('details').insertAdjacentHTML('beforeend',b);
  $('details').lastElementChild.onclick=()=>{if(!progress.built[0])shop=0;visit(0,true)};
 }

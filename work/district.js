@@ -23,7 +23,7 @@ function boothModels(){
  const p=progress;
  return plots.map(([x,y,w],j)=>{
   const open=M.active(p,j),old=!p.built[j]&&j===0,level=p.built[j],s=level===2?p.decor[j]:0;
-  const sign=old?(open?'草莓餐车':p.market.trial||P.free(p)?'草莓小屋':'餐车试营业'):shops[j];
+  const sign=old?(open?'草莓餐车':'草莓小屋'):shops[j];
   const next=!open&&(j===0||!!p.built[j-1]);
   const tag=!open&&j>0?svg('lock'):'';
   const light=level===2?'<span class="bunting"></span>':'';
@@ -72,12 +72,12 @@ function setCamera(smooth=false){
 function recenter(focus=false,smooth=true){
  const m=parkMap;if(!m)return;
  $('riverTrip').hidden=false;
- const panel=$('counterDesk'),end=panel.offsetTop,mid=(69+end-32)/2;
+ const panel=$('counterDesk'),end=panel.offsetTop,offset=$('trailBar').hidden?0:77,mid=(69+offset+end-32)/2;
  if(focus&&deskOpen){
   const [x,y]=plots[shop];
-  m.z=1.16;m.x=195-x*m.z;m.y=mid-(y-33)*m.z
+  m.z=Math.min(1.16,Math.max(.87,(end-70-offset)/218));m.x=195-x*m.z;m.y=mid-(y-33)*m.z
  }else{
-  m.z=clampView((end-108)/512,.87,1.1);
+  m.z=clampView((end-108-offset)/512,.78,1.1);
   m.x=195;m.y=mid+61*m.z;
  }
  setCamera(smooth)
@@ -122,7 +122,7 @@ function cameraGestures(m){
 function mountPark(el){
  const root=el;
  root.innerHTML='<div id="parkSurface" aria-label="可拖动的街区地图"><div id="parkPlane"><canvas id="greenway" aria-hidden="true"></canvas><div id="landmarks"></div><div id="frontages"></div><div id="visitors"></div><div id="farmPlot"></div>'+walkers()+'</div></div>'+
- '<div id="districtHUD"></div><button id="riverTrip" data-do="river"></button><div id="lens"><button id="zoomIn" aria-label="放大地图">+</button><button id="zoomOut" aria-label="缩小地图">−</button><button id="locatePark" aria-label="全镇视角"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg></button></div><div id="counterDesk"></div>';
+ '<div id="trailBar" aria-live="polite"></div><div id="districtHUD"></div><button id="riverTrip" data-do="river"></button><div id="lens"><button id="zoomIn" aria-label="放大地图">+</button><button id="zoomOut" aria-label="缩小地图">−</button><button id="locatePark" aria-label="全镇视角"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg></button></div><div id="counterDesk"></div>';
  parkMap={x:195,y:310,z:1,root,stage:$('parkSurface'),plane:$('parkPlane')};
  const m=parkMap;
  $('landmarks').innerHTML=atGround(0,16,6,63,'fountain')+atGround(-87,282,7,83)+
@@ -148,6 +148,8 @@ function refreshDistrict(el){
  $('districtHUD').innerHTML=(f.add||f.earned)?button('finish','结算 · '+(f.add+f.earned)+' 金','salesBadge'):'';
  $('counterDesk').innerHTML=deskOpen?shopDesk():'';
  el.classList.toggle('expanded',deskOpen);
+ renderQuest();
+ if($('routeGo')?.dataset.do==='finish')$('districtHUD').replaceChildren();
  $('riverTrip').style.bottom=$('lens').style.bottom=(el.clientHeight-$('counterDesk').offsetTop+4)+'px';
  if(first)recenter(deskOpen,false);
 }

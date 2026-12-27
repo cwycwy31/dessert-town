@@ -47,11 +47,13 @@ function highlight(){
  state.grid.forEach((e,i)=>{const on=i===state.selected;e.classList.toggle('sel',on);deck[i].classList.toggle('chosen',on);deck[i].setAttribute('aria-pressed',on)});
 }
 function clearHints(){
+ $('board').classList.remove('learnSwap');
  clearTimeout(hintHandle);clearTimeout(attention);deck.forEach(b=>b.classList.remove('suggest'));
 }
 function suggest(a,z){for(const i of [a,z])deck[i].classList.add('suggest')}
 function idle(){
  clearTimeout(attention);if(!state?.id||state.id>3)return;
+ if(ready()&&state.selected==null&&showSwipeCoach())return;
  attention=setTimeout(()=>{if(ready()&&state.selected==null&&!state.tool&&state.turns<3){const m=C.ranked(state)[0];if(m){suggest(m.a,m.b);hintHandle=setTimeout(clearHints,2600)}}},9700);
 }
 function resetPick(){clearHints();state.selected=null;state.tool=null;highlight();updateHud()}

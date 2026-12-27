@@ -1,12 +1,12 @@
 {
   "name": "dessert-town",
-  "version": "6.0.0",
+  "version": "6.1.0",
   "private": true,
   "scripts": {
     "build": "node work/build.js && node work/web-build.js",
-    "test": "node work/build.js && node work/rules-test.js && node work/business-test.js && node work/arrival-test.js && node work/dsh-regression.js && node work/phase1.js && node work/phase2.js && node work/phase3.js && node work/phase4.js && node work/backup-test.js && node work/season-test.js && node work/charge-test.js && node work/layout.js",
+    "test": "node work/build.js && node work/rules-test.js && node work/business-test.js && node work/arrival-test.js && node work/apprentice-test.js && node work/dsh-regression.js && node work/phase1.js && node work/phase2.js && node work/phase3.js && node work/phase4.js && node work/backup-test.js && node work/season-test.js && node work/charge-test.js && node work/layout.js",
     "simulate": "node work/build.js && node work/endurance.js 24",
-    "test:web": "node work/business-test.js docs/index.html && node work/arrival-test.js docs/index.html && node work/charge-test.js docs/index.html"
+    "test:web": "node work/business-test.js docs/index.html && node work/arrival-test.js docs/index.html && node work/apprentice-test.js docs/index.html && node work/charge-test.js docs/index.html"
   },
   "devDependencies": {
     "playwright": "1.62.1",

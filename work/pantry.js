@@ -34,6 +34,7 @@ function migrate(old={},total=60){
  p.decor=bag(old.decor,5,2);p.aprons=bag(old.aprons,3,2);p.buddy=Math.min(2,natural(old.buddy));p.tools=record(old.tools);
  p.coins=natural(old.coins)+gift*5;p.stats=record(old.stats);p.claimed=record(old.claimed);
  p.market=api.market.restore(old.market);
+ api.quests.restore(p,old.guide);
  p.today=record(old.today);p.endless=natural(old.endless);p.bonus=natural(old.bonus);
  return p;
 }
@@ -119,5 +120,6 @@ function claim(p,id,key){
 }
 const api={shopOf,gate,tier,friends,dress,decorate,migrate,read,write,free,upgrade,unlocked,bake,serve,price,buy,win,rewards,claim,day,recipes,toolPrices,costs,sum};
 api.market=require('./business')(api);
+api.quests=require('./apprentice')(api);
 if(typeof module!=='undefined')module.exports=api;else root.Pantry=api;
 })(globalThis);

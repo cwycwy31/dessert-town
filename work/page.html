@@ -23,25 +23,14 @@
 <audio id="bgMusic" preload="none" loop src="@@MUSIC@@"></audio>
 <audio id="walkMusic" preload="none" loop data-file="@@TOWN@@"></audio>
 <main class="app">
- <section id="home" class="screen" aria-label="游戏主界面">
+ <section id="home" class="screen" aria-label="启动画面">
   <div class="bakeryFront" aria-hidden="true"><div id="trayOrder"></div></div>
-  <header>
-   <button id="homeStars" aria-label="查看星级进度"><svg><use href="#star"/></svg><b></b></button>
-   <button class="audio" aria-label="游戏设置"></button>
-  </header>
   <h1 aria-label="甜点小镇"><span>甜</span><span>点</span><span>小</span><span>镇</span></h1>
-  <div id="welcomeMat">
-   <button id="homeTask"></button>
-   <nav aria-label="游戏导航">
-    <button id="homePath"><svg viewBox="0 0 30 28"><path d="m2 6 9-3 8 3 9-3v19l-9 3-8-3-9 3ZM11 3v19m8-16v19"/></svg>选关</button>
-    <button id="start"><b></b><small id="playStage"></small></button>
-    <button id="townDoor"><span></span>经营小镇</button>
-   </nav>
-  </div>
+  <button id="start">进入小镇</button>
  </section>
  <section id="map" class="screen">
   <div id="mapScroll" tabindex="0" aria-label="上下滚动探索甜点路线"><div id="island"><div id="levels"></div></div></div>
-  <header><button class="round" data-go="home" aria-label="回到首页"><svg><use href="#back"/></svg></button><div id="sign"><button id="prev" aria-label="上个街区">‹</button><div><h2 id="chapter"></h2><small id="mapStars"></small></div><button id="next" aria-label="下个街区">›</button></div><button class="round" id="guide" aria-label="玩法说明">?</button></header>
+  <header><button class="round" data-go="home" aria-label="回到小镇"><svg><use href="#back"/></svg></button><div id="sign"><button id="prev" aria-label="上个街区">‹</button><div><h2 id="chapter"></h2><small id="mapStars"></small></div><button id="next" aria-label="下个街区">›</button></div><button class="round" id="guide" aria-label="玩法说明">?</button></header>
   <button id="locate" aria-label="定位当前关卡">◎</button>
   <nav id="mapDock"><button id="visit"><i class="housePic"></i>小镇</button><button id="events"><i class="timePic"></i>挑战</button><button id="myRecipes"><i class="cupPic"></i>图鉴</button></nav>
  </section>
@@ -56,11 +45,11 @@
    <nav id="pier" aria-label="小镇导航">
      <button id="village"><svg viewBox="0 0 28 28"><path d="M4 12v12h20V12M2 11l3-7h18l3 7q-3 5-6 0-3 5-6 0-3 5-6 0-3 5-6 0ZM11 24v-7h6v7"/></svg>管理</button>
      <button id="trade"><b></b><small></small></button>
-     <button id="leaveTown"><svg viewBox="0 0 28 28"><path d="M3 13 14 3l11 10v11h-8v-8h-6v8H3Z"/></svg>首页</button>
+     <button id="myBook"><svg viewBox="0 0 28 28"><path d="M2 5Q9 3 14 7Q19 3 26 5V24Q18 22 14 25Q10 22 2 24ZM14 7V25"/></svg>图鉴</button>
    </nav>
    <div id="shopMenu" hidden>
     <div class="menuHead"><b>小镇经营</b><button id="how">玩法</button><button id="closeBusiness" aria-label="收起">×</button></div>
-    <div id="menuLinks"></div>
+    <div id="menuLinks"></div><button id="homePath">选关地图</button>
     <div id="menuFoot"><button id="demo">四连教学</button><button class="rush">每日冲刺</button></div>
    </div>
    <nav id="townNav"></nav>

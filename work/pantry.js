@@ -1,7 +1,7 @@
 // Shared rules for the offline save, economy and reward checks. No DOM dependencies.
 (function(root){
 'use strict';
-const costs=[[1,2],[4,4],[8,6],[12,8],[16,10]];
+const costs=[[0,1],[4,4],[8,6],[12,8],[16,10]];
 const recipes=[[0,5],[3,5],[1,4],[2,1],[3,4],[0,3],[2,5],[1,5],[0,1,2],[0,3,4,5]];
 // Index 0..9 retains the legacy orders. Each shop has ten additional recipes.
 for(const group of [
@@ -22,7 +22,7 @@ const bag=(o,n,max=999999)=>list(n,i=>Math.min(max,natural(o?.[i])));
 const record=o=>Object.fromEntries(Object.entries(object(o)).filter(([k,v])=>/^[a-zA-Z0-9_-]{1,25}$/.test(k)&&v>0&&Number.isSafeInteger(v)));
 function migrate(old={},total=60){
  old=object(old);
- const p={version:4,stars:{},best:record(old.best),highest:natural(old.highest),daily:record(old.daily),unlocked:Math.max(1,Math.min(total,natural(old.unlocked)))};
+ const p={version:5,stars:{},best:record(old.best),highest:natural(old.highest),daily:record(old.daily),unlocked:Math.max(1,Math.min(total,natural(old.unlocked)))};
  for(let i=1;i<=total;i++){
   if(!natural(old.stars?.[i]))continue;
   p.stars[i]=Math.min(3,old.stars[i]);p.unlocked=Math.min(total,Math.max(i+1,p.unlocked));
@@ -33,7 +33,7 @@ function migrate(old={},total=60){
  p.book=bag(old.book,60);p.sold=bag(old.sold,60);
  p.decor=bag(old.decor,5,2);p.aprons=bag(old.aprons,3,2);p.buddy=Math.min(2,natural(old.buddy));p.tools=record(old.tools);
  p.coins=natural(old.coins)+gift*5;p.stats=record(old.stats);p.claimed=record(old.claimed);
- p.market=api.market.restore(old.market);
+ p.market=api.market.restore(old.market,p,old.version!==5);
  api.quests.restore(p,old.guide);
  p.today=record(old.today);p.endless=natural(old.endless);p.bonus=natural(old.bonus);
  return p;
@@ -41,7 +41,10 @@ function migrate(old={},total=60){
 function read(storage,key,total){
  for(const k of [key,key+'-backup'])try{
   const obj=JSON.parse(storage.getItem(k));
-  if(obj?.stars&&typeof obj.stars==='object'&&natural(obj.unlocked))return migrate(obj,total);
+  if(obj?.stars&&typeof obj.stars==='object'&&natural(obj.unlocked)){
+   if(obj.version!==5)try{if(!storage.getItem(key+'-before-v5'))storage.setItem(key+'-before-v5',JSON.stringify(obj))}catch{}
+   return migrate(obj,total)
+  }
  }catch{}
  return migrate({},total);
 }
@@ -52,13 +55,21 @@ function write(storage,key,p){
 }
 const sum=a=>a.reduce((n,x)=>n+x,0);
 const stars=p=>sum(Object.values(p.stars));
-const free=p=>Math.max(0,stars(p)-sum(p.built.map((n,i)=>sum(costs[i].slice(0,n)))));
-function upgrade(p,i){
- const price=costs[i]?.[p.built[i]];
- if(!price||free(p)<price||i>0&&!p.built[i-1])return false;
- p.built[i]++;if(!i&&p.market.trial===1)p.market.trial=2;return true;
+const free=p=>Math.max(0,stars(p)-p.market.invested);
+function project(p,j){
+ const l=j===5?p.market.field:p.built[j];
+ if(l==null||l>=2||j>0&&j<5&&!p.built[j-1])return null;
+ const stars=j===5?2:costs[j][l],coins=j===5?24:!j?10:(l?30:18)+j*12,sugar=j===5?0:1+Math.floor(j/2);
+ return {j,stars,coins,sugar,can:free(p)>=stars&&p.coins>=coins&&p.stock[4]>=sugar}
 }
-const unlocked=(p,i)=>!!recipes[i]&&((i===0&&p.market?.trial===1)||(p.built[shopOf(i)]>=tier(i)&&(!gate(i)||!!p.stars[gate(i)])));
+function upgrade(p,j){
+ const plan=project(p,j);
+ if(!plan?.can)return false;
+ p.market.invested+=plan.stars;p.market.spent+=plan.coins;p.stock[4]-=plan.sugar;p.coins-=plan.coins;
+ if(j===5)p.market.field++;else p.built[j]++;
+ return true
+}
+const unlocked=(p,i)=>!!recipes[i]&&((p.built[shopOf(i)]>=tier(i)&&(!gate(i)||!!p.stars[gate(i)])));
 const friends=p=>[true,!!p.stars[3]||p.sold.filter(Boolean).length>=2,!!p.stars[15]||p.sold.filter(Boolean).length>=8];
 function dress(p,k,n){
  if(!friends(p)[k]||![0,1,2].includes(n)||p.book.filter(Boolean).length<[0,3,12][n])return false;
@@ -68,18 +79,9 @@ function decorate(p,k,n){
  if(![0,1,2].includes(n)||p.built[k]!==2)return false;
  p.decor[k]=n;return true;
 }
-function bake(p,i){
- if(!recipes[i]||!unlocked(p,i)||recipes[i].some(j=>!p.stock[j]))return false;
- for(const j of recipes[i])p.stock[j]--;
- p.sweets[i]++;p.book[i]++;return true;
-}
 function day(p,key){if(p.today.date!==key)p.today={date:key};return p.today}
 function add(o,k,n=1){o[k]=(o[k]||0)+n}
 const price=(p,i)=>10+shopOf(i)*3+(p.built[shopOf(i)]===2?4:0)+(i>=10?recipes[i].length+Math.floor(i%10/3):0);
-function serve(p,i,key){
- if(!p.sweets[i]||!unlocked(p,i))return false;
- p.sweets[i]--;p.sold[i]++;p.coins+=price(p,i);add(day(p,key),'orders');return true;
-}
 function buy(p,k){
  const slot=String(k).match(/^[0-5]$/),cost=slot?5:toolPrices[k];
  if(!Number.isInteger(cost)||p.coins<cost)return false;
@@ -90,12 +92,13 @@ function win(p,s,num,date){
  const {id,score}=s,first=!p.stars[id],old=p.stars[id]||0;
  p.stars[id]=Math.max(num,old);p.best[id]=Math.max(p.best[id]||0,score);
  p.unlocked=Math.max(p.unlocked,Math.min(60,id+1));
- const coins=(first?6:2)+num,qty=first?2:1;
- p.coins+=coins;p.stock=p.stock.map(v=>v+qty);
+ const qty=Math.max(0,Math.min(first?2:1,api.market.rareCap-p.stock[4]));
+ const coins=(qty?0:3);
+ p.coins+=coins;p.stock[4]+=qty;
  const t=day(p,date);add(t,'wins');add(t,'specials',s.specials);
  add(p.stats,'wins');add(p.stats,'specials',s.specials);
  p.stats.chain=Math.max(s.maxChain,p.stats.chain||0);
- return '星星 +'+Math.max(0,num-old)+'　全食材各 +'+qty+'　金币 +'+coins;
+ return '星星 +'+Math.max(0,num-old)+(qty?'　紫莓糖 +'+qty:'　糖罐已满 · 金币 +3');
 }
 function rewards(p,key){
  const t=day(p,key),rows=[];
@@ -118,7 +121,7 @@ function claim(p,id,key){
  if(!t||t.got||t.n<t.goal)return false;
  (t.daily?p.today:p.claimed)[id]=1;p.coins+=t.value;return true;
 }
-const api={shopOf,gate,tier,friends,dress,decorate,migrate,read,write,free,upgrade,unlocked,bake,serve,price,buy,win,rewards,claim,day,recipes,toolPrices,costs,sum};
+const api={shopOf,gate,tier,friends,dress,decorate,migrate,read,write,free,project,upgrade,unlocked,price,buy,win,rewards,claim,day,recipes,toolPrices,costs,sum};
 api.market=require('./business')(api);
 api.quests=require('./apprentice')(api);
 if(typeof module!=='undefined')module.exports=api;else root.Pantry=api;

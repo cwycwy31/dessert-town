@@ -69,8 +69,8 @@
 .tillRows button{min-height:40px}
 @media (prefers-reduced-motion:reduce){.pedestrian .baker,.chimney{animation:none}}
 
-#budget .coinMark{display:inline-grid;place-items:center;margin-left:9px;width:16px;height:16px;background:#ffcf56;color:#ae510d;border:2px solid #ed9924;box-shadow:inset 1px 1px #fff1a0;border-radius:50%;font-size:10px;line-height:1}
-#budget .coinMark:after{content:"✦"}
+.buildStrip .coinMark,.saleGold .coinMark,#budget .coinMark{display:inline-grid;place-items:center;margin-left:9px;width:16px;height:16px;background:#ffcf56;color:#ae510d;border:2px solid #ed9924;box-shadow:inset 1px 1px #fff1a0;border-radius:50%;font-size:10px;line-height:1}
+.buildStrip .coinMark,.saleGold .coinMark{margin:0}
 #lens{flex-direction:row;width:120px;height:39px}
 #lens button+button:before{width:0;height:22px;left:0;top:9px;border-left:1px solid #be8c593d;border-top:none}
 #riverTrip{display:flex;align-items:center;gap:5px;justify-content:center;position:absolute;left:13px;background:#fff9e9f5;box-shadow:0 2px 6px #55360833;border-radius:20px;padding:4px 13px 4px 9px;height:39px}
@@ -157,3 +157,77 @@
 #budget.largeCount .coinMark{margin-left:2px}
 #town #townDay{white-space:nowrap}
 #wardrobe .baker{pointer-events:none}
+
+#trailBar{position:absolute;left:12px;right:12px;top:73px}
+#routeGo{display:flex;width:100%;background:#fff9e9;align-items:center;text-align:left;padding:6px 13px;gap:12px;border-radius:8px}
+#routeGo span:nth-child(2){display:grid;flex:1;gap:2px}
+#routeGo b{font-size:16px}
+#town #routeGo small{font-weight:600;font-size:13px;color:#875135}
+#routeGo strong{font-size:24px}
+#town #menuLinks{grid-template-columns:repeat(4,1fr)}
+#homePath{padding:8px 12px;width:100%;background:#f7dfb7;border-radius:6px;min-height:42px}
+#lens{bottom:92px}
+.shopPlot b,.orchard b{display:flex;align-items:center;gap:3px;line-height:24px;border-radius:7px}
+.target b{background:#297052;color:#fff}
+.target:after{position:absolute;content:"";border:10px solid transparent;border-top:14px solid #e35025;left:50%;top:-17px;translate:-50% 0}
+.emptyLot{height:60px;text-align:center}
+.plotSign{display:inline-block;width:42px;line-height:37px;font-size:25px;font-weight:900;border-radius:6px;background:#fff2ce;border:3px solid #bb7a43;color:#823e20}
+.customer{top:0;left:0}
+.customer>i{position:absolute;top:-17px;right:-14px;line-height:0;padding:2px;background:#fff5da;border-radius:8px}
+.saleGold{position:absolute;left:-15px;top:0;z-index:18;display:flex;font-size:16px;color:#71401d;align-items:center;gap:3px;background:#fff5cb;padding:4px;border-radius:6px;pointer-events:none}
+.deskTop .fold{margin-left:auto}
+#town .ovenLine,.buildStrip,.buildStrip div div,.buildStrip span,.ovenLine small,.fieldCrop{display:flex;align-items:center;gap:6px}
+#town .ovenLine{height:34px}
+.emptySlot{width:26px;height:26px;border-radius:6px;background:#efdbb9}
+.ovenLine .op{margin-left:auto;color:#347052;padding:8px 10px}
+.buildStrip{border-top:1px solid #eed6af;justify-content:space-between;padding-top:8px;margin-top:6px;min-height:58px}
+#counterDesk .buildStrip b{font-size:13px;font-weight:600}
+.buildStrip div div{gap:11px;margin-top:3px}
+.buildStrip span{font-size:13px;font-weight:700;color:#337a49;gap:3px}
+.buildStrip .short{color:#b54329}
+.buildStrip img,.buildStrip svg,.fieldCrop img{width:20px;height:20px}
+.plantChoices{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:6px 0}
+.seedChoice{display:grid;place-items:center;background:#f7edcf;border-radius:7px;padding:8px 0;gap:6px;font-size:12px}
+.seedChoice img{width:35px;height:35px;object-fit:contain}
+.fieldCrop{min-height:56px}
+#town .fieldCrop span{margin-left:auto}
+#townContent.expanded #trailBar{display:none}
+#counterDesk .deskTop small{color:#97522d}
+#counterDesk .deskOps{min-height:38px}
+
+#town #trade{background:#b5482f;box-shadow:0 3px #8e3021;gap:3px}
+#town #trade small{color:inherit;font-weight:500;letter-spacing:.3px}
+#townContent #lens{width:41px;height:42px}
+#lens #locatePark:before{content:none}
+#townContent #lens #zoomIn,#townContent #lens #zoomOut{display:none}
+#townContent .emptyLot{display:flex;align-items:end;justify-content:center}
+#townContent .plotSign{margin-left:-10px;line-height:30px;width:35px}
+#townContent .emptyLot b{font-size:12px}
+#town .current{width:18px;height:2px;position:absolute;background:#d7f8ec;border-radius:3px;opacity:.6}
+.resident{left:0;top:0}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.gentle) #town .current{animation:driftWater 5s ease-in-out infinite}
+ body:not(.gentle) #town .treeArt:nth-child(3n) .facade{transform-origin:50% 100%;animation:swayTree 7s ease-in-out infinite alternate}
+ body:not(.gentle) #town .target:after{animation:plantHere 1.3s ease-in-out infinite alternate}
+}
+@keyframes driftWater{0%{translate:-13px 0;opacity:0}50%{opacity:.8}100%{translate:17px 3px;opacity:0}}
+@keyframes swayTree{from{rotate:-2deg}to{rotate:2deg}}
+@keyframes plantHere{to{translate:-50% -6px}}
+#town .shopPlot.trading .stockSign:has(*){top:8%;left:20%;line-height:22px}
+.shopPlot.trading:not(.target):not(.focusShop) .stockSign:not(.starting):not(:has(*)){display:none}
+.shopPlot .sculpt{display:inline-block;background-size:400% 400%;background-image:var(--village);width:var(--size);height:var(--size)}
+#town .shopCart{pointer-events:none}
+#town .orchard.target:after{top:-13px}
+#town .shopPlot.target:after{top:-23px}
+#town .deskOps .op{min-height:38px}
+#town .deskTop .fold{min-width:42px}
+#town .ovenLine .op{min-height:38px}
+#town .buildStrip small{color:#90502c}
+
+#town .firstNote{font-size:13px;color:#754731;padding:4px 7px 10px}
+#townContent:has(#trailBar:is([data-step="plant"],[data-step="harvest"],[data-step="grow"],[data-step="bake"],[data-step="baking"],[data-step="sell"]):not([hidden]))~#pier #trade{
+ color:#814326;background:transparent;box-shadow:none
+}
+#townContent:has(#trailBar[data-step="play"])~#pier #trade{background:#c74c32}
+#townContent.expanded .target:after{display:none}
+body.gentle .pedestrian .baker,body.gentle .chimney{animation:none}

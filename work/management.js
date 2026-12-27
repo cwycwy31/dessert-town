@@ -1,26 +1,70 @@
-// The shop drawer and the end-of-day till both use the same inventory as the recipe book.
+// Shop and farm share the same construction costs as the guidance and reward screen.
+function projectBenefit(j){
+ if(j===5)return '每次收获 3 → 5 份，成熟更快';
+ if(!progress.built[j])return '解锁'+dishes[j*2]+'和独立烤箱';
+ return '烤位 2 → 4，每份多赚 4 金'
+}
+function inspectProject(j){
+ if(j===5){deskOpen=true;shop=5;drawTown();recenter(true)}
+ else changeShop(j)
+}
+function buildProject(j){
+ const p=progress;
+ if(!P.upgrade(p,j))return;
+ save();deskOpen=false;drawTown();recenter(false);
+ counterCue('coins');toast(siteName(j)+' · '+(j===5?'每次收获 5 份':p.built[j]===2?'双层烤箱开工了':'可以开工了'));
+ const el=document.querySelector(j===5?'.orchard':'[data-do="house-'+j+'"]');
+ if(!lowMotion.matches&&el)el.animate([{scale:.84},{scale:1.06},{scale:1}],{duration:560})
+}
+function construction(j){
+ const plan=P.project(progress,j);
+ if(!plan)return j===5?'':button('house-'+(j-1),'先去'+shops[j-1]);
+ const {stars,coins,sugar,can}=plan,p=progress;
+ const need=P.free(p)<stars||p.stock[4]<sugar;
+ const line=(icon,x,v)=>'<span class="'+(v<x?'short':'')+'">'+icon+v+'/'+x+'</span>';
+ return '<div class="buildStrip"><div><b>'+projectBenefit(j)+'</b><div>'+line(svg('star'),stars,P.free(p))+line('<i class="coinMark"></i>',coins,p.coins)+(sugar?line(image(C.TYPES[4]),sugar,p.stock[4]):'')+'</div></div>'+
+ (can?button('upgrade-'+j,j!==5&&!p.built[j]?'开店':'升级'):need?button('play','去闯关'):'<small>还差 '+(coins-p.coins)+' 金</small>')+'</div>'
+}
+const closeDesk='<button class="fold" aria-label="收起" data-do="fold">×</button>';
 function shopDesk(){
- const p=progress,j=shop,m=p.market,v=M.status(p,j),i=v.i,level=p.built[j],cost=P.costs[j][level],trial=!level&&M.active(p,j);
- const close=deskOpen?'<button class="fold" aria-label="收起店铺" data-do="fold">×</button>':'';
- const title=trial?'草莓餐车':shops[j],sprite=miniature(trial?7:!level&&!j?5:j,58);
- const badge=(hint,cta)=>'<div class="welcome">'+sprite+'<div class="deskName"><b>'+title+'</b><small>'+hint+'</small></div>'+cta+close+'</div>';
- if(!v.cap){
-  const perks='<div class="openingPerk">'+dessertArt(2*j,33)+'<span><b>'+dishes[2*j]+'</b> · 标准价 '+P.price(p,2*j)+' 金 / 份<small>每天独立接客 2 位 · 委托奖 '+giftName(j)+'</small></span></div>';
-  const permit=cost+' 星开店 · 已有 '+P.free(p)+' 星';
-  if(j&&!p.built[j-1])return badge('先开设'+shops[j-1],button('house-'+(j-1),'去看看'))+perks;
-  if(!j&&!m.trial&&!P.free(p))return badge('1 星修好，永久开店',button('play','赚星星'))+perks+button('trial','也可先用餐车免费试卖一天 ›','tryCart');
-  if(cost>P.free(p))return badge(permit,button('play','去闯关'))+perks;
-  return badge('消耗 '+cost+' 星 · 永久营业',button('upgrade','开店 · '+cost+' 星'))+perks;
+ const p=progress,j=shop,m=p.market;
+ if(j===5)return farmDesk();
+ const v=M.status(p,j),i=v.i,level=p.built[j],q=m.queue[j];
+ const header='<div class="deskTop"><b>'+shops[j]+'</b><small>'+(level?'Lv.'+level:'待建')+'</small>'+closeDesk+'</div>';
+ if(!level)return header+construction(j);
+ const ingredients=P.recipes[i].map(k=>'<span>'+image(C.TYPES[k])+p.stock[k]+'</span>').join('');
+ const lack=P.recipes[i].find(k=>!p.stock[k]);
+ const action=v.possible?button('bake','烘焙 1 份'):q.length>=M.capacity(p,j)?'<small>烤位已满</small>':M.stock(p,j)+q.length>=M.shelves(p,j)?'<small>货架已满</small>':lack===4?button('play','找紫莓糖'):button('plant','去种植');
+ if(j===0&&!p.sold[0]&&!p.guide.quiet&&level===1&&v.possible){
+  return header+'<div class="signature">'+dessertArt(i,52)+'<div class="deskName"><b>'+dishes[i]+'</b><div class="recipeStock">'+ingredients+'</div></div>'+action+'</div><div class="firstNote">出炉后自动上架 · 每份 '+v.price+' 金</div>'
  }
- const guests='已接待 '+m.guests[j]+' / '+v.cap+' 位';
- if(!deskOpen)return badge(guests+' · '+(trial?'试营业':M.rates[v.mode]+'价'),button('house-'+j,'进店经营'));
- const upgrade=level===2?button('decor','装饰','houseLink'):level?button('upgrade','升级 · '+cost+' 星','houseLink'):P.free(p)?button('upgrade','开店 · 1 星','houseLink'):button('play','闯关开店','houseLink');
- const cta=!v.left?button('finish','营业结算'):v.amount?button('serve','交单 +'+v.price):v.possible?button('bake','烘焙 1 份'):button('stock','补食材');
- const ing=P.recipes[i].map(k=>'<span class="'+(p.stock[k]?'':'short')+'">'+image(C.TYPES[k])+p.stock[k]+'</span>').join('');
- return '<div class="deskTop"><b>'+title+'</b><small>'+guests+'</small>'+upgrade+close+'</div>'+
-  '<div class="signature">'+button('talk',dessertArt(i,55),'dishTalk')+'<div class="deskName"><b>'+dishes[i]+' × '+p.sweets[i]+'</b><small>'+v.price+' 金 / 份'+(v.hot?' · 今日热卖':'')+'</small><div class="recipeStock">'+ing+'</div></div>'+cta+'</div>'+
-  '<div class="deskOps">'+(trial?button('talk','顾客心愿','op')+button('book','看图鉴','op'):button('menu','换招牌','op')+button('rates',M.rates[v.mode]+'价','op'))+
-   button('batch','批量备货','op')+(trial?button('finish','结算','op'):button('expand',m.seats[j]===2?'座位已满':'加座','op'))+'</div>'
+ const slots=Array.from({length:M.capacity(p,j)},(_,k)=>q[k]?dessertArt(q[k].i,26):'<i class="emptySlot"></i>').join('');
+ return header+'<div class="signature">'+dessertArt(i,48)+'<div class="deskName"><b>'+dishes[i]+' × '+p.sweets[i]+'</b><div class="recipeStock">'+ingredients+'<span>'+v.price+' 金/份</span></div></div>'+action+'</div>'+
+ '<div class="ovenLine">'+slots+'<small data-oven="'+j+'"></small>'+(v.possible>1?button('batch','排满 '+v.possible+' 份','op'):'')+'</div>'+
+ '<div class="deskOps">'+(M.options(p,j).length>1?button('menu','换招牌','op'):'')+button('rates',M.rates[v.mode]+'价','op')+
+ (m.seats[j]<2?button('expand','加座','op'):'')+(level===2?button('decor','外观','op'):'')+'</div>'+(level===1?construction(j):'')
+}
+function farmDesk(){
+ const p=progress,m=p.market;
+ const top='<div class="deskTop"><b>河畔农田</b><small>Lv.'+m.field+' · 同收饼干粉 × '+M.cropYield(p)+'</small>'+closeDesk+'</div>';
+ const opts=m.crop?'<div class="fieldCrop">'+image(C.TYPES[m.crop-1])+supplies[m.crop-1]+(m.ripe>Date.now()?'<span data-grow></span>':button('collect','收获'))+'</div>':
+ '<div class="plantChoices">'+supplies.slice(0,4).map((t,i)=>button('sow-'+i,image(C.TYPES[i])+'<span>'+t+' × '+p.stock[i]+'</span>','seedChoice')).join('')+'</div>';
+ return top+opts+(m.field<2?construction(5):'')
+}
+function farmChoices(){
+ const m=progress.market;
+ if(m.crop&&m.ripe<=Date.now())return harvest();
+ if(!m.crop&&Q.current(progress).action==='plant'&&!m.harvest&&!progress.guide.quiet)return sow(0);
+ inspectProject(5)
+}
+function sow(k){
+ if(!M.plant(progress,k)){toast('这两样食材已满');return}
+ save();deskOpen=false;drawTown();recenter();counterCue('leaves')
+}
+function harvest(){
+ const r=M.collect(progress);if(!r)return;
+ save();deskOpen=false;drawTown();recenter();counterCue('leaves');
+ toast(supplies[r[0]]+' +'+r[1]+'　饼干粉 +'+r[2])
 }
 function shopEffect(j,label){
  if(!parkMap)return;
@@ -35,131 +79,49 @@ function marketDialog(title,desc,actions,label='返回店铺',fn=null,id=shop){
  $('modalIcon').style.setProperty('--icon','none');$('modalIcon').innerHTML=miniature(id,91);
 }
 const offer=(code,left,right,current=false)=>'<button data-biz="'+code+'" aria-pressed="'+current+'"><span>'+left+'</span><b>'+right+'</b></button>';
-function priceChoices(){
- const p=progress,j=shop,m=p.market,locked=m.guests[j]>0;
- const rows=M.rates.map((label,n)=>{
-  const rates=m.rates.slice();rates[j]=n;
-  const v=M.status({...p,market:{...m,rates}},j);
-  return offer('rate-'+n,label+'价 · '+v.price+' 金 / 份','每天 '+v.cap+' 位',m.rates[j]===n);
- }).join('');
- marketDialog('调整定价',locked?'今天已经接客，明天开张前可以改价。':'价格越低，愿意光顾的客人越多。\n每天第一单卖出前都能改价。',rows);
-}
-function menuChoices(){
- const p=progress,j=shop;
- const rows=M.options(p,j).map(i=>{
-  const v=M.status(p,j,i);
-  return offer('choose-'+i,dessertArt(i,36)+dishes[i],(v.hot?'热卖 ':'')+v.price+' 金',i===order);
- }).join('');
- marketDialog('今日招牌','打烊时自动卖出招牌甜点。热卖单价已加 2 金，换招牌后原有库存会保留。',rows+offer('book','打开甜点图鉴','解锁配方'));
-}
-function batchChoices(){
- const v=M.status(progress,shop),i=v.i;
- const rows=Array.from({length:Math.min(6,v.possible)},(_,k)=>offer('make-'+(k+1),'烘焙 '+(k+1)+' 份','备好 '+(progress.sweets[i]+k+1)+' 份')).join('');
- marketDialog(dishes[i],'每份各用一份'+P.recipes[i].map(k=>supplies[k]).join('、')+'。\n库存 '+progress.sweets[i]+' 份，今天还能接待 '+v.left+' 位。',rows+offer('stock','采购食材','去背包'));
- panelPic(i)
-}
-function moreSeats(){
- const p=progress,j=shop,c=M.seatCost(p,j),n=p.market.seats[j];
- marketDialog('露天座位 · '+n+' / 2',c?'每添一张桌子，每天多接待 1 位顾客。\n现有 '+p.coins+' 金币。':'两张露天桌都已摆好，每天多接待 2 位。',c?offer('seats','添置桌椅',c+' 金'):'','返回店铺',null,14);
-}
-
 function salesHistory(){
- const p=progress,m=p.market,last=m.last;
- const list=last.day?last.till.map((n,j)=>n?'<div class="cashLine"><span>'+shops[j]+' · '+last.guests[j]+' 位</span><b>'+n+' 金</b></div>':'').join('')+
- '<div class="cashLine"><span>昨日结余</span><b>'+(P.sum(last.till)-last.spent)+' 金</b></div>':
- '<small>通关赚星星开店，河畔农园可以免费种食材。<br>热卖甜点每份多赚 2 金，打烊时刷新。</small>';
- marketDialog(last.day?'第 '+last.day+' 天 · 昨日报表':'小镇经营手册','累计营业额 '+fmt(m.total)+' 金 · 开店 '+p.built.filter(Boolean).length+' / 5\n选招牌、定价、备货后，点顾客交单，也可以在营业结算时一并卖出。',list+offer('river','河畔农园','过桥看看'),'回到小镇',null,6);
-}
-function tradingReport(){
- const p=progress,m=p.market,day=m.day,f=M.forecast(p),last=m.last;
- const due=f.add+f.earned,valid=due>0;
- const rows=f.rows.filter(v=>v.cap).map(v=>{
-  const j=v.j;
-  return offer('store-'+j,(p.built[j]?shops[j]:'餐车')+' · '+m.guests[j]+' 人',v.amount?'待售 '+v.amount+' 份 +'+v.expected+' 金':v.left?'去备货':'已满客');
- }).join('');
- const cash=(title,n)=>'<div class="cashLine"><span>'+title+'</span><b>'+n+' 金</b></div>';
- const prev=last.day?'<small>昨日接待 '+P.sum(last.guests)+' 位，收入 '+P.sum(last.till)+' 金</small>':'';
- const body=valid?(f.waiting?'打烊时再售 '+f.waiting+' 份，收取 '+f.add+' 金。':'今天已接待 '+f.visitors+' 位客人。')+'\n剩余库存留到明天，客流会刷新。':rows?'先备好招牌甜点，再结算今天的收入。':'点店铺开店，备好甜点就能接待顾客。';
- marketDialog('第 '+day+' 天 · 营业账本',body,
-  '<div class="tillRows">'+rows+'</div>'+cash('已入账',f.earned)+cash('采购与加座',m.spent)+cash('预计今日结余',due-m.spent)+prev+
-  (valid?offer('close-'+day,'收银并打烊','进入第 '+(day+1)+' 天'):''),'继续经营',null,7);
- const q=Q.current(p);
- if(!p.guide.quiet&&q.action==='close'){
-  $('modalText').textContent='打烊领「'+giftName(q.j)+'」。'+(f.waiting?'\n还会卖出 '+f.waiting+' 份招牌，收取 '+f.add+' 金。':'');
-  const close=$('details').querySelector('[data-biz^="close-"]');
-  if(close)close.classList.add('recommendedClose')
- }
-}
-function endBusinessDay(day){
- const receipt=M.close(progress,dateKey(),day);
- if(!receipt)return;
- save();deskOpen=false;order=M.menu(progress,shop);drawTown();recenter();counterCue('coins');
- const income=P.sum(receipt.till);
- toast('打烊啦！接待 '+P.sum(receipt.guests)+' 位，收入 '+income+' 金')
-}
-function prepareBatch(qty){
- if(!M.bake(progress,order,qty)){toast('食材不足，请先补货');return}
- save();drawTown();counterCue('oven');shopEffect(shop,'出炉 × '+qty)
-}
-function farmChoices(){
- const p=progress,m=p.market,fruit=m.crop-1;
- if(!m.crop){
-  const items=supplies.slice(0,4).map((s,k)=>offer('sow-'+k,image(C.TYPES[k])+s,'库存 '+p.stock[k])).join('');
-  marketDialog('河畔农园','选一种食材免费播种。\n完成一天营业后，可以收获 3 份。',items,'返回农园',null,15);
- }else if(m.day===m.sown){
-  marketDialog(supplies[fruit]+'正在生长','今天打烊后再来采收吧。',offer('town','回到店铺','去营业'),'返回农园',null,15);
- }else if(M.collect(p)){
-  save();drawTown();counterCue('leaves');toast('收获了 3 份'+supplies[fruit]+'，已放入背包')
- }
+ const p=progress,m=p.market;
+ const rows=m.till.map((n,j)=>p.built[j]?'<div class="cashLine"><span>'+shops[j]+' · '+m.guests[j]+' 位</span><b>'+n+' 金</b></div>':'').join('');
+ marketDialog('营业账本','累计营收 '+fmt(m.total)+' 金　累计获得 '+scoreStars()+' 星',rows+'<div class="cashLine">建设与采购 <b>−'+m.spent+' 金</b></div>','回到小镇',null,6)
 }
 function businessAction(a,k){
- const p=progress,j=shop;
- switch(a){
-  case 'demand':changeShop(Number(k));break;
-  case 'quick':{
-   const idx=Number(k),paid=M.sale(p,M.menu(p,idx),dateKey());
-   if(paid){save();drawTown();shopEffect(idx,'+'+paid+' 金');counterCue('coins')}
-   break;
+ const p=progress,j=shop,m=p.market;
+ if(a==='farm'){farmChoices();return true}
+ if(a==='plant'){inspectProject(5);return true}
+ if(a==='collect'){harvest();return true}
+ if(a==='sow'){sow(+k);return true}
+ if(a==='fold'){deskOpen=false;drawTown();recenter();return true}
+ if(a==='bake'||a==='batch'){
+  const i=M.menu(p,j),count=a==='batch'?M.status(p,j).possible:1;
+  if(M.enqueue(p,i,count)){
+   save();counterCue('oven');if(!p.sold[0])deskOpen=false;drawTown();if(!deskOpen)recenter()
   }
-  case 'river':toOrchard();break;
-  case 'farm':farmChoices();break;
-  case 'summary':salesHistory();break;
-  case 'finish':tradingReport();break;
-  case 'fold':deskOpen=false;drawTown();recenter();break;
-  case 'trial':
-   if(M.trial(p)){save();changeShop(0);shopEffect(0,'试卖一天')}
-   break;
-  case 'bake':prepareBatch(1);break;
-  case 'serve':{
-   const paid=M.sale(p,order,dateKey());
-   if(paid){save();drawTown();counterCue('coins');shopEffect(j,'+'+paid+' 金');readStory(order,true,paid)}
-   break;
-  }
-  case 'menu':menuChoices();break;
-  case 'rates':priceChoices();break;
-  case 'expand':moreSeats();break;
-  case 'batch':batchChoices();break;
-  default:return false
+  return true
  }
- return true
+ if(a==='menu'){
+  marketDialog('选择招牌','顾客优先购买招牌，售完再选其他甜点。',M.options(p,j).map(i=>{
+   const v=M.status(p,j,i);
+   return offer('choose-'+i,dessertArt(i,34)+dishes[i]+' × '+p.sweets[i],(v.hot?'热卖 ':'')+v.price+' 金',i===order)
+  }).join(''));return true
+ }
+ if(a==='rates'){
+  marketDialog('定价','价格影响顾客来店的频率。',M.rates.map((t,n)=>{
+   const rates=m.rates.slice();rates[j]=n;
+   const v=M.status({...p,market:{...m,rates}},j);
+   return offer('rate-'+n,t+' · '+v.price+' 金 / 份','间隔 '+(v.interval/1000).toFixed(1)+' 秒',m.rates[j]===n)
+  }).join(''));return true
+ }
+ if(a==='expand'){
+  const cost=M.seatCost(p,j);
+  marketDialog('添置露天桌','多一张桌，顾客来的频率提高 35%。',offer('seats','加一桌',cost+' 金'),'返回店铺',null,14);return true
+ }
+ return false
 }
 $('details').addEventListener('click',e=>{
- const code=e.target.closest('[data-biz]')?.dataset.biz;
- if(!code||view!=='town'||tab!==0||$('modal').hidden)return;
- const [a,k]=code.split('-'),n=Number(k),p=progress,j=shop;
- if(a==='rate'&&!M.rate(p,j,n)){toast('已接客，明天可调整定价');return}
- if(a==='seats'&&!M.expand(p,j)){toast('金币不足，交付订单即可赚取');return}
- $('modal').hidden=true;
- if(a==='sow')counterCue('leaves');else if(a==='seats')counterCue('cup');else if(!['make','close'].includes(a))pop();
- if(a==='close')return endBusinessDay(n);
- if(a==='town')return recenter();
- if(a==='river')return toOrchard();
- if(a==='sow'){if(M.plant(p,n)){save();drawTown();toast(supplies[n]+'已种下，打烊后回来采收吧')}return}
- if(a==='book'){shelf=j;return visit(1)}
- if(a==='stock')return visit(2);
- if(a==='store')return changeShop(n);
- if(a==='choose')return changeShop(j,n);
- if(a==='make')return prepareBatch(n);
- save();drawTown();
- shopEffect(j,a==='seats'?'座位 +1':M.rates[n]+'价')
+ const code=e.target.closest('[data-biz]')?.dataset.biz;if(!code||view!=='town'||tab||$('modal').hidden)return;
+ const [a,k]=code.split('-');
+ if(a==='rate')M.rate(progress,shop,+k);
+ if(a==='seats'&&!M.expand(progress,shop)){toast('营业赚取更多金币');return}
+ $('modal').hidden=true;save();
+ if(a==='choose')changeShop(shop,+k);else drawTown()
 });

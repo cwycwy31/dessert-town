@@ -58,7 +58,6 @@ function show(id){
  if(id==='town')drawTown();
 }
 function modal(title,body,label,action,art=1,extras='',details=''){
- stopService();
  clearTimeout(toastHandle);$('toast').hidden=true;
  if(state&&!state.finished){stopTimer();clearHints();drag=null}
  $('shopMenu').hidden=true;
@@ -94,16 +93,16 @@ safeBind('demo',demoMove);
 let demoY=null;
 $('demo').onpointerdown=e=>{demoY=e.clientY;$('demo').setPointerCapture(e.pointerId)};
 $('demo').onpointerup=e=>{if(demoY!==null&&Math.abs(demoY-e.clientY)>12)demoMove();demoY=null};
-safeBind('start',()=>startLevel(nextStage()));
+safeBind('start',()=>{if(view==='home')visit()});
 document.querySelectorAll('.rush').forEach(b=>b.onclick=dailyInfo);
 function returnLabel(){return state?.from==='map'?'返回关卡':state?.from==='town'?'回到小镇':state?.from==='event'?'返回挑战':'回到首页'}
 function returnFromLevel(){
  const from=state?.from;
  if(from==='event')return visit(3);
  if(from==='town')return visit(0,!!state?.fromDesk);
- show(from==='map'?'map':'home')
+ if(from==='map')show('map');else visit()
 }
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>b.dataset.go==='map'?returnFromLevel():show('home'));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>b.dataset.go==='map'?returnFromLevel():visit());
 safeBind('modalMap',returnFromLevel);
 safeBind('restart',()=>startLevel(state.id));safeBind('pause',pause);
 safeBind('oven',()=>{

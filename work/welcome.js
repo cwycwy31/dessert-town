@@ -5,36 +5,12 @@ function nextStage(){
  return C.LEVELS.find(l=>(progress.stars[l.id]||0)<3)?.id||top
 }
 function drawHome(){
- const id=nextStage(),l=C.LEVELS[id-1],won=!!progress.stars[id],q=Q.current(progress);
- const fresh=id===1&&!won,run=$('start'),tip=$('homeTask'),stars=scoreStars();
- $('homeStars').querySelector('b').textContent=stars+' / '+total*3;
- $('homeStars').setAttribute('aria-label','累计 '+stars+' 星，查看进度');
- $('playStage').textContent='第 '+id+' 关';
- run.querySelector('b').textContent=fresh?'开始游戏':won?'再挑战':'继续闯关';
- $('townDoor').firstElementChild.innerHTML=miniature(0,40);
- $('trayOrder').innerHTML=dessertArt(q.done?9:q.i,44);
- const pending=!q.done&&!progress.guide.quiet&&!['stock','star'].includes(q.action);
- if(pending){
-  const [title,,label]=questText(q);
-  tip.innerHTML=dessertArt(q.i,34)+'<b>'+title+'</b><span>'+label+' ›</span>';
-  tip.onclick=()=>{visit();followQuest()};
- }else{
-  const order=Object.entries(l.goals).map(([k,n])=>names[k]+' × '+n).join('　');
-  const goal=fresh?'收集 '+l.goals.berry+' 颗草莓':order;
-  const note=fresh?'拿第一颗星，修好草莓小屋':won?'再试一次，刷新星级':l.moves+' 步内完成订单';
-  tip.innerHTML=icon(Object.keys(l.goals)[0])+'<div><b>'+goal+'</b><small>'+note+'</small></div>';
-  tip.onclick=()=>previewLevel(id)
- }
+ $('trayOrder').innerHTML=dessertArt(M.menu(progress,0),44);
+ clearTimeout(window.entryTimer);
+ window.entryTimer=setTimeout(()=>{if(view==='home'&&$('modal').hidden)visit()},1900)
 }
-safeBind('homeStars',()=>{
- const stars=scoreStars(),passed=C.LEVELS.filter(l=>progress.stars[l.id]);
- const saved=passed.filter(l=>progress.stars[l.id]===3).length;
- modal('我的星星','已通关 '+passed.length+' / '+total+'　三星通关 '+saved+' 关','返回首页',null,1,'',
-  '<div class="records">累计 '+stars+' 星　可用于开店 '+P.free(progress)+' 星<br>重玩关卡只补发新得到的星。</div><button id="findStars" class="chip">去选关</button>');
- $('findStars').onclick=openMap
-});
-safeBind('townDoor',()=>visit());
-safeBind('leaveTown',()=>show('home'));
+safeBind('myBook',()=>visit(1));
+safeBind('trade',()=>startLevel(nextStage()));
 function goalCue(s){
  const entries=Object.entries(s.goals).filter(([t,n])=>(s.counts[t]||0)<n);
  if(!entries.length)return '目标完成！';

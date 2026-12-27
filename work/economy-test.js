@@ -1,0 +1,18 @@
+const P=require('./pantry'),M=P.market,A=require('node:assert/strict'),Q=P.quests;
+let p=P.migrate(),t=Date.now();
+A.equal(p.version,5);A.equal(p.built[0],1);A.equal(Q.current(p).action,'plant');A(!P.upgrade(p,0));
+A(M.plant(p,0,t));A(!M.plant(p,1,t));A(!M.collect(p,t+4500));A.deepEqual(M.collect(p,t+4800),[0,3,3]);A(!M.collect(p,t+5000));
+A.equal(Q.current(p).action,'bake');A(!M.enqueue(p,0,3));A(M.enqueue(p,0,2,t));A.equal(M.status(p,0).possible,0);
+p=P.migrate(p);A.equal(p.stock[0],1);A(!M.sale(p,0,1));
+A.deepEqual(M.settle(p,t+3600),[0]);A.deepEqual(M.settle(p,t+3650),[]);A.equal(p.book[0],1);
+A.equal(M.sale(p,0,1),10);A(!M.sale(p,0,1));A.equal(Q.current(p).action,'play');
+const win={id:1,score:1000,specials:1,maxChain:2};
+P.win(p,win,1,1);A.equal(Q.current(p).action,'upgrade');A.equal(p.stock[4],2);
+A(P.upgrade(p,0));A.equal(p.stock[4],1);A.equal(p.coins,0);A.equal(P.free(p),0);A.equal(M.capacity(p,0),4);A(!P.upgrade(p,0));
+A.deepEqual(M.settle(p,t+7200),[0]);A.equal(M.sale(p,0,1),17);
+P.win(p,win,1,1);A.equal(P.free(p),0);
+for(let i=0;i<40;i++)P.win(p,win,1,1);
+A.equal(p.stock[4],24);A.equal(p.stock[0],1);
+const old=P.migrate({version:4,stars:{1:3,2:3},built:[2],coins:47,sweets:[3],book:[4],market:{day:5,crop:2,total:14}});
+A.equal(P.free(old),3);A.equal(old.coins,47);A.equal(old.sweets[0],3);A.deepEqual(P.migrate(old),old);A(M.collect(old));A.equal(old.stock[1],3);
+console.log('PASS migration, field, durable oven queue, sales, stars, sugar, construction, limits');

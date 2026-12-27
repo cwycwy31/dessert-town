@@ -1,91 +1,102 @@
-// Economic rules for one player-controlled trading day. No timers or random state.
+// All inventory changes happen here. A timestamp may finish a bake, never sell it.
 module.exports=function business(P){
- const indexes=f=>Array.from({length:5},(_,n)=>f(n));
- const int=(v,max=99999999)=>Number.isSafeInteger(v)&&v>0?Math.min(v,max):0;
+ const row=f=>Array.from({length:5},(_,j)=>f(j));
+ const n=(x,max=1e9)=>Number.isSafeInteger(x)&&x>0?Math.min(x,max):0;
+ const nums=(a,max)=>row(j=>n(a?.[j],max));
  const rates=['亲民','标准','精品'];
- const row=(a,max)=>indexes(i=>int(a?.[i],max));
- function restore(old){
-  const m=old||{},last=m.last||{};
-  return {v:1,day:Math.max(1,int(m.day)),trial:int(m.trial,2),
-   crop:int(m.crop,4),sown:int(m.sown),seats:row(m.seats,2),rates:indexes(j=>[0,1,2].includes(m.rates?.[j])?m.rates[j]:1),
-   menu:indexes(j=>P.recipes[m.menu?.[j]]&&P.shopOf(m.menu[j])===j&&Number.isInteger(m.menu[j])?m.menu[j]:2*j),
-   guests:row(m.guests,6),till:row(m.till),spent:int(m.spent),total:int(m.total),
-   last:{day:int(last.day),guests:row(last.guests,6),till:row(last.till),spent:int(last.spent)}};
+ const storage=36,rareCap=24;
+ const duration=(p,j)=>p.built[j]===2?2200:3600;
+ const capacity=(p,j)=>p.built[j]*2;
+ const shelves=(p,j)=>p.built[j]*6;
+ const stock=(p,j)=>P.sum(p.sweets.filter((_,i)=>P.shopOf(i)===j));
+ const cropYield=p=>p.market.field===2?5:3;
+ const growTime=p=>p.market.field===2?3200:4800;
+ function restore(old,p,legacy){
+  const m=old||{},last=m.last||{},crop=n(m.crop,4),now=Date.now();
+  const time=(x,limit)=>Math.min(n(x,9e15),now+limit);
+  const paid=legacy?P.sum(p.built.map((l,j)=>P.sum([[1,2],[4,4],[8,6],[12,8],[16,10]][j].slice(0,l)))):n(m.invested,180);
+  p.built[0]=Math.max(1,p.built[0]);
+  return {v:2,invested:paid,field:m.field===2?2:1,crop,
+   ripe:crop?(legacy?0:time(m.ripe,4800)):0,harvest:n(m.harvest),
+   seats:nums(m.seats,2),rates:row(j=>[0,1,2].includes(m.rates?.[j])?m.rates[j]:1),
+   menu:row(j=>Number.isInteger(m.menu?.[j])&&P.recipes[m.menu[j]]&&P.shopOf(m.menu[j])===j?m.menu[j]:2*j),
+   guests:nums(m.guests),till:nums(m.till),spent:n(m.spent),total:n(m.total),
+   day:Math.max(1,n(m.day)),last:{day:n(last.day),guests:nums(last.guests),till:nums(last.till),spent:n(last.spent)},
+   queue:row(j=>Array.isArray(m.queue?.[j])?m.queue[j].slice(0,capacity(p,j)).filter(t=>Number.isInteger(t?.i)&&P.recipes[t.i]&&P.shopOf(t.i)===j).map(t=>({i:t.i,end:time(t.end,16000)})):[])}
  }
- const active=(p,j)=>!!p.built[j]||(j===0&&p.market.trial===1);
- function trial(p){
-  if(p.market.trial||p.built[0]||P.free(p))return false;
-  p.market.trial=1;p.stock[0]+=2;p.stock[5]+=2;return true;
- }
+ const active=(p,j)=>!!p.built[j];
  const menu=(p,j)=>P.unlocked(p,p.market.menu[j])?p.market.menu[j]:2*j;
  const options=(p,j)=>P.recipes.flatMap((_,i)=>P.shopOf(i)===j&&P.unlocked(p,i)?[i]:[]);
- function feature(p,j){
-  const a=options(p,j);return a.length?a[(p.market.day-1+j)%a.length]:-1;
- }
  function select(p,j,i){
-  if(!Number.isInteger(i)||j!==P.shopOf(i)||!P.unlocked(p,i))return false;
-  p.market.menu[j]=i;return true;
+  if(!Number.isInteger(i)||P.shopOf(i)!==j||!P.unlocked(p,i))return false;
+  p.market.menu[j]=i;return true
  }
- function rate(p,j,n){
-  if(!p.built[j]||p.market.guests[j]||![0,1,2].includes(n))return false;
-  p.market.rates[j]=n;return true
+ function rate(p,j,v){
+  if(!active(p,j)||![0,1,2].includes(v))return false;
+  p.market.rates[j]=v;return true
  }
  function status(p,j,i=menu(p,j)){
-  const m=p.market,mode=p.built[j]?m.rates[j]:1;
-  const cap=!active(p,j)?0:!p.built[j]?2:3-mode+m.seats[j];
-  const left=Math.max(0,cap-m.guests[j]),hot=feature(p,j)===i;
-  const price=Math.round(P.price(p,i)*[.78,1,1.45][mode])+(hot?2:0);
-  const amount=P.unlocked(p,i)?Math.min(left,p.sweets[i]):0;
-  const possible=Math.min(...P.recipes[i].map(k=>p.stock[k]));
-  return {i,j,mode,cap,left,price,hot,amount,possible,expected:price*amount};
+  const m=p.market,mode=m.rates[j],q=m.queue[j],choices=options(p,j);
+  const hot=choices.length>1&&choices[Math.floor(m.guests[j]/4)%choices.length]===i;
+  const price=Math.round(P.price(p,i)*[.82,1,1.35][mode])+(hot?3:0);
+  const possible=Math.max(0,Math.min(capacity(p,j)-q.length,shelves(p,j)-stock(p,j)-q.length,...P.recipes[i].map(k=>p.stock[k])));
+  const interval=Math.round([3100,4800,7900][mode]/(1+.35*m.seats[j]+(hot?.25:0)));
+  return {i,j,mode,hot,price,possible,interval}
  }
- function bake(p,i,qty){
-  if(!Number.isInteger(i)||!P.unlocked(p,i)||!Number.isInteger(qty)||qty<1||qty>6)return false;
-  if(P.recipes[i].some(k=>p.stock[k]<qty))return false;
-  for(let n=0;n<qty;n++)P.bake(p,i);
-  return true;
- }
- const seatCost=(p,j)=>[18+6*j,38+10*j][p.market.seats[j]]||0;
- function expand(p,j){
-  const cost=seatCost(p,j);if(!cost||!p.built[j]||p.coins<cost)return false;
-  p.coins-=cost;p.market.spent+=cost;p.market.seats[j]++;return true;
- }
- // One small field. The next successful close ripens it, even if the player leaves the game.
- function plant(p,k){
-  const m=p.market;
-  if(m.crop||!Number.isInteger(k)||k<0||k>3)return false;
-  m.crop=k+1;m.sown=m.day;return true
- }
- function collect(p){
-  const m=p.market;
-  if(!m.crop||m.sown>=m.day)return false;
-  p.stock[m.crop-1]+=3;m.crop=0;m.sown=0;return true
- }
- function buy(p,k){
-  const before=p.coins;if(!P.buy(p,k))return false;
-  if(/^[0-5]$/.test(k))p.market.spent+=before-p.coins;
+ function enqueue(p,i,qty=1,now=Date.now()){
+  if(!Number.isInteger(i)||!P.unlocked(p,i)||!Number.isInteger(qty)||qty<1)return false;
+  const j=P.shopOf(i),q=p.market.queue[j];
+  if(status(p,j,i).possible<qty)return false;
+  for(let k=0;k<qty;k++){
+   for(const id of P.recipes[i])p.stock[id]--;
+   q.push({i,end:Math.max(now,q.at(-1)?.end||0)+duration(p,j)})
+  }
   return true
  }
+ function settle(p,now=Date.now()){
+  const ready=[];
+  for(const q of p.market.queue)while(q.length&&q[0].end<=now){
+   const {i}=q.shift();p.sweets[i]++;p.book[i]++;ready.push(i)
+  }
+  return ready
+ }
+ function plant(p,k,now=Date.now()){
+  const m=p.market;
+  if(m.crop||!Number.isInteger(k)||k<0||k>3||p.stock[k]>=storage&&p.stock[5]>=storage)return false;
+  m.crop=k+1;m.ripe=now+growTime(p);return true
+ }
+ function collect(p,now=Date.now()){
+  const m=p.market;
+  if(!m.crop||now<m.ripe)return false;
+  const yieldNow=k=>Math.max(0,Math.min(cropYield(p),storage-p.stock[k]));
+  const k=m.crop-1,a=yieldNow(k),b=yieldNow(5);
+  p.stock[k]+=a;p.stock[5]+=b;m.crop=0;m.ripe=0;m.harvest++;
+  return [k,a,b]
+ }
+ function demand(p,j){
+  const i=menu(p,j);
+  return p.sweets[i]?i:options(p,j).find(k=>p.sweets[k])??-1
+ }
  function sale(p,i,key){
-  if(!Number.isInteger(i)||!P.unlocked(p,i))return 0;
-  const j=P.shopOf(i),v=status(p,j,i);
-  if(!v.amount||!P.serve(p,i,key))return 0;
-  p.coins+=v.price-P.price(p,i);
-  if(p.built[j]&&i===2*j&&!p.guide.delivered[j])p.guide.delivered[j]=p.market.day;
-  p.market.guests[j]++;p.market.till[j]+=v.price;p.market.total+=v.price;
+  if(!Number.isInteger(i)||!P.unlocked(p,i)||!p.sweets[i])return 0;
+  const j=P.shopOf(i),v=status(p,j,i),m=p.market;
+  p.sweets[i]--;p.sold[i]++;p.coins+=v.price;
+  const today=P.day(p,key);today.orders=(today.orders||0)+1;
+  m.guests[j]++;m.till[j]+=v.price;m.total+=v.price;
+  if(i===2*j&&!p.guide.delivered[j])p.guide.delivered[j]=1;
   return v.price
  }
- function forecast(p){
-  const rows=indexes(j=>status(p,j));
-  return {rows,add:rows.reduce((s,v)=>s+v.expected,0),earned:P.sum(p.market.till),visitors:P.sum(p.market.guests),waiting:rows.reduce((s,v)=>s+v.amount,0)}
+ const seatCost=(p,j)=>[24+6*j,54+10*j][p.market.seats[j]]||0;
+ function expand(p,j){
+  const cost=seatCost(p,j);if(!cost||!p.built[j]||p.coins<cost)return false;
+  p.coins-=cost;p.market.spent+=cost;p.market.seats[j]++;return true
  }
- function close(p,key,day){
-  const m=p.market,f=forecast(p);
-  if(day!==m.day||(!f.add&&!f.earned))return null;
-  for(const v of f.rows)for(let n=0;n<v.amount;n++)sale(p,v.i,key);
-  m.last={day:m.day,till:m.till.slice(),guests:m.guests.slice(),spent:m.spent};
-  m.day++;m.till=row();m.guests=row();m.spent=0;if(m.trial===1)m.trial=2;
-  return m.last;
+ function buy(p,k){
+  const before=p.coins;
+  if(/^[0-5]$/.test(k)&&(k==4||p.stock[k]>storage-2))return false;
+  if(!P.buy(p,k))return false;
+  p.market.spent+=before-p.coins;
+  return true
  }
- return {restore,plant,collect,active,trial,menu,options,feature,select,rate,status,bake,seatCost,expand,buy,sale,forecast,close,rates};
-};
+ return {restore,plant,collect,active,menu,options,select,rate,status,seatCost,expand,buy,sale,rates,enqueue,settle,demand,capacity,duration,shelves,stock,cropYield,growTime,storage,rareCap}
+}

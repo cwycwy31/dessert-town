@@ -176,7 +176,7 @@ async function finishTurn(s){
   const prize=P.win(progress,s,starCount,dateKey());save();
   if(showPlan){await playEncore(s,showPlan);if(s!==state)return}
   const last=id===total,award=starCount===3?'三星满分':('再省 '+((starCount===1?grade.two:grade.three)-s.moves)+' 步可多得一星');
-  modal(last?'烘焙大师！':id%10===0?'新街区解锁！':'订单出炉！',fmt(s.score)+' 分\n'+(last?'已完成全部 '+total+' 份订单':id%10===0?'接下来去'+C.CHAPTERS[id/10]:award),last?'每日冲刺':'下一关',()=>last?show('home')||dailyInfo():startLevel(id+1),starCount,'map','<div class="records">'+prize+(showPlan?'<br>余步庆典 +'+fmt(showPlan.bonus)+' 分':'')+'<br>最佳连锁 × '+s.maxChain+'　制作特殊糖 '+s.specials+' 颗</div>');
+  modal(last?'烘焙大师！':id%10===0?'新街区解锁！':'订单出炉！',fmt(s.score)+' 分\n'+(last?'已完成全部 '+total+' 份订单':id%10===0?'接下来去'+C.CHAPTERS[id/10]:award),last?'每日冲刺':'下一关',()=>last?visit():startLevel(id+1),starCount,'map','<div class="records">'+prize+(showPlan?'<br>余步庆典 +'+fmt(showPlan.bonus)+' 分':'')+'<br>最佳连锁 × '+s.maxChain+'　制作特殊糖 '+s.specials+' 颗</div>');
   panelBuddy('win');$('modalText').textContent=friends[progress.buddy].win+'\n'+$('modalText').textContent;
   victoryLink(newDish);
   const row=document.createElement('div');row.className='wonStars';

@@ -11,13 +11,15 @@ function paintGround(canvas){
  g.fillStyle='#bade82';g.fillRect(-r,-r,n,n);
  for(let k=0;k<590;k++)oval(rand()*n-r,rand()*n-r,rand()*34+10,rand()*16+6,k%2?'#faf7970d':'#6fbc7208');
  // Paths join the square to the residential lane, orchard and river landing.
- const ways=new Path2D('M-540 -150Q-358 -195 -193 -124T-65 -43Q25 0 125 63T279 104L520 15 M-473 191Q-294 145 -212 110Q-159 89 -97 79Q-17 68 6 -3Q41 -73 106 -76T306 -173L491 -292 M-262 -153Q-105 -228 -12 -187Q57 -164 52 -125Q49 -83 106 -76 M-25 -193Q-145 -169 -167 -74T-176 87 M1 17Q64 46 28 108Q11 137 -12 171L-37 222Q-51 252 -96 273Q-170 303 -58 358T227 336 M-56 249Q-5 283 89 268Q169 255 205 308 M54 74Q143 139 192 93 M-10 -190Q40 -228 -7 -329L-111 -412');
+ const ways=new Path2D();
+ for(const [a,b] of edges){ways.moveTo(...pixel(a));ways.lineTo(...pixel(b))}
  function paths(){
   stroke(ways,'#97c56d',28);stroke(ways,'#f4d29a',26);stroke(ways,'#ffedc6',23);
   g.setLineDash([1.4,16,1,24]);stroke(ways,'#e5b77e55',2);g.setLineDash([]);
  }
  paths();
- for(const [x,y,w] of plots){
+ for(const [j,[x,y,w]] of plots.entries()){
+  if(!progress.built[j])continue;
   oval(x,y-3,w*.53,w*.218,'#efcb94');
   oval(x,y-5,w*.53,w*.217,'#ffedc6')
  }
@@ -30,7 +32,7 @@ function paintGround(canvas){
   oval(x,y,rand()*6+1,.5+rand()*.6,rand()<.6?'#d6fcf791':'#318c982b');
   if(k%17===0){oval(x,y,5,2.1,'#73a989');oval(x-1,y-1,4,1.5,'#b6d19d');oval(x,y-2,1.8,1.7,'#fff6da')}
  }
- g.save();g.translate(-23,waterline(-23));g.rotate(.42);
+ g.save();g.translate(0,waterline(0));
  g.fillStyle='#337e7350';g.fillRect(-19,-40,47,103);
  for(let i=-6;i<=6;i++){
   g.fillStyle=i%2?'#cc9767':'#e3b283';g.fillRect(-21,i*7.8-4,42,7.8);
@@ -42,6 +44,16 @@ function paintGround(canvas){
   for(const i of [-1,0,1]){g.fillStyle='#99674b';g.fillRect(s*21-3.5,i*46-10,7,13);oval(s*21,i*46-10,4.5,2,'#f2cba1')}
  }
  g.restore();
+ // Low contrast paving follows the exact centrelines used by the path finder.
+ for(const [a,b] of edges){
+  if(b==='bridge')continue;
+  const segment=streetPath(a,b);
+  for(let s=7;s<segment.length-5;s+=10){
+   const [x,y]=segment.at(s/segment.length);
+   const side=(rand()-.5)*13;
+   oval(x+side,y+(rand()-.5)*8,2+rand()*3,1.7,'#e9bf8759');
+  }
+ }
  function tufts(x,y){
   g.save();g.translate(x,y);
   line('M-4 -3l2 3m2 -4v3m4 -1 2 -2','#68a84861',1.4);
@@ -53,10 +65,10 @@ function paintGround(canvas){
   const x=rand()*n-r,y=rand()*n-r;
   if(!occupied(x,y)&&Math.hypot(x,y)>47)tufts(x,y)
  }
- const grove=[[-130,-224,1.17,2],[-95,-232,.77,0],[85,-193,1.09,1],[122,-179,.72,2],[-198,-54,.86,0],[-132,-23,.69,3],[193,-85,1,2],[58,5,.67,3],[176,51,1.2,1],[-172,90,1.2,1],[-158,105,.63,2],[-142,250,1.05,3],[164,335,.9,3],[177,309,.8,2],[-23,357,.92,1],[-48,349,.61,2]];
+ const grove=[[-49,-207,1.15,2],[29,-202,.85,3],[-37,-97,.72,3],[41,-102,.72,0],[-150,-89,.76,0],[143,-79,.86,2],[130,97,.56,3],[-173,-161,1.1,2],[8,-190,.9,3],[161,-124,.87,2],[-152,44,.77,3],[153,32,.8,1],[-128,249,.8,0],[-94,240,.86,3],[76,276,.89,1],[143,254,.91,2]];
  for(let x=-515;x<535;x+=43)for(let y=-470;y<520;y+=49){
   const a=x+rand()*30,b=y+rand()*33;
-  if(Math.abs(a)<208&&b>-290&&b<429||occupied(a,b)||rand()<.44||grove.some(([x,y])=>Math.hypot(a-x,b-y)<41))continue;
+  if(Math.abs(a)<188&&b>-267&&b<284||occupied(a,b)||rand()<.44||grove.some(([x,y])=>Math.hypot(a-x,b-y)<41))continue;
   grove.push([a,b,.68+rand()*.73,[0,2,0,3,0,2,1][Math.floor(rand()*7)]])
  }
  grove.sort((a,b)=>a[1]-b[1]);

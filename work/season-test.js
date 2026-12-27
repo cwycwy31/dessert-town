@@ -7,11 +7,12 @@ const before=JSON.stringify(s),plan=C.encore(s);assert.equal(plan.ids.length,11)
 assert(plan.ids.every(i=>plan.w.fired.has(i)));assert.equal(JSON.stringify(s),before);
 const p=P.migrate({version:3,unlocked:13,stars:{1:2,12:3},book:[2,1],stock:[2,3,4,5,6,7],claimed:{area0:1},built:[2],sold:[1]});
 assert.equal(p.stock[1],3);assert.equal(p.book[0],2);assert.equal(p.book.length,60);assert(!P.claim(p,'area0',20270102));
-assert(!P.dress(p,2,0));assert(!P.dress(p,0,1));assert(!P.decorate(p,1,2));assert(!P.bake(p,13));
+assert(!P.dress(p,2,0));assert(!P.dress(p,0,1));assert(!P.decorate(p,1,2));assert(!P.market.enqueue(p,13));
 for(let j=1;j<=60;j++)P.win(p,{id:j,score:2400,specials:2,maxChain:3},3,20270102);
+p.coins=800;p.stock[4]=24;
 for(let j=1;j<5;j++){assert(P.upgrade(p,j));assert(P.upgrade(p,j))}
 for(let j=0;j<60;j++){
- p.stock.fill(6);assert(P.bake(p,j),'bake '+j);assert(P.serve(p,j,20270102));assert(!P.serve(p,j,20270102));
+ p.stock.fill(6);assert(P.market.enqueue(p,j,1,1),'bake '+j);P.market.settle(p);assert(P.market.sale(p,j,20270102));assert(!P.market.sale(p,j,20270102));
 }
 assert(P.dress(p,2,2));assert(P.decorate(p,4,2));assert(P.claim(p,'collection',20270102));assert(!P.claim(p,'collection',20270102));assert.deepEqual(P.migrate(p),p);
 for(const l of C.LEVELS){
@@ -35,8 +36,8 @@ try{
  await page.goto(pathToFileURL(path.resolve(process.argv[2]||'work/play/index.html')).href);
  const snap=async k=>{await page.waitForTimeout(295);await page.screenshot({path:'work/qa/'+k+'.png'})};
  const tap=sel=>page.tap(sel);
- await tap('#townDoor');await tap('#wardrobe');await snap('closet');await tap('[data-pet="2"]');await tap('#leaveCloset');
- await tap('#leaveTown');await tap('#homePath');
+ await tap('#start');await tap('#wardrobe');await snap('closet');await tap('[data-pet="2"]');await tap('#leaveCloset');
+ await tap('#village');await tap('#homePath');
  for(let i=1;i<6;i++){await tap('#next');await snap('zone'+i);assert.equal(await page.locator('.stage').count(),10)}
  const won=async skip=>{
    const result=page.evaluate(async()=>{
@@ -51,16 +52,16 @@ try{
  };
  await won(true);await won(false);
  await page.evaluate(async()=>{progress.reduce=true;startLevel(2);state.counts={...state.goals};await finishTurn(state)});
- await tap('.recipeGift');assert.equal(await page.textContent('#modalTitle'),'莓果甜甜圈');
+ assert.match(await page.textContent('#details'),/莓果甜甜圈/);
  await page.evaluate(()=>{progress.reduce=false});
  await page.evaluate(()=>{startLevel(1);state.counts={...state.goals};finishTurn(state);startLevel(3)});
  await page.waitForTimeout(900);assert(await page.evaluate(()=>ready()&&state.id===3));
  await page.evaluate(data=>{progress=data;save();show('home')},p);
- await tap('#townDoor');await tap('#wardrobe');await tap('[data-pet="1"]');await tap('[data-fabric="1"]');await snap('closet2');await tap('#modalNext');
+ await tap('#start');await tap('#wardrobe');await tap('[data-pet="1"]');await tap('[data-fabric="1"]');await snap('closet2');await tap('#modalNext');
  await tap('[data-do=house-0]');await tap('[data-do=decor]');await tap('[data-style="1"]');await snap('styles');await tap('#modalNext');await page.reload();
  assert(await page.evaluate(()=>progress.buddy===1&&progress.aprons[1]===1&&progress.decor[0]===1));
- await tap('#townDoor');await tap('#village');await tap('[data-do=tab-1]');await tap('[data-do=shelf-4]');await tap('[data-do=dish-59]');await tap('#modalNext');
- await snap('recipe59');await tap('[data-do=bake]');await tap('[data-do=serve]');await tap('#modalNext');
+ await tap('#start');await tap('#myBook');await tap('[data-do=shelf-4]');await tap('[data-do=dish-59]');await tap('#modalNext');
+ await snap('recipe59');await tap('[data-do=bake]');await page.waitForFunction(()=>progress.sold[59]===2,null,{timeout:15000});
  assert(await page.evaluate(()=>progress.sold[59]===2));
  await page.evaluate(()=>{startLevel(34)});await snap('conveyor');
  await page.evaluate(()=>{

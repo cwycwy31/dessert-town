@@ -21,10 +21,10 @@ function groveArt(x,y,size,id){
 function gardenBed(planted,ripe,fruit){
  if(ripe&&fruit===0)return miniature(15,54);
  return '<svg class="soil" viewBox="0 0 60 60" aria-hidden="true">'+
-  '<path fill="#af6337" d="m2 29 28-14 28 14v10L30 53 2 39Z"/>'+
+  '<path fill="#894928" d="m2 29 28-14 28 14v10L30 53 2 39Z"/>'+
   '<path fill="#d89455" d="m2 29 28 14v10L2 39Z"/>'+
-  '<path fill="#995f38" stroke="#f6bb79" stroke-width="3" d="m2 29 28-14 28 14-28 14Z"/>'+
+  '<path fill="#895333" stroke="#f7c17e" stroke-width="3" stroke-linejoin="round" d="m2 29 28-14 28 14-28 14Z"/><path stroke="#723e23" stroke-width="2.5" stroke-linecap="round" d="m14 32 17-9m-11 12 17-9m-10 12 17-9"/>'+
   (planted?'<path fill="#83b744" d="M29 33Q8 35 8 21Q27 19 29 33M31 34Q33 20 52 22Q50 35 31 34"/>':
-   '<path stroke="#c48858" stroke-width="2" d="m15 30 13-7m-5 11 14-7m-5 10 12-6"/>')+
+   '<path stroke="#bb8052" stroke-width="2.5" stroke-linecap="round" d="m14 30 17-9m-11 12 17-9m-10 12 17-9"/><path fill="#94b451" d="m26 26q-9-1-7-8 7 0 7 8q1-9 9-9-1 7-9 9"/>')+
   '</svg>'+(planted?image(C.TYPES[fruit]):'')
 }

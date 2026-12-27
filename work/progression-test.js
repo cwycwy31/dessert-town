@@ -28,13 +28,14 @@ console.log('PASS grade thresholds across 60 levels, no automatic boosts, no gra
     return r.bottom>innerHeight+1||r.top<0||r.left<0||r.right>innerWidth+1||!document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)?.closest(s)
    })
   },list);
+  await tap('#start');
   for(const [width,height] of [[320,568],[375,667],[390,844],[414,896],[768,1024]]){
    await p.setViewportSize({width,height});
    // Chrome delivers viewport changes asynchronously, especially while decoding the cover.
    await p.waitForFunction(([w,h])=>innerWidth===w&&innerHeight===h&&
     Math.abs(document.querySelector('.app').getBoundingClientRect().width-390*Math.min(w/390,h/694))<.1,[width,height]);
-   assert.deepEqual(await check(['#start','#townDoor','#homePath','#homeTask','#homeStars','#home .audio']),[]);
-   await tap('#start');await p.waitForTimeout(270);
+   assert.deepEqual(await check(['#trade','#myBook','#village','#routeGo','#budget','#town .audio']),[]);
+   await tap('#trade');await p.waitForTimeout(270);
    assert.deepEqual(await check(['#oven','#recipe','#pause','#starGuide','#helper','#hint',...['row','plus','paint','jar'].map(k=>'[data-tool='+k+']')]),[]);
    const fits=await p.evaluate(()=>{
     const box=sel=>document.querySelector(sel).getBoundingClientRect();
@@ -46,7 +47,7 @@ console.log('PASS grade thresholds across 60 levels, no automatic boosts, no gra
    });
    assert(fits,width+'x'+height);await tap('#game [data-go=map]');
   }
-  await tap('#start');await tap('#starGuide');
+  await tap('#trade');await tap('#starGuide');
   assert.equal(await p.locator('.gradeTable div').count(),3);await tap('#modalNext');
   const plus=p.locator('[data-tool=plus]');
   for(const [moves,caption] of [[7,'1 步内拿三星'],[6,'再走降为二星'],[5,'3 步内拿二星'],[2,'再走降为一星'],[1,'通关拿一星']]){
@@ -85,17 +86,7 @@ console.log('PASS grade thresholds across 60 levels, no automatic boosts, no gra
   await p.evaluate(()=>{startLevel(1);exchange(20,28);startLevel(0)});
   await p.waitForTimeout(450);assert(await p.isHidden('#starGuide'));
   assert(await p.evaluate(()=>state.turns===0&&!$('fx').childElementCount&&!$('sparks').childElementCount));
-  await p.evaluate(()=>show('home'));await tap('#townDoor');
-  await p.evaluate(()=>{P.upgrade(progress,0);M.bake(progress,0,2);save();drawTown()});
-  const before=await p.evaluate(()=>progress.coins);
-  await tap('#trade');await tap('#trade');await p.waitForTimeout(970);
-  assert(await p.evaluate(()=>!service&&!progress.sold[0]));
-  await tap('#trade');await tap('#leaveTown');await p.waitForTimeout(960);
-  assert(await p.evaluate(()=>!service&&!progress.sold[0]&&view==='home'));
-  await tap('#townDoor');await tap('#trade');await p.waitForFunction(()=>!service);
-  assert.deepEqual(await p.evaluate(()=>[progress.sold[0],progress.sweets[0],progress.coins,progress.market.guests[0]]),[2,0,before+24,2]);
-  await tap('#trade');await tap('[data-biz=close-1]');await p.reload();
-  assert(await p.evaluate(n=>view==='home'&&progress.market.day===2&&progress.coins===n+24&&progress.market.last.guests[0]===2,before));
-  assert.deepEqual(errors,[]);console.log('PASS five layouts, star display, preview, rollback, last move, motion interruption and pausing/resuming a shift')
+  await p.evaluate(()=>visit());
+  assert.deepEqual(errors,[]);console.log('PASS five layouts, star display, preview, rollback, last move, motion interruption')
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

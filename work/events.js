@@ -11,7 +11,7 @@ function challengeView(){
 function taskView(){
  const rows=P.rewards(progress,dateKey());
  const list=a=>'<div class="tasklist">'+a.map(x=>'<div class="fest"><div><b>'+x.title+'</b><small>'+Math.min(x.n,x.goal)+' / '+x.goal+'　奖励 '+x.value+' 金币</small><progress max="'+x.goal+'" value="'+Math.min(x.n,x.goal)+'"></progress></div>'+(x.got?'<b class="done">已领取</b>':x.n>=x.goal?button('claim-'+x.id,'领取'):'')+'</div>').join('')+'</div>';
- return journalTasks()+list(rows.slice(0,4))+'<h2 class="subtitle">小镇成就</h2>'+list(rows.slice(4,10))+'<h2 class="subtitle">街区奖励</h2>'+list(rows.slice(10));
+ return list(rows.slice(0,4))+'<h2 class="subtitle">小镇成就</h2>'+list(rows.slice(4,10))+'<h2 class="subtitle">街区奖励</h2>'+list(rows.slice(10));
 }
 function playEvent(a,k){
  if(a==='claim'){

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffe2b5">
+<title>甜点小镇 · 烘焙大赛</title>
+<style>:root{/*IMAGES*/}</style>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg width="0" height="0" class="icons" aria-hidden="true"><defs>
+<symbol id="back" viewBox="0 0 24 24"><path d="M14.8 5 7.5 12l7.3 7"/></symbol>
+<symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M8 5.5v13m8-13v13"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 1.6 15.4 8l7.1 1.1-5.1 5 1.2 7.2-6.6-3.4-6.6 3.4 1.2-7.2-5.1-5L8.6 8Z" fill="#ffbd2b" stroke="#da7b16" stroke-width="1.5"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="4" fill="currentColor" stroke="none"/><path d="M7 11V8a5 5 0 0 1 10 0v3" stroke-width="3"/><path d="M12 15v2" stroke="#fff9e3" stroke-width="2.5"/></symbol>
+<symbol id="bulb" viewBox="0 0 24 24"><path d="M9 17c0-3-4-3.5-4-9a7 7 0 0 1 14 0c0 5.5-4 6-4 9Z" stroke="#d67617" stroke-width="1.4" fill="#ffcc38"/><path d="M8.3 8.3c0-1.8 1.1-3.3 3.4-3.7" stroke="#fffae1" stroke-width="2.3"/><path d="M9 19h6m-5 3h4" stroke-width="2.1"/></symbol>
+<symbol id="flame" viewBox="0 0 24 24"><path d="M11 1Q22 8 20 15C18 24 6 25 3 16Q2 11 6 8L8 12Q13 8 11 1Z" stroke="#dc571e" stroke-width="1.3" fill="#ff8432"/><path d="M12 10Q20 18 12 21Q5 19 12 10Z" fill="#ffe66b" stroke="none"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8.5" stroke-width="2.2"/><path d="M10 2h4m-2 8v4l3 2m3-9 1.5-1.5" stroke-width="2.3"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z" stroke-width="2" fill="currentColor"/><path d="M16 9q3 3 0 6m3-9q6 6 0 12" stroke-width="2"/></symbol>
+<symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z" stroke-width="2" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6" stroke-width="2"/></symbol>
+</defs></svg>
+<audio id="bgMusic" preload="none" loop src="@@MUSIC@@"></audio>
+<main class="app">
+ <section id="home" class="screen on">
+   <div class="town-scene"><div class="hero-character"><i class="tray-dessert"></i></div></div>
+   <div class="home-hud"><button class="chip" id="orders" aria-label="我的关卡与星星"><svg><use href="#star"/></svg><span id="starCount"></span></button><button class="chip" id="village">我的小镇</button><button class="chip audio" aria-label="游戏设置"></button><button class="chip" id="how">玩法说明</button></div>
+   <div class="hero-title"><h1>甜点小镇</h1><p>DESSERT TOWN</p></div>
+   <div class="particle-layer" aria-hidden="true"><i>✦</i><i>✦</i><i>✧</i></div>
+   <button id="greet" aria-label="和店长打招呼"></button>
+   <button id="wardrobe" aria-label="伙伴衣橱"></button>
+   <button id="demo" aria-label="试试四连，进入第一关"><span>试试四连！</span><div id="sample"></div></button>
+   <div class="home-cta bottom-nav"><button id="start" class="btn primary">开始烘焙</button><div class="home-path"><button class="chip" id="homePath">选关</button><button class="chip rush"><svg><use href="#clock"/></svg>每日冲刺 · 60秒</button></div></div>
+ </section>
+ <section id="map" class="screen">
+  <div id="mapScroll" tabindex="0" aria-label="上下滚动探索甜点路线"><div id="island"><div id="levels"></div></div></div>
+  <header><button class="round" data-go="home" aria-label="返回首页"><svg><use href="#back"/></svg></button><div id="sign"><button id="prev" aria-label="上个街区">‹</button><div><h2 id="chapter"></h2><small id="mapStars"></small></div><button id="next" aria-label="下个街区">›</button></div><button class="round" id="guide" aria-label="玩法说明">?</button></header>
+  <button id="locate" aria-label="定位当前关卡">◎</button>
+  <nav id="mapDock"><button id="visit"><i class="housePic"></i>小镇</button><button id="events"><i class="timePic"></i>挑战</button><button id="myRecipes"><i class="cupPic"></i>图鉴</button></nav>
+ </section>
+ <section id="town" class="screen">
+   <header><button class="round" data-go="home" aria-label="返回首页"><svg><use href="#back"/></svg></button><button class="chip" id="budget"></button><button class="chip" id="townMap">去闯关</button></header>
+   <div id="townContent"></div><nav id="townNav"></nav>
+ </section>
+ <section id="game" class="screen">
+  <header><button class="round" data-go="map" aria-label="返回关卡"><svg><use href="#back"/></svg></button><h2 id="levelTitle"></h2><button id="pause" class="round" aria-label="暂停"><svg><use href="#pauseIcon"/></svg></button></header>
+  <div class="hud">
+    <div class="stat"><small id="unit">剩余步数</small><b id="moves"></b></div>
+    <div class="stat order" id="targets"></div>
+    <div class="stat"><small>得分</small><b id="score"></b></div>
+  </div>
+  <div class="board-wrap">
+    <div class="wafer" aria-hidden="true"></div><div class="frosting" aria-hidden="true"></div>
+
+    <button id="oven" class="badge" aria-label="热力说明"><svg><use href="#flame"/></svg><span id="heat"></span><i><b id="heatBar"></b></i></button>
+    <button id="recipe" class="badge" aria-label="查看玩法"><span id="actionTip">合成图鉴</span><b>?</b></button>
+    <div id="board" class="board" aria-label="八行八列甜点棋盘"><div id="slots" class="slots"></div><div id="piecesLayer" class="piecesLayer"></div><div id="overlays"></div><div id="fx" aria-hidden="true"></div></div>
+    <div class="berries" aria-hidden="true"></div>
+  </div>
+  <div id="meters" aria-label="四色伙伴技能"></div>
+  <section id="partner" aria-label="伙伴连击">
+   <div id="helperAura"></div>
+   <button id="helper" aria-label="和伙伴打招呼"></button>
+   <div class="talkBox"><div id="combo" aria-live="polite">滑动或点选相邻甜点</div></div>
+   <div id="streak"><small>本局最高</small><b>× 0</b></div>
+  </section>
+  <button id="skipEncore" class="chip" hidden>跳过庆祝 ›</button>
+  <div class="tool-dock" aria-label="道具栏">
+   <button id="hint"><i><svg><use href="#bulb"/></svg></i>提示</button>
+   <button data-tool="row"><i></i>清一行</button>
+   <button data-tool="plus"><i></i><span id="more">加三步</span></button>
+   <button data-tool="paint"><i></i><span id="paintText">变目标</span></button>
+   <button data-tool="jar"><i></i>消同色</button>
+  </div>
+ </section>
+ <div id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="panel"><i id="modalIcon"></i><h2 id="modalTitle"></h2><div id="modalText"></div><div id="details"></div>
+  <button class="btn primary" id="modalNext">继续</button><div id="extra"><button class="btn green" id="restart">重新开始</button><button class="btn green" id="modalMap">返回地图</button></div></div>
+ </div>
+ <div id="toast" role="status" hidden></div><div id="sparks" aria-hidden="true"></div>
+</main>
+<script>/*CORE*/</script>
+<script>/*GAME*/</script>
+</body></html>

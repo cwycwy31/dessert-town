@@ -1,0 +1,14 @@
+const fs=require('fs'),path=require('path');
+const read=n=>fs.readFileSync('work/'+n,'utf8'),art=JSON.parse(read('sprites.json'));
+const gameCore=read('oven.js').replace("require('./boosts')",()=>"("+read('boosts.js').replace('module.exports=','')+")").replace("require('./levels')",()=>"(function(){"+read('levels.js').replace("module.exports=","return ")+"})()");
+const music='data:audio/wav;base64,'+fs.readFileSync('work/cafe.wav').toString('base64');
+art.atlas='data:image/webp;base64,'+fs.readFileSync('work/map.webp').toString('base64');
+art.village='data:image/webp;base64,'+fs.readFileSync('work/village.webp').toString('base64');
+for(const id of ['roads','patisserie'])art[id]='data:image/webp;base64,'+fs.readFileSync('work/'+id+'.webp').toString('base64');
+const stories=JSON.parse(read('stories.json'));
+const candy=['berry','lemon','mint','blueberry','candy','cookie'];
+const vars=Object.entries(art).filter(([k])=>!candy.includes(k)).map(([k,url])=>'--'+k+':url("'+url+'");').join('\n');
+const candyMap='const CANDY_ART={'+candy.map(k=>k+":'"+art[k]+"'").join(',')+'};';
+const html=read('page.html').replace('@@MUSIC@@',()=>music).replace('/*IMAGES*/',()=>vars).replace('/*STYLE*/',()=>read('style.css')+'\n'+read('festival.css')+'\n'+read('icing.css')+'\n'+read('atlas.css')+'\n'+read('town.css')+'\n'+read('parade.css')+'\n'+read('sugar.css')+'\n'+read('impact.css')+'\n'+read('meter.css')).replace('/*CORE*/',()=>gameCore+'\n'+read('pantry.js')).replace('/*GAME*/',()=>candyMap+'\n'+read('festival.js')+'\n'+read('effects.js')+'\n'+read('atlas.js')+'\n'+'const stories='+JSON.stringify(stories)+';\n'+read('town.js')+'\n'+read('collection.js')+'\nconst friends='+JSON.stringify(JSON.parse(read('friends.json')))+';\n'+read('buddies.js')+'\n'+read('events.js')+'\n'+read('backup.js')+'\n'+read('parade.js')+'\n'+read('impact.js')+'\n'+read('meter.js')+'\n'+read('connect.js'));
+fs.mkdirSync('work/qa',{recursive:true});fs.mkdirSync('work/play',{recursive:true});fs.writeFileSync('work/play/index.html',html);
+console.log('Offline game',Buffer.byteLength(html),'bytes');

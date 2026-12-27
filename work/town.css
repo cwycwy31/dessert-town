@@ -1,0 +1,84 @@
+.home-hud #village{height:35px;background:linear-gradient(#fff6c1,#ffce6f);font-size:13px;padding:0 11px}
+.sculpt{display:inline-block;flex-shrink:0;width:var(--size);height:var(--size);background:var(--village) no-repeat;background-size:400% 400%;vertical-align:middle;filter:drop-shadow(0 2px 1px #782c1633)}
+#town{background:linear-gradient(#fff6b36b,#ffdf9166),var(--atlas) center 3% / 100% auto}
+#town header{height:60px}
+#town header .chip{height:39px}
+#budget{color:#943d15}
+#townContent{width:364px;flex:1;min-height:0;display:flex;flex-direction:column}
+#townNav,.tray,.ledger{background:linear-gradient(#fff9e6,#ffe4be);border-radius:26px;border:3px solid #e5a65a;box-shadow:0 3px #a4562a,0 5px 10px #913f2355,inset 0 2px 3px white}
+#townNav{display:flex;margin:12px auto 14px;width:364px;padding:2px}
+.townTab{flex:1;min-height:59px;font-size:13px;letter-spacing:-.4px}
+.townTab .sculpt{display:block;margin:auto}
+.townTab.active{border-radius:20px;background:linear-gradient(#ffbd51,#ee791c);box-shadow:inset 0 2px 3px #ffeda4;color:white;text-shadow:0 1px #8d3d13}
+.villageMap{flex:1;position:relative}
+.house{position:absolute;display:flex;flex-direction:column;align-items:center;width:95px;translate:-50% -50%}
+.house b{border-radius:18px;padding:3px 10px;background:#ffefd0;color:#813e1b;box-shadow:0 2px 0 #934624,0 3px 8px #7b392d55;font-size:13px;border:1px solid #d88634}
+.house svg{height:13px;width:13px;vertical-align:-1px}
+.house .sculpt{filter:drop-shadow(2px 5px 4px #61220b66)}
+.house.empty .sculpt{filter:sepia(.3) saturate(.38) brightness(.76) drop-shadow(1px 2px 2px #60240588)}
+.house.picked b{color:white;background:#e8582e;border:2px solid white}
+.house.picked .sculpt{animation:bobble 2s ease-in-out infinite}
+@keyframes bobble{50%{translate:0 -4px}}
+.house.picked:before{content:"";position:absolute;inset:6px 0 12px;background:radial-gradient(#fffabb 20%,transparent 73%);border-radius:50%}
+.h0{left:25%;top:76%}.h1{left:74%;top:76%}.h2{left:51%;top:46%}.h3{left:19%;top:21%}.h4{left:82%;top:21%}
+.lights{position:absolute;top:26%;left:7%;font-size:24px;color:#fff389;text-shadow:0 0 3px #ff7423,0 0 7px #ffa011,0 0 10px white;animation:bobble 1s infinite}
+.tray{padding:11px 14px 5px;margin-top:6px}
+#town h2{margin:0;line-height:1.42;font-size:20px}
+.shopline,.orderSpeech{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#town small{color:#99552e;font-size:12px;font-weight:700}
+.orderSpeech{margin:6px 0 4px;font-size:13px;line-height:1.6;background:#ffdfad80;border-radius:16px;padding:3px 8px 3px 4px;justify-content:start;min-height:66px}
+.orderSpeech b{color:#b44b25}
+.host{animation:bobble 2.6s ease-in-out infinite}
+.formula{flex:1;font-size:15px}
+.formula div{display:flex;margin-top:5px;gap:3px}
+.formula img{width:23px;vertical-align:middle}
+.formula span{font-size:13px;font-weight:bold}
+.short{color:#d02520}
+.treat{font-size:14px;padding:2px 13px 4px;min-width:83px;min-height:39px;color:white;white-space:nowrap;border-radius:24px;border:2px solid #e58224;background:linear-gradient(#ffba39,#f57813);text-shadow:0 1px #9f3714;box-shadow:0 2px #b44f10,inset 0 2px 2px #ffe696}
+.link{color:#b85028;font-size:13px;min-height:35px}
+#townContent.ledger{display:block;overflow:auto;scrollbar-width:none;overscroll-behavior:contain;padding:16px 13px;text-align:center}
+.ledger p{margin:4px auto 12px;font-size:13px;color:#98542c}
+.shelf,.supply,.stock{display:grid;gap:9px;grid-template-columns:1fr 1fr}
+.supply{grid-template-columns:1fr 1fr 1fr;margin:0 0 14px}
+.plate,.stock .shopline,.fest{border:2px solid #f4c58b;background:#fff6df;border-radius:19px}
+.plate{padding:8px 0;display:flex;align-items:center;gap:4px;flex-direction:column}
+.plate.unknown .sculpt{filter:saturate(.35);opacity:.7}
+.supply img{height:38px}
+.supply .treat{font-size:12px;padding:0 9px;min-height:33px}
+.supply b{font-size:13px}
+.stock{grid-template-columns:1fr;text-align:left}
+.stock i{width:48px;height:48px;background:center/contain no-repeat}
+.stock .shopline{padding:5px 9px;font-size:14px}
+.stock b,.fest div{flex:1}
+.fest{display:flex;align-items:center;text-align:left;padding:11px 8px;gap:7px;margin:8px 0 10px}
+.fest b,.fest small{display:block}
+.fest small{margin-top:3px}
+.fest .treat{min-width:68px}
+.fest .done{font-size:12px;color:#779033}
+.ledger .tasklist{font-size:13px}
+.fest progress{width:100%;height:8px;accent-color:#81b334}
+#town .ledger .subtitle{font-size:16px;margin:13px auto 7px}
+#mapDock .housePic{background-image:var(--village);background-size:400% 400%;background-position:66.6667% 66.6667%}
+#mapDock .cupPic{background-image:var(--village);background-size:400% 400%;background-position:33.3333% 33.3333%}
+#townNav,#town header,.tray{flex-shrink:0}
+#details .records{line-height:1.6}
+#details .sculpt{margin-bottom:2px}
+button[data-do=town]{background:linear-gradient(#fffced,#ffcd69)}
+#game .tool-dock .stocked i:after{background:#678e28}
+.backup{display:flex;gap:10px;justify-content:center}
+.regionMark{position:absolute;translate:-50% -50%;pointer-events:none;filter:drop-shadow(0 4px 2px #84361155)}
+#townContent .house b{position:relative}
+.formula span{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px}
+.formula span img{width:20px;object-fit:contain}
+#mapDock .housePic,#mapDock .cupPic{width:40px;height:40px}
+#game .piece.stripe:after{position:absolute;content:"";inset:32% 12%;border-block:2.5px solid #fff7d2;border-radius:3px;box-shadow:0 1px 2px #bc4931;filter:drop-shadow(0 1px 1px #9b4426);z-index:0}
+#game .piece.stripe[data-axis=v]:after{transform:rotate(90deg)}
+#game .piece .mark{z-index:2}
+#game .piece.stripe.popping:after{opacity:0}
+#game .piece.bomb .mark{background:var(--cake1) center/contain no-repeat;color:transparent;box-shadow:none;border:0;width:68%;height:68%;filter:drop-shadow(0 1px 1px #a44d1d)}
+#game .piece.bomb img{scale:.87}
+#game .piece.bomb:before{background:linear-gradient(145deg,#ffd44a,#ff5f42)}
+#game .piece.rainbow:before{box-shadow:0 0 0 2px #fff6c0,0 0 7px #fff,inset 0 -4px 4px #a8165433}
+#game .piece.butterfly img{scale:.86}
+#townContent .formula div{margin-top:2px}
+#game .tool-dock button{min-height:56px}

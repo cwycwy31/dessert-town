@@ -1,0 +1,11 @@
+#game .piecesLayer .piece{transition:transform .131s cubic-bezier(.22,.62,.32,1.18)}
+#game .piece.popping img{animation:bite .124s cubic-bezier(.2,.55,.5,1) forwards}
+@keyframes bite{0%{transform:scale(.96)}28%{transform:scale(1.2);filter:brightness(1.45)}60%{opacity:1;transform:scale(.94)}100%{opacity:0;transform:scale(.22)}}
+.bite,.snapWave,.rewardPop{position:absolute;display:block;pointer-events:none;translate:-50% -50%;font-style:normal}
+.bite,.snapWave{width:12.5%;aspect-ratio:1;border-radius:50%;border:2px solid white;box-shadow:0 0 0 2px var(--hue),inset 0 0 7px 1px var(--hue),0 0 8px 2px white;background:radial-gradient(white 3%,transparent 57%)}
+.bite:before,.bite:after{content:"";position:absolute;inset:12%;background:#fffef5;clip-path:polygon(50% 0,58% 38%,100% 50%,58% 62%,50% 100%,40% 62%,0 50%,40% 38%)}
+.bite:after{inset:0;rotate:45deg;opacity:.75}
+.snapWave{width:30%;border:3px solid var(--hue);box-shadow:inset 0 0 0 2px white,0 0 6px var(--hue);background:none}
+#fx .rewardPop{z-index:8;translate:0 0;white-space:nowrap;line-height:1;font-family:Arial,sans-serif;font-weight:1000;letter-spacing:-1px;paint-order:stroke fill;-webkit-text-stroke:4px white;text-shadow:0 3px 1px #863d3380;filter:drop-shadow(0 2px 1px #713d3755)}
+#fx{z-index:6}
+#game .sugar{z-index:5}

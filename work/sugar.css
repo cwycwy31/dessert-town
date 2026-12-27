@@ -1,0 +1,73 @@
+#details .recipeGift{height:45px;padding:1px 14px;font-size:14px}
+.delicacy{display:inline-grid;place-items:center;flex-shrink:0;vertical-align:middle;filter:drop-shadow(1px 2px 1px #7c371d36)}
+.delicacy>i{background:var(--patisserie) no-repeat;display:block}
+#town .shelf .unknown{background:linear-gradient(#fffbef,#ffeed0)}
+#town .plate.unknown .delicacy{filter:saturate(.57);opacity:.83}
+#town .plate small{max-width:132px;line-height:1.45}
+.shelfTabs,.buddyRow,.styles{display:flex;gap:5px;align-items:stretch;justify-content:center}
+.shelfTabs{position:sticky;top:-16px;z-index:2;padding:5px;background:#ffe1b1;border-radius:20px;margin-bottom:11px;box-shadow:0 2px #e7b36b}
+.tabShop{flex:1;border-radius:16px;padding:2px 0}
+.tabShop.chosen{background:#fff8e7;box-shadow:0 2px #eab366}
+.tabShop small{display:block}
+.styles{margin-bottom:15px}
+.styles button{flex:1;padding:8px 0;font-size:12px}
+.styles .sculpt{display:block;margin:auto}
+.model{display:block;position:relative}
+.style1 .sculpt{filter:sepia(.2) hue-rotate(-45deg) saturate(1.3) drop-shadow(2px 4px 4px #94392d55)!important}
+.style2 .sculpt{filter:hue-rotate(170deg) saturate(.8) brightness(1.08) drop-shadow(2px 4px 4px #39298455)!important}
+.model.style1:before,.model.style2:before{content:"";position:absolute;inset:55% -5% 0;background:radial-gradient(ellipse at 50% 69%,#fb99c6 0 56%,transparent 58%);border-radius:50%}
+.model.style2:before{background:radial-gradient(ellipse at 50% 69%,#e7fbff 0 56%,transparent 58%)}
+.house .model.style1+.lights{color:#ffcded;text-shadow:0 1px #a03961,0 0 7px #e82555}
+.house .model.style2+.lights{color:white;text-shadow:0 2px #5477cb,0 0 7px #23b5f8}
+.baker{display:inline-block;vertical-align:middle;width:1em;height:1em;position:relative;isolation:isolate;filter:drop-shadow(0 .035em .018em #62241142);--skin:#ffdbbe;--edge:#e9937c;--rim:#fff3dc;--cloth:#97b953;--deep:#698e28;--eye:#79371f;--cheek:#f67e76}
+.baker i{position:absolute;display:block;margin:0;padding:0;line-height:1;box-shadow:none;background:none;width:auto;height:auto;filter:none}
+.baker.b1{--skin:#fff7eb;--edge:#efba8f;--rim:#fff}
+.baker.b2{--skin:#b66b42;--edge:#81452f;--rim:#efa873;--eye:#411d16;--cheek:#f19177}
+.baker.apron1{--cloth:#f78ba9;--deep:#c73c63}
+.baker.apron2{--cloth:#8b85e9;--deep:#5350a5}
+.baker .belly,.baker .ear,.baker .foot,.baker .paw,.baker .face{background:radial-gradient(ellipse at 40% 22%,var(--rim),var(--skin) 55%,var(--edge) 97%);border-radius:50%;box-shadow:inset 0 -.022em .03em #9436271a}
+.baker .belly{inset:45% 20% 5%}
+.baker .face{inset:22% 12% 24%;border-radius:48% 48% 44% 44%/60% 60% 41% 41%;box-shadow:0 .026em .026em #66210c47,inset 0 -.025em .038em #af3d211c}
+.baker .foot{bottom:0;left:23%;width:23%;height:17%}
+.baker .ear{width:24%;height:24%;top:18%;left:12%}
+.baker.b0 .ear{display:none}
+.baker.b1 .ear{width:20%;height:45%;top:1%;left:24%;rotate:-15deg}
+.baker .ear:before{content:"";position:absolute;inset:12% 20% 14%;background:linear-gradient(#f39d8a,#ffd8b8);border-radius:50%}
+.baker.b2 .ear:before{background:#793d27}
+.baker .pinafore{inset:55% 28% 7%;background:radial-gradient(ellipse at 31% 2%,#fff5b9,var(--cloth) 60%,var(--deep));border-radius:38% 38% 48% 48%;box-shadow:inset 0 -.035em #fff7e0}
+.baker .pinafore:after{position:absolute;content:"";background:#fff2c2;inset:63% 33% 18%;border-radius:0 0 50% 50%}
+.baker .paw{width:18%;height:21%;top:67%;left:13%;rotate:25deg;z-index:2}
+.baker .eye{width:9.5%;height:19%;left:25%;top:42%;background:radial-gradient(ellipse at 35% 22%,#fff 0 12%,var(--eye) 18% 100%);border-radius:50%;animation:blink 4.8s infinite;transform-origin:center}
+.baker .blush{width:23%;height:30%;left:10%;bottom:12%;border-radius:50%;background:radial-gradient(ellipse,var(--cheek),transparent 72%);opacity:.76}
+.baker .smile{left:41%;width:18%;height:19%;top:61%;background:radial-gradient(ellipse at 50% 100%,#ff8677 0 45%,#9c3924 51%);border-radius:15% 15% 65% 65%}
+.baker .right{left:auto;right:13%;rotate:0deg}
+.baker .eye.right{right:25%}
+.baker .foot.right{right:23%}
+.baker.b1 .ear.right{left:auto;right:24%;rotate:15deg}
+.baker .paw.right{transform-origin:50% 80%;animation:waveHello 3s ease-in-out infinite}
+.baker.b0 .hat{width:53%;height:29%;left:12%;top:10%;rotate:-18deg;border-radius:100% 65% 24% 15%/99% 86% 14% 13%;background:radial-gradient(ellipse at 24% 63%,#ffed85 0 3%,transparent 5%),radial-gradient(ellipse at 51% 49%,#ffdf71 0 4%,transparent 6%),radial-gradient(ellipse at 78% 63%,#ffe889 0 3%,transparent 5%),radial-gradient(ellipse at 32% 15%,#ffc6ac,#fc6048 55%,#cf392a);box-shadow:0 .025em .012em #b94b285e}
+.baker.b0 .hat:before{position:absolute;content:"";left:30%;top:-12%;width:40%;height:33%;border-radius:85% 15%;rotate:24deg;background:linear-gradient(#c1e47e,#629723)}
+.baker.apron1 .bowTie{left:54%;top:20%;width:28%;height:17%;background:linear-gradient(#ffbad3,#dc446d);clip-path:polygon(0 0,50% 30%,100% 0,100% 100%,50% 70%,0 100%);rotate:12deg}
+.baker.apron2 .bowTie{background:linear-gradient(#fff6a8,#ffba2b);clip-path:polygon(0 0,28% 39%,50% 0,72% 39%,100% 0,87% 100%,13% 100%);top:10%;left:39%;width:27%;height:19%;rotate:7deg}
+.baker.lose .smile{border-radius:50% 50% 0 0;top:66%;height:12%;background:var(--eye)}
+.baker.win .paw{top:53%;rotate:48deg}
+.baker.win .eye{height:16%;border-radius:90% 90% 0 0;background:none;border-top:.036em solid var(--eye);animation:none}
+.baker.win{animation:hop .82s infinite alternate}
+#helper{position:absolute;top:9px;left:160px;z-index:2;width:60px;height:60px}
+#helper .baker{transition:scale .2s;transform-origin:bottom;animation:breath 3.5s ease-in-out infinite}
+#greet{position:absolute;top:51%;height:27%;left:7%;width:47%}
+#wardrobe{position:absolute;right:10%;bottom:21%;display:flex;flex-direction:column;align-items:center}
+#wardrobe .baker{animation:stroll 6.8s ease-in-out infinite;transform-origin:center bottom}
+#wardrobe b{border-radius:30px;background:linear-gradient(#fff9df,#ffd28e);border:2px solid #d8863f;box-shadow:0 2px #904413;font-size:13px;line-height:27px;padding:0 13px}
+.buddyRow{margin:10px -7px 17px}
+.buddyRow button,.styles button{flex:1;border:2px solid #f8ce8a;border-radius:17px;background:#fff7de;padding:4px 0 7px}
+.buddyRow button[aria-pressed=true],.styles button[aria-pressed=true]{border-color:#ef7b32;background:#ffe1a6;box-shadow:0 3px #e5934e}
+.buddyRow small,.buddyRow b{display:block;font-size:12px;line-height:1.7}
+.buddyRow small{font-size:10px;color:#964b24}
+.buddyRow .cloth{font-size:12px;padding-top:8px}
+@keyframes breath{50%{scale:1.026 .966}}
+@keyframes blink{0%,44%,49%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}
+@keyframes waveHello{0%,44%,88%,100%{transform:rotate(-20deg)}55%,72%{transform:rotate(133deg)}62%,80%{transform:rotate(106deg)}}
+@keyframes hop{to{translate:0 -5px;rotate:5deg}}
+@keyframes stroll{0%,100%{translate:-5px 0}25%,75%{translate:0 -3px;scale:1.02 .98}45%,55%{translate:7px 0}}
+@media(prefers-reduced-motion:reduce){.baker,.baker i{animation:none!important}}

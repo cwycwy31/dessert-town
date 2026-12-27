@@ -1,0 +1,8 @@
+node_modules/
+work/qa/
+work/play/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db

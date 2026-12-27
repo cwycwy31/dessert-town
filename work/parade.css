@@ -1,0 +1,9 @@
+#game.screen:not([data-chapter="0"]):before{background:linear-gradient(#fffce574,#71413335),var(--roads) var(--roadPos) 44%/500% auto;filter:blur(3px)}
+.prism,.sparkLine,.encoreBanner{pointer-events:none;position:absolute;translate:-50% -50%;font-style:normal}
+.prism{width:132px;height:132px;border-radius:100%;background:repeating-conic-gradient(#fffefa 0deg,#ffd460 12deg,#ff609a 27deg,#9669ff 44deg,#69ebf9 58deg,#fff 72deg);mask-image:radial-gradient(transparent 0 8%,black 26%,transparent 68%);filter:brightness(1.25)}
+.sparkLine{font:bold 27px/1 Arial;color:#fff7c9;text-shadow:0 0 4px #ffcf14,0 0 9px white}
+.encoreBanner{font-size:33px;font-weight:1000;color:#fff8c5;text-shadow:0 3px #ca5223,0 5px #922d19,0 0 16px orange;white-space:nowrap;-webkit-text-stroke:1px #e87721}
+#skipEncore{position:absolute;bottom:3%;right:23px;z-index:4;height:46px;min-width:120px}
+#skipEncore:not([hidden])+.tool-dock{opacity:.24;pointer-events:none}
+#game .tool-dock button{transition:scale .14s}
+#game .tool-dock button:active{scale:.9}

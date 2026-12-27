@@ -1,0 +1,16 @@
+{
+  "name": "dessert-town",
+  "version": "5.1.0",
+  "private": true,
+  "scripts": {
+    "build": "node work/build.js && node work/web-build.js",
+    "test": "node work/build.js && node work/rules-test.js && node work/dsh-regression.js && node work/phase1.js && node work/phase2.js && node work/phase3.js && node work/phase4.js && node work/backup-test.js && node work/season-test.js && node work/charge-test.js && node work/layout.js",
+    "simulate": "node work/build.js && node work/endurance.js 24",
+    "test:web": "node work/charge-test.js docs/index.html"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "sharp": "0.35.5"
+  },
+  "description": "甜点小镇 · 伙伴合击"
+}

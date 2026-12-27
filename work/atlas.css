@@ -1,0 +1,63 @@
+#map.screen{padding:0}
+#mapScroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none}
+#island{position:relative;height:1250px}
+#island:before{position:absolute;inset:0;background:var(--atlas) center/100% 100%;content:""}
+#island:not([data-region="0"]):before{background:var(--roads) var(--roadPos) 0/500% 100% no-repeat}
+#island:not([data-region="0"]){height:1190px}
+#map #sign #chapter{font-size:18px}
+.tile.beltTrack{box-shadow:inset 0 0 0 2px #11b8b0;background:#72f8f01a;justify-content:end;align-items:end;font:900 17px/.8 Arial;color:#065656;text-shadow:0 0 2px white,0 1px 1px white}
+.tile.iceLayer.frosted{color:#fefaff;background:linear-gradient(145deg,#d9f9ff,#78a9fdad 48%,#ebfdff 50%,#6595efd9 57%);box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px #468cf9;font-size:22px}
+#levels{position:absolute;inset:0;width:100%;height:100%}
+#levels .stage.level{position:absolute;transform:translate(-50%,-50%);width:57px;height:55px;margin:0;min-height:0;background:none;box-shadow:none;border:0;display:block;padding:0;text-align:center;touch-action:pan-y}
+#levels .stage:active{transform:translate(-50%,-50%) scale(.91)}
+.levelFace{display:grid;place-items:center;border-radius:50%;height:49px;width:55px;background:linear-gradient(#ffd437,#ff8728);box-shadow:0 4px 0 #cd6332,0 6px 0 #fff9de,0 8px 0 #ab5428,0 11px 6px #79371188,inset 0 3px 0 #fff8af,inset 0 -3px #da6d2e;border:3px solid #fffbeb;font:1000 24px/1 'Arial Rounded MT Bold',Arial;color:white;text-shadow:0 2px 1px #9f4a0d}
+.locked .levelFace{background:linear-gradient(#faf3ff,#cfb4ed);color:#84598d;text-shadow:0 1px white;box-shadow:0 4px #ac7ec0,0 6px #ffeed7,0 8px #ae6850,0 10px 6px #79371155,inset 0 3px #fff,inset 0 -3px #b993ce}
+.baked .levelFace{background:linear-gradient(#9de952,#60b838);box-shadow:0 4px #3e9e43,0 6px #fff8dc,0 8px #94552a,0 10px 7px #70311a55,inset 0 3px #efff9c,inset 0 -3px #5ca630;text-shadow:0 2px #397d20}
+.padlock{position:absolute;right:-4px;bottom:-3px;border-radius:50%;width:23px;height:23px;background:#9966aa;color:#fff8db;border:2px solid #fff4de}
+.medals{position:absolute;left:0;bottom:-7px;display:flex}
+.medals svg{height:19px;width:19px;display:block;filter:drop-shadow(0 1px #8a3d10)}
+.medals i:nth-child(2){transform:translateY(3px) scale(1.12)}
+.medals i:not(.got){filter:brightness(.63) saturate(.6)}
+.stageName,#sign,#mapDock{background:linear-gradient(#fffdf1,#ffe5b9);border:2px solid #dc8d39;box-shadow:0 3px #b36533,0 6px 8px #7e402752,inset 0 3px #fff}
+.stageName{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;bottom:-38px;font-size:13px;padding:3px 12px;border-radius:30px;color:#a9471f}
+.you{position:absolute;top:-31px;left:17px;width:22px;height:22px;animation:you 1.25s ease-in-out infinite alternate;filter:drop-shadow(0 2px 1px #90421b88)}
+.you b{display:block;transform:rotate(45deg);background:linear-gradient(135deg,#ffae79,#fb3359);height:100%;border-radius:50% 50% 4px;border:3px solid white}
+@keyframes you{to{transform:translateY(-8px)}}
+.firefly{position:absolute;pointer-events:none;background:white;border-radius:100%;box-shadow:0 0 5px 3px #fffa9b;width:5px;height:5px;animation:floatlight 3s linear infinite}
+@keyframes floatlight{0%,100%{opacity:0}50%{opacity:.9;transform:translate(9px,-14px)}95%{transform:translate(-7px,-29px)}}
+#map header{position:absolute;top:10px;height:auto}
+#sign{display:flex;align-items:center;border-radius:40px;text-align:center}
+#sign button{font-size:32px;width:42px;height:54px;color:#c66a2a}
+#sign button:disabled{opacity:.28}
+#map #chapter{background:none;line-height:1.3;width:141px;font-size:19px;margin:0}
+#mapStars{font-weight:800;color:#b15a24}
+#locate{position:absolute;bottom:95px;right:16px;background:#fffbeb;border:2px solid #d6904c;box-shadow:0 3px #b36533;border-radius:50%;width:43px;height:43px;font-size:26px;color:#c56937}
+#mapDock{position:absolute;bottom:12px;left:19px;right:19px;display:flex;justify-content:space-evenly;border-radius:29px;height:62px}
+#mapDock button{flex:1;font-size:13px}
+#mapDock i{display:block;width:45px;height:39px;margin:-9px auto 0;background:center/contain no-repeat;filter:drop-shadow(0 2px 1px #ad5a3055)}
+#mapDock .housePic{background-image:var(--cake1)}
+#mapDock .timePic{background-image:var(--tool1)}
+#mapDock .cupPic{background-image:var(--cake3)}
+.orderTiles{display:flex;justify-content:space-around;margin:12px 0}
+.orderTiles img,.orderTiles i{display:block;width:46px;height:46px;margin:auto}
+.levelTips{font-weight:600;font-size:13px;line-height:1.65;margin:10px 0}
+#game .slot.missing:before{background:#b86a35;box-shadow:inset 0 3px 5px #7f371d88;border-color:#bf723d}
+#game .absent{visibility:hidden}
+#overlays{position:absolute;inset:0;z-index:3;pointer-events:none}
+.tile{position:absolute;width:12.5%;height:12.5%;font-style:normal;font-weight:900;display:flex;font-size:14px;border-radius:8px;color:white;text-shadow:0 1px 2px #833817}
+.tileIcon{display:grid;place-items:center;width:33px;height:33px;font:normal 25px/1 'Segoe UI Emoji',sans-serif;border-radius:9px;background:#fff6d2;color:#ae7620}
+.tileIcon.box{background:linear-gradient(45deg,#ac551a,#ffd980,#bd5b1c);box-shadow:0 2px 0 #9c5121,inset 0 0 0 2px #ffe380}
+.tileIcon.choco{background:#6d3020;box-shadow:inset 0 3px #ac5839,0 2px #4c2516}
+.tileIcon.ice,.iceLayer{background:linear-gradient(145deg,#fff8,#acf1ff8a 48%,#fff9 50%,#90d6ff80 60%);box-shadow:inset 0 0 0 2px #edffff,inset 0 0 3px 4px #64c8ff;justify-content:center;text-shadow:0 1px 3px #1f628c;color:white}
+.iceLayer{font-size:26px;align-items:center}
+.tied:before,.tied:after{position:absolute;content:"";top:40%;left:-9%;width:118%;height:5px;border:1px solid #5d5373;background:repeating-linear-gradient(90deg,#b7b1d7 0 4px,#676184 5px 8px);transform:rotate(45deg)}
+.tied:after{transform:rotate(-45deg)}
+.tied b{z-index:1;background:#845575;line-height:16px;margin:auto;border-radius:4px;padding:0 2px}
+.wallTag,.fruitLayer,.glaze{align-items:end;justify-content:end;padding-right:2px;-webkit-text-stroke:2px #953a13;paint-order:stroke fill}
+.glaze{box-shadow:inset 0 0 0 3px #ffa400,inset 0 0 9px 4px #ffb60077}
+.glaze small{color:#ffcc24}
+.fruitLayer{font-size:24px;justify-content:start;align-items:start;filter:drop-shadow(0 0 2px white)}
+.portal{border-bottom:4px solid #20cdec;justify-content:center;align-items:end;line-height:11px}
+.portal.exit{border-top:4px solid #20cdec;border-bottom:none;align-items:start}
+.portal.violet{border-color:#ac5eff}
+.growing{animation:grow .3s ease-out}@keyframes grow{from{opacity:.25;scale:.45}}

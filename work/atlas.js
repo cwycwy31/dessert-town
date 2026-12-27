@@ -20,7 +20,7 @@ function paintOverlays(){
   layer(i,'beltTrack',({1:'▸','-1':'◂',8:'▾','-8':'▴'})[d]);
  }
  if(state.portal)for(const i of [26,29,34,37])layer(i,'portal '+(i===26||i===37?'blue':'violet')+(i>31?' exit':''),'▼');
- for(const i of state.cargo)layer(i,'fruitLayer','🍒');
+ for(const i of state.cargo)layer(i,'fruitLayer','<span>🍒</span>');
 }
 function drawIsland(){
  chapter=Math.min(C.CHAPTERS.length-1,Math.max(0,chapter));

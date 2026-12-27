@@ -40,13 +40,8 @@
 .target img,.target i{height:29px;width:29px}
 .target small{display:block;font-size:11px}
 .target b{font-size:16px;margin-top:3px}.target.done b{color:#507820;font-size:12px}
-.urgent{animation:warn .65s ease-in-out infinite alternate}
-@keyframes warn{to{color:#fb4028;transform:scale(1.09)}}
-.badge{position:absolute;top:8px;width:94px;height:32px;border:1.8px solid #d58939;border-radius:14px;background:linear-gradient(#fffdf2,#ffdfac);display:flex;align-items:center;justify-content:center;gap:5px;box-shadow:0 2px 2px #aa5a2529;font-size:12px;text-shadow:0 1px white}
-#oven{left:9px;padding:0 1px 5px 0}#oven svg{width:18px;height:18px}#heat{font:bold 13px Arial}
 #oven i{position:absolute;bottom:3px;left:14px;right:14px;height:4px;overflow:hidden;background:#e5b97b;border-radius:5px;box-shadow:inset 0 1px #c7955e}
 #heatBar{display:block;height:100%;transition:width .2s;border-radius:inherit;background:linear-gradient(90deg,#ff9a20,#e4462c)}
-#recipe{right:9px}#recipe b{line-height:16px;width:16px;border-radius:50%;background:#c77a31;color:white;text-shadow:none}
 #game .slot[data-jam="1"]:before,#game .slot[data-jam="2"]:before{background:linear-gradient(135deg,#ff91a0,#ed4678);box-shadow:inset 1px 2px 3px #9e124d88,inset 0 0 0 2px #fff7d680,0 1px 1px #fff2c2}
 #game .slot[data-jam="2"]:before{background:repeating-linear-gradient(130deg,#7b2856 0 5px,#bb2869 5px 10px);box-shadow:inset 0 0 0 1.3px #942352,inset 0 0 0 3px #f997bd}
 #game .slot:not([data-jam="0"]):after{content:"";position:absolute;bottom:3px;right:3px;width:6px;height:6px;z-index:2;background:#fff8d8;border-radius:50%;box-shadow:0 1px 1px #b23957}

@@ -67,13 +67,6 @@ header h2 small{font-size:14px;vertical-align:2px;color:#b65032;padding-right:10
 .track{background:#eac28d;width:65px;margin-top:2px;border-radius:9px;overflow:hidden;box-shadow:inset 0 1px 2px #bd895b}
 .track i{display:block;height:5px;background:#f36858;border-radius:8px;transition:width .24s}
 .board-wrap{width:380px;height:500px;position:relative;isolation:isolate;flex:none;filter:drop-shadow(0 4px 3px #813a1942)}
-.wafer,.frosting,.berries{position:absolute;pointer-events:none}
-.wafer{inset:67px 5px 2px;border-radius:33px 33px 48px 48px;background:linear-gradient(#d7882b 0%,#ffc16a 10%,#ffc673 77%,#f3a441 96%,#af5012);box-shadow:inset 0 -4px 6px #aa4c16,inset 1px 0 4px #b16b22;overflow:hidden}
-.wafer:before,.wafer:after{content:"";position:absolute;top:17px;bottom:26px;width:23px;background:var(--side) center top/100% 137px repeat-y}
-.wafer:after{right:0;transform:scaleX(-1)}.wafer:before{left:0}
-.frosting{top:0;left:0;right:0;height:107px;background:var(--top) center/100% 100% no-repeat;filter:drop-shadow(0 3px 2px #99471357)}
-.berries{bottom:0;left:0;right:0;height:65px;background:var(--foot) center/100% 100% no-repeat}
-#combo{position:absolute;top:440px;left:84px;right:84px;text-align:center;font-size:12px;font-weight:900;text-shadow:0 1px #ffdc8a;line-height:18px;white-space:nowrap}
 #game .board{position:absolute;top:108px;left:26px;width:328px;aspect-ratio:1;touch-action:none;isolation:isolate;border-radius:9px;background:#ffcf80;box-shadow:0 0 0 2px #f9bb5c,0 0 0 3px #ec9b3859,0 2px 3px #ad5e2399}
 #game .slots{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);gap:0}
 #game .slot{position:relative;min-width:0;min-height:0;touch-action:none;margin:0;padding:0;outline-offset:-3px;border-radius:8px;transform:none}

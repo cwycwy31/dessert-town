@@ -100,7 +100,7 @@ safeBind('modalMap',()=>state?.id<0?visit(3):show(state?.id===0?'home':'map'));
 safeBind('restart',()=>startLevel(state.id));safeBind('pause',pause);
 safeBind('oven',()=>{
  if(!ready())return;
- modal('烤箱热力','每消掉一颗甜点获得 1 点热力，最多攒 50 点。下方红色数字是消耗，每种道具每局可用一次。有库存时优先用库存，不消耗热力。','继续游戏',null,1,'','<div class="manual costs">'+tools.map(b=>'<p><i style="background-image:var(--tool'+tools.indexOf(b)+')"></i><span>'+b.textContent.trim()+'　'+C.COST[b.dataset.tool]+' 点</span></p>').join('')+'</div>');
+ modal('烤箱热力','每消掉一颗甜点获得 1 点热力，最多攒 50 点。道具旁的数字表示所需热力，带 × 的数字表示库存。每种道具每局可用一次，优先使用库存。','继续游戏',null,1,'','<div class="manual costs">'+tools.map(b=>'<p><i style="background-image:var(--tool'+tools.indexOf(b)+')"></i><span>'+b.textContent.trim()+'　'+C.COST[b.dataset.tool]+' 点</span></p>').join('')+'</div>');
 });
 function ready(){return view==='game'&&state&&!state.locked&&!state.finished&&$('modal').hidden}
 function stopTimer(){
@@ -133,19 +133,19 @@ function startLevel(id){
  $('unit').textContent=id===-2?'已完成':id?'剩余步数':'倒计时';$('more').textContent=id===-2?'换订单':id?'加三步':'加五秒';
  $('paintText').textContent=paintTarget()?'变目标':'造条纹';
  $('levelTitle').innerHTML=(id===-3?'<small>今日限定</small>':id>0?'<small>第 '+id+' 关</small>':'')+state.level.name;
- $('moves').classList.remove('urgent');$('actionTip').textContent='合成图鉴';
+ $('moves').classList.remove('urgent');$('moves').classList.toggle('endless',id===-2);
  $('score').dataset.end='';scoreRoll(0);renderBoard();buildMeters();updateHud();startTimer();
- say(id===1?'交换亮起的两颗，做出四连':!id?'凑齐订单加分，连锁有倍数':state.goals.jam?'在粉色格消除，清掉果酱':state.goals.bake?'制作特殊糖，完成两项目标':'完成上方两项目标');
+ say(id===1?'交换亮起的两颗，做出四连':!id?'凑齐订单加分，连锁有倍数':state.goals.jam?'在粉色格消除，清掉果酱':state.goals.bake?'制作特殊糖，完成两项目标':'每色攒满 12 颗，我就来帮忙');
  if(id===1){suggest(20,28);hintHandle=setTimeout(clearHints,6500)}
  if(id===2)say('同色 2 × 2，做只甜心蝴蝶');if(id!==1&&levelTip(state))say(levelTip(state));if(state.board.some(x=>x.ice>1))say('双层冰要敲两次，先在旁边消除');if(state.belt.length)say('传送带每步按箭头移动一格');if(id===-2)say('不限步数，每三单奖励 2 金币');idle();
 }
-function say(msg){$('combo').textContent=msg}
+function say(msg){if($('combo').textContent!==msg)$('combo').textContent=msg}
 function updateHud(){
  const s=state;
  $('paintText').textContent=paintTarget()?'变目标':'造条纹';
  $('moves').textContent=s.id===-2?s.orders+' 单':s.id?s.moves:Math.ceil(s.remaining/1000)+'s';
  if(s.id&&s.id!==-2)$('moves').classList.toggle('urgent',s.moves<=3);
- $('score').style.fontSize=s.score>=1000000?'14px':s.score>=100000?'17px':'';scoreRoll(s.score);$('heat').textContent=s.heat+' / 50';$('heatBar').style.width=s.heat*2+'%';
+ $('score').style.fontSize=s.score>=10000000?'11px':s.score>=1000000?'12px':s.score>=100000?'14px':'';scoreRoll(s.score);$('heat').textContent=s.heat+' / 50';$('oven').setAttribute('aria-label','热力 '+s.heat+' / 50，点按查看说明');$('heatBar').style.width=s.heat*2+'%';
  const targets=$('targets');
  if(targets.dataset.keys!==s.id+JSON.stringify(s.goals)){
   targets.dataset.keys=s.id+JSON.stringify(s.goals);
@@ -153,13 +153,19 @@ function updateHud(){
  }
  for(const el of targets.children){
   const t=el.dataset.item,n=s.goals[t],k=Math.min(n,s.counts[t]||0);
-  el.classList.toggle('done',k===n);el.querySelector('b').textContent=k===n?'✓ 完成':k+'/'+n;
+  el.classList.toggle('done',k===n);const label=el.querySelector('b');
+  if(label.dataset.value!==String(k)){
+   label.dataset.value=k;
+   if(k===n)label.textContent='✓ 完成';
+   else label.innerHTML=k+'<em>/'+n+'</em>';
+  }
  }
  for(const b of tools){
   const t=b.dataset.tool,used=s.used.has(t),qty=progress.tools[t]||0,cost=qty?0:C.COST[t];
   b.classList.toggle('stocked',!!qty&&!used);
   b.disabled=used;b.classList.toggle('cold',!used&&s.heat<cost);b.classList.toggle('hot',!used&&s.heat>=cost);
   b.firstElementChild.dataset.count=used?'✓':qty?'×'+qty:cost;
+  b.setAttribute('aria-label',b.textContent.trim()+'，'+(used?'已用':qty?'库存 '+qty:'需要 '+cost+' 热力'));
   b.classList.toggle('armed',s.tool===t);b.setAttribute('aria-pressed',s.tool===t);
  }
 }

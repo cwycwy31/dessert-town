@@ -74,7 +74,7 @@ function sugarBurst(w,s,d,depth){
  if(big){
   vibe(w.effects.length?22:12);
   $('board').animate([{translate:'0 0'},{translate:'0 2.5px'},{translate:'0 -1.5px'},{translate:'0 1px'},{translate:'0 0'}],{duration:155});
-  $('score').animate([{scale:1},{scale:1.23,color:'#ff482d'},{scale:1}],{duration:280});
+  // Keep the HUD steady while the score rolls and the board reacts.
  }
 }
 function fallMotion(s,d,w){

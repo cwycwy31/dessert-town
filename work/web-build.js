@@ -30,7 +30,7 @@ const loader=`<style>
 async function build(){
  const urls=new Map();
  for(const [key,old] of Object.entries(sprites)){
-  if(key==='foot'||key==='ribbon'){urls.set(old,'');continue}
+  if(['foot','ribbon','top','side'].includes(key)){urls.set(old,'');continue}
   let img=sharp(Buffer.from(old.split(',')[1],'base64'));
   if(sizes[key])img=img.resize({width:sizes[key],withoutEnlargement:true});
   const data=await img.webp({quality:key==='street'?57:key==='home'?80:86,effort:5}).toBuffer();

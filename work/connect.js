@@ -130,9 +130,13 @@ async function resolve(s,step){
   react(s,step,d,depth);
   if(step.title)last=step.title;
 
-  say(d.bonus?'完成第 '+s.orders+' 单！奖励 '+d.bonus+' 分':depth>1?'连锁 × '+depth+'　+'+d.delta+' 分':last?last+'　+'+d.delta+' 分':(d.jams?'清掉 '+d.jams+' 层果酱':'消除 '+d.n+' 颗甜点')+'　+'+d.delta+' 分');
-  if(step.title)say(step.title+'　+'+d.delta);else if(d.lit?.length)say(d.lit.length>1?d.lit.length+' 色蓄满，准备合击！':C.boostNames[d.lit[0]]+' 蓄满！');
-  $('actionTip').textContent=depth>1?'连锁 × '+depth:'合成图鉴';
+  if(d.bonus)say('完成第 '+s.orders+' 单，奖励 '+d.bonus+' 分');
+  else if(step.title)say(step.title);
+  else if(d.lit.length)say(d.lit.length>1?d.lit.length+' 色蓄满，准备合击！':C.boostNames[d.lit[0]]+' 蓄满！');
+  else if(depth===1)say('每色攒满 12 颗，我就来帮忙');
+  else if(depth===2)say('再来一次！');
+  else if(depth===4)say('好棒的连消！');
+  else if(depth===7)say('太厉害了！');
   updateHud();await wait(lowMotion.matches?18:step.effects.some(e=>e.axis==='fly')?240:step.effects.length?150:116);if(state!==s)return;
   const surviving=s.grid.slice();
   for(const i of step.hits){surviving[i].remove();surviving[i]=null}
@@ -160,7 +164,7 @@ async function resolve(s,step){
  }
  if(last&&s.turns===1&&s.id===1&&s.board.some(x=>x.kind))say('双击特殊糖引爆，或滑动交换');
  else if(s.turns===1&&s.id===1&&!s.castCount)say('每色攒满 12 颗，我就来帮忙！');
- $('actionTip').textContent='合成图鉴';if(depth)settleCompanion(s,depth);
+ if(depth)settleCompanion(s,depth);
  await finishTurn(s);
 }
 async function finishTurn(s){

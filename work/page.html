@@ -50,20 +50,22 @@
     <div class="stat"><small>得分</small><b id="score"></b></div>
   </div>
   <div class="board-wrap">
-    <div class="wafer" aria-hidden="true"></div><div class="frosting" aria-hidden="true"></div>
-
-    <button id="oven" class="badge" aria-label="热力说明"><svg><use href="#flame"/></svg><span id="heat"></span><i><b id="heatBar"></b></i></button>
-    <button id="recipe" class="badge" aria-label="查看玩法"><span id="actionTip">合成图鉴</span><b>?</b></button>
     <div id="board" class="board" aria-label="八行八列甜点棋盘"><div id="slots" class="slots"></div><div id="piecesLayer" class="piecesLayer"></div><div id="overlays"></div><div id="fx" aria-hidden="true"></div></div>
-    <div class="berries" aria-hidden="true"></div>
   </div>
-  <div id="meters" aria-label="四色伙伴技能"></div>
-  <section id="partner" aria-label="伙伴连击">
+  <section id="partner" aria-label="伙伴合击">
    <div id="helperAura"></div>
    <button id="helper" aria-label="和伙伴打招呼"></button>
-   <div class="talkBox"><div id="combo" aria-live="polite">滑动或点选相邻甜点</div></div>
-   <div id="streak"><small>本局最高</small><b>× 0</b></div>
+   <div class="partnerLine">
+    <div id="combo" aria-live="polite"></div>
+    <div id="streak" hidden><small>连消</small><b></b></div>
+   </div>
+   <div id="meters" aria-label="四色伙伴技能"></div>
   </section>
+  <section class="worktop" aria-label="道具和热力">
+   <div class="tool-strip">
+    <button id="oven" aria-label="热力说明"><svg><use href="#flame"/></svg>热力<i><b id="heatBar"></b></i><span id="heat"></span></button>
+    <button id="recipe" aria-label="查看合成图鉴"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>合成图鉴</button>
+   </div>
   <button id="skipEncore" class="chip" hidden>跳过庆祝 ›</button>
   <div class="tool-dock" aria-label="道具栏">
    <button id="hint"><i><svg><use href="#bulb"/></svg></i>提示</button>
@@ -72,6 +74,7 @@
    <button data-tool="paint"><i></i><span id="paintText">变目标</span></button>
    <button data-tool="jar"><i></i>消同色</button>
   </div>
+  </section>
  </section>
  <div id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
   <div class="panel"><i id="modalIcon"></i><h2 id="modalTitle"></h2><div id="modalText"></div><div id="details"></div>

@@ -8,8 +8,8 @@ function resetImpact(){
 }
 function buildMeters(){
  const bar=$('meters');
- bar.innerHTML=C.flavors.map(t=>'<button class="tank" data-jar="'+t+'" style="--juice:'+hues[t]+'">'+image(t)+'<span><b>0</b>/12</span><i><em></em></i></button>').join('');
- $('streak').innerHTML='<small>最高连击</small><b>× 0</b>';
+ bar.innerHTML=C.flavors.map(t=>'<button class="tank" data-jar="'+t+'" style="--juice:'+hues[t]+'">'+image(t)+'<b>0</b><i><em></em></i></button>').join('');
+ $('streak').hidden=true;
  refreshMeters(state);
 }
 function refreshMeters(s){
@@ -19,7 +19,7 @@ function refreshMeters(s){
   el.querySelector('em').style.width=Math.min(100,100*n/C.limit)+'%';
   el.classList.toggle('charged',n>=12);
   if(n>12)el.dataset.extra='+'+(n-12);else delete el.dataset.extra;
-  el.setAttribute('aria-label',C.boostNames[t]+'，已收集 '+n+' 颗，点按查看规则');
+  el.setAttribute('aria-label',C.boostNames[t]+'，已收集 '+n+' 颗，每 '+C.limit+' 颗触发，点按查看规则');
  }
 }
 $('meters').onclick=e=>{
@@ -31,17 +31,18 @@ $('meters').onclick=e=>{
 };
 function setStreak(s,n){
  const tag=$('streak');
- tag.querySelector('small').textContent=n>1?'连消':'最高连击';
- tag.querySelector('b').textContent='× '+(n>1?n:s.maxChain);
+ tag.hidden=n<2;
+ if(n<2)return;
+ tag.querySelector('b').textContent='×'+n;
  tag.className=n>=7?'magical':n>=4?'blazing':n>=2?'lively':'';
- if(n>1&&!lowMotion.matches)tag.animate([{scale:.77,rotate:'6deg'},{scale:1.22,rotate:'-9deg',offset:.34},{scale:1,rotate:'-4deg'}],{duration:320});
+ if(n>1&&!lowMotion.matches)tag.animate([{scale:.77,rotate:'6deg'},{scale:1.13,rotate:'-4deg',offset:.34},{scale:1,rotate:'0deg'}],{duration:320});
 }
 function settleCompanion(s,depth){
  clearTimeout(restTimer);
  restTimer=setTimeout(()=>{
   if(state!==s||s.locked||s.finished)return;
   setStreak(s,0);$('partner').className='';
-  if(!s.tool&&s.selected==null&&s.queue.length)say('下次消除继续释放技能');
+  if(s.queue.length&&!s.tool&&s.selected==null)say('下次消除继续释放技能');
  },depth>=2?1750:820);
 }
 function floatSnack(s,w,i,delay){
@@ -64,14 +65,14 @@ function react(s,w,d,depth){
  stage.style.setProperty('--pulse',hue);
  if(lowMotion.matches){stage.className=depth>1?'delighted':'';return}
  const strong=w.effects.length>0||depth>=3,hero=$('helper').firstElementChild;
- const lift=Math.min(strong?9:5,Math.max(1,Math.floor((stage.clientHeight-hero.clientHeight)/2-2)));
+ const lift=Math.min(strong?7:4,Math.max(1,Math.floor((stage.clientHeight-hero.clientHeight)/2-3)));
  const ids=[...w.hits].filter(i=>CANDY_ART[s.lastBoard[i].type]&&!w.made.has(i));
  const feed=ids.slice(0,Math.min(6,depth+2));
  feed.forEach((i,n)=>floatSnack(s,w,i,15+n*25));
  stage.className=depth>=4?'starstruck':'excited';
  if(hero)hero.animate([{translate:'0 0',scale:'1 1'},{translate:'0 3px',scale:'1.1 .88',offset:.15},{translate:'0 '+(-lift)+'px',scale:'.96 1.09',rotate:(depth%2?6:-6)+'deg',offset:.51},{translate:'0 0',scale:'1 1'}],{duration:310});
  for(const t of C.flavors){
-  if(!d.picked[t]||w.spent?.has(t))continue;
+  if(!d.lit.includes(t))continue;
   const el=$('meters').querySelector('[data-jar="'+t+'"]');
   el.animate([{translate:'0 0'},{translate:'0 -3px',scale:1.05},{translate:'0 0'}],{duration:230,delay:120});
  }

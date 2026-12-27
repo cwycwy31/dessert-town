@@ -79,13 +79,13 @@ function tradingReport(){
  }).join('');
  const cash=(title,n)=>'<div class="cashLine"><span>'+title+'</span><b>'+n+' 金</b></div>';
  const prev=last.day?'<small>昨日接待 '+P.sum(last.guests)+' 位，收入 '+P.sum(last.till)+' 金</small>':'';
- const body=valid?'打烊时再售 '+f.waiting+' 份，收取 '+f.add+' 金。\n剩余库存留到明天，客流会刷新。':rows?'先备好招牌甜点，再结算今天的收入。':'点店铺开店，备好甜点就能接待顾客。';
+ const body=valid?(f.waiting?'打烊时再售 '+f.waiting+' 份，收取 '+f.add+' 金。':'今天已接待 '+f.visitors+' 位客人。')+'\n剩余库存留到明天，客流会刷新。':rows?'先备好招牌甜点，再结算今天的收入。':'点店铺开店，备好甜点就能接待顾客。';
  marketDialog('第 '+day+' 天 · 营业账本',body,
   '<div class="tillRows">'+rows+'</div>'+cash('已入账',f.earned)+cash('采购与加座',m.spent)+cash('预计今日结余',due-m.spent)+prev+
   (valid?offer('close-'+day,'收银并打烊','进入第 '+(day+1)+' 天'):''),'继续经营',null,7);
  const q=Q.current(p);
  if(!p.guide.quiet&&q.action==='close'){
-  $('modalText').textContent='打烊领「'+giftName(q.j)+'」。\n还会卖出 '+f.waiting+' 份招牌，收取 '+f.add+' 金。';
+  $('modalText').textContent='打烊领「'+giftName(q.j)+'」。'+(f.waiting?'\n还会卖出 '+f.waiting+' 份招牌，收取 '+f.add+' 金。':'');
   const close=$('details').querySelector('[data-biz^="close-"]');
   if(close)close.classList.add('recommendedClose')
  }
@@ -95,7 +95,6 @@ function endBusinessDay(day){
  if(!receipt)return;
  save();deskOpen=false;order=M.menu(progress,shop);drawTown();recenter();counterCue('coins');
  const income=P.sum(receipt.till);
- receipt.till.forEach((n,j)=>{if(n)shopEffect(j,'+'+n+' 金')});
  toast('打烊啦！接待 '+P.sum(receipt.guests)+' 位，收入 '+income+' 金')
 }
 function prepareBatch(qty){
@@ -116,6 +115,7 @@ function farmChoices(){
 function businessAction(a,k){
  const p=progress,j=shop;
  switch(a){
+  case 'demand':changeShop(Number(k));break;
   case 'quick':{
    const idx=Number(k),paid=M.sale(p,M.menu(p,idx),dateKey());
    if(paid){save();drawTown();shopEffect(idx,'+'+paid+' 金');counterCue('coins')}

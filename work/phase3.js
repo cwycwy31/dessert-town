@@ -10,7 +10,7 @@ const tap=k=>p.tap('[data-do="'+k+'"]');
 await snap('fresh');await p.tap('#start');
 await p.evaluate(async()=>{progress.reduce=true;for(let i=0;i<16&&!state.finished;i++){const m=C.ranked(state)[0];await exchange(m.a,m.b)}});
 await snap('result');await tap('town');await snap('town-new');await tap('upgrade');await snap('town');
-await tap('bake');await tap('serve');await snap('order');await p.tap('#modalNext');
+await tap('bake');await tap('serve');await snap('order');await p.tap('[data-guide=stay]');
 await p.tap('#village');await tap('tab-1');await snap('book');await tap('dish-0');await p.tap('#modalNext');
 await p.tap('#village');await tap('tab-2');await snap('store');await tap('buy-paint');await p.reload();await p.waitForTimeout(300);
 assert(await p.evaluate(()=>progress.tools.paint===1&&progress.built[0]===1&&progress.sold[0]===1&&progress.stock[0]===1&&progress.stars[1]>0));

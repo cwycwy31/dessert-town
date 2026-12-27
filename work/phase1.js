@@ -21,7 +21,8 @@ const data=await p.evaluate(async()=>{
  const result={samples:0,x:0,fall:0,up:0,decoded:$('bgMusic').duration,live:!$('bgMusic').paused};
  const indices=[0,2,3,4,5,6,7,8,9,18,20,21,22,23,28,31,37,39,45,46,47,48,51,52,55,59,61,62,63];
  const w={hits:new Set(indices),made:new Map(),fired:new Set(),effects:[],title:''};
- state.locked=true;let start=performance.now(),tracker=new Map(),done=false;
+ // Keep the synthetic mass-clear test in play even if a random refill clears the order.
+ state.goals={berry:999};updateHud();state.locked=true;let start=performance.now(),tracker=new Map(),done=false;
  resolve(state,w).then(()=>done=true);
  while(!done&&performance.now()-start<6000){
   await new Promise(requestAnimationFrame);

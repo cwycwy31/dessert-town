@@ -105,7 +105,7 @@ body:has(#game.on):before{opacity:.1}
  flex:1;min-height:0;display:grid;grid-template-rows:var(--hero) auto;grid-template-columns:1fr;
  align-content:center;align-items:center;justify-items:center;width:360px;isolation:isolate;
  row-gap:calc(2px + var(--room)*.06);padding-top:6px}
-#helperAura,#partner #helper,#meters{grid-column:1;grid-row:1}
+#helperAura,#partner #helper{grid-column:1;grid-row:1}
 #helperAura{position:relative;width:var(--hero);height:var(--hero);pointer-events:none}
 #partner #helper{position:relative;left:auto;top:auto;width:92px;height:var(--hero);display:grid;place-items:center}
 #partner #helper .baker{font-size:var(--hero)!important;filter:drop-shadow(0 2px 1px #73382036)}
@@ -117,19 +117,6 @@ body:has(#game.on):before{opacity:.1}
 #streak small{font-size:12px;font-weight:700}
 #streak b{font:900 italic 23px/1 Arial;letter-spacing:-1px}
 #streak.lively{color:#287199}#streak.blazing{color:#bc3951}#streak.magical{color:#8d389a}
-#meters{display:grid;grid-template-columns:58px 58px 104px 58px 58px;isolation:isolate}
-.tank{position:relative;display:grid;place-items:center;height:52px;border-radius:50%}
-.tank:nth-child(3){grid-column:4}
-.tank i,.tank i:after{position:absolute;border-radius:50%;z-index:-1}
-.tank i{width:40px;height:40px;inset:6px 9px;background:conic-gradient(var(--juice) var(--fill),#c49b6b 0)}
-.tank i:after{content:"";inset:3px;background:#f1fbf6}
-.tank img{width:24px;height:24px;object-fit:contain;translate:-1px -1px}
-.tank b{position:absolute;bottom:1px;right:3px;min-width:19px;height:19px;padding:0 2px;
- font:800 12px/17px Arial;color:#fff;text-align:center;border-radius:12px;background:#73432c;border:1px solid #fffef5}
-.tank.charged i:after{inset:5px}
-.tank.charged b{background:#963b40}
-.tank[data-extra]:after{content:attr(data-extra);position:absolute;right:1px;top:-6px;background:#fffaf1;color:var(--cocoa);border:1px solid var(--juice);border-radius:12px;padding:0 4px;font:700 11px Arial}
-
 /* Individual porcelain buttons. Keep tool names available to help and assistive technology. */
 #game .tool-dock button>span,#game .readOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #game .worktop{display:flex;align-items:center;justify-content:center;flex:none;height:calc(68px + var(--room)*.165);

@@ -113,9 +113,9 @@
 #pier{position:absolute;inset:auto 0 0;z-index:2;background:#fff5d9;display:grid;grid-template-columns:1fr 2.2fr 1fr;align-items:center;padding:10px 4px 14px}
 #pier button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;font-size:13px;color:#7a4024;min-height:56px}
 #pier svg{width:25px;height:25px;stroke-width:1.9;fill:#ffe4a3;color:#9a542b}
-#pier #start{display:flex;flex-direction:row;color:#fff9eb;min-height:56px;border-radius:8px;gap:10px;background:#d94536;box-shadow:0 3px #ac3623}
-#pier #start b{font-size:20px;letter-spacing:.4px}
-#town #playStage{font-size:13px;font-weight:600;color:#fff2dc;border-left:1px solid #ffefcb5c;padding-left:10px}
+#pier #trade{display:flex;flex-direction:row;color:#fff9eb;min-height:56px;border-radius:8px;gap:10px;background:#d94536;box-shadow:0 3px #ac3623}
+#pier #trade b{font-size:20px;letter-spacing:.4px}
+#town #trade small{font-size:13px;font-weight:600;color:#fff2dc;border-left:1px solid #ffefcb5c;padding-left:10px}
 #shopMenu{position:absolute;bottom:94px;left:13px;width:364px;padding:14px;z-index:4;border-radius:24px;background:#fffcf3;box-shadow:0 2px 24px #5244282b;animation:visitMenu .18s ease-out}
 @keyframes visitMenu{from{opacity:.5;translate:0 7px}}
 .menuHead,#menuFoot{display:flex;align-items:center;gap:12px}

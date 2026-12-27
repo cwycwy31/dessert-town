@@ -1,7 +1,6 @@
 (function(root){
 'use strict';
 const TYPES=['berry','lemon','mint','blueberry','candy','cookie'];
-const powerKit=require('./boosts')({TYPES,wave});
 const COST={paint:14,row:22,plus:32,jar:42};
 const {LEVELS,CHAPTERS,BONUS,outlines,layouts,patterns}=require('./levels');function setup(s){
  const {level:l,board:b}=s;
@@ -205,7 +204,7 @@ function init(id,seed){
  board=ensurePlayable(board,random);
  const jam=Array(64).fill(0),p=patterns[id];
  if(p)for(let i=0;i<level.goals.jam;i++)jam[p[i%p.length]]++;
- const s={id,level,board,jam,energy:Object.fromEntries(powerKit.flavors.map(k=>[k,0])),queue:[],castCount:0,seed,random,goals:{...level.goals},counts:{},moves:level.moves,score:0,heat:0,used:new Set(),maxChain:0,orders:0,turns:0,specials:0};setup(s);s.board=ensurePlayable(s.board,s.random);return s;
+ const s={id,level,board,jam,seed,random,goals:{...level.goals},counts:{},moves:level.moves,score:0,heat:0,used:new Set(),maxChain:0,orders:0,turns:0,specials:0};setup(s);s.board=ensurePlayable(s.board,s.random);return s;
 }
 // Inspect the post-swap board. All wave targets are a set so overlapping effects score only once.
 function wave(b,a=-1,z=-1,force=null,s=null){
@@ -292,13 +291,13 @@ function wave(b,a=-1,z=-1,force=null,s=null){
 }
 function advance(s,w,depth){
  const b=s.board.slice(),from=Array.from({length:64},(_,i)=>i),moved=[];
- let n=0,jams=0,bonus=0;const picked={};
+ let n=0,jams=0,bonus=0;
  const count=(t,k=1)=>{s.counts[t]=(s.counts[t]||0)+k};
  damage(s,w,count);for(const k of w.fixed)w.hits.delete(k);
  for(const i of w.hits){
   if(s.jam[i]>0){s.jam[i]--;jams++;count('jam')}
   if(w.made.has(i)){b[i]=w.made.get(i);count('bake');s.specials++;continue}
-  const t=b[i].type;if(t){count(t);if(b[i].kind!=='rainbow')picked[t]=(picked[t]||0)+1}b[i]=null;n++;
+  const t=b[i].type;if(t)count(t);b[i]=null;n++;
  }
  if(!s.id||s.id===-2){
   const t=Object.keys(s.goals)[0];if((s.counts[t]||0)>=s.goals[t]){
@@ -309,8 +308,7 @@ function advance(s,w,depth){
  s.heat=Math.min(50,s.heat+n);s.score+=delta;s.maxChain=Math.max(depth,s.maxChain);
  const via=fall(s,b,from,moved,count,w);
  s.board=b;
- const lit=powerKit.absorb(s,picked,w.spent);
- return {from,moved,delta,n,jams,bonus,via,lit,picked};
+ return {from,moved,delta,n,jams,bonus,via};
 }
 // Build the victory show without advancing the live board or its random stream.
 function encore(s){
@@ -326,6 +324,14 @@ function encore(s){
  return {ids,board,w,bonus};
 }
 function completed(s){return s.id!==0&&s.id!==-2&&Object.entries(s.goals).every(([t,n])=>(s.counts[t]||0)>=n)}
+// Evaluate potential and earned stars against the original move budget, even after +3.
+function starStatus(s){
+ if(s.id<=0)return null;
+ const two=Math.ceil(s.level.moves*.12),three=Math.ceil(s.level.moves*.32);
+ const potential=s.moves>=three?3:s.moves>=two?2:1;
+ const reserve=[0,0,two,three][potential];
+ return {two,three,potential,budget:Math.max(0,s.moves-reserve),earned:completed(s)?potential:0}
+}
 function rating(s,w){
  let val=w.hits.size*1.35+w.made.size*13;
  const collected={};let jam=0;
@@ -347,6 +353,6 @@ function ranked(s){
   return {a,b,value};
  }).sort((a,b)=>b.value-a.value);
 }
-const api={...powerKit,shiftBelt,encore,ENDLESS,eventLevel,afterTurn,BONUS,TYPES,LEVELS,CHAPTERS,DAILY,COST,init,ranked,advance,runs,completed,moves,swap,wave,ensurePlayable,pair,createBoard,fixed,solid};
+const api={starStatus,shiftBelt,encore,ENDLESS,eventLevel,afterTurn,BONUS,TYPES,LEVELS,CHAPTERS,DAILY,COST,init,ranked,advance,runs,completed,moves,swap,wave,ensurePlayable,pair,createBoard,fixed,solid};
 if(typeof module!=='undefined')module.exports=api;else root.DessertCore=api;
 })(globalThis);

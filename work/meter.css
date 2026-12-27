@@ -6,23 +6,6 @@
 #partner.starstruck .eye.right{left:auto;right:15%}
 #partner:is(.delighted,.munch) .eye{background:none;border-top:.035em solid var(--eye);width:16%;height:23%;border-radius:50%;animation:none}
 #partner.munch .smile{height:11%;width:14%;left:43%;border-radius:50%}
-#partner.charging #helper .baker{animation:squish .17s ease-in-out infinite alternate;filter:drop-shadow(0 0 7px var(--pulse))}
-#partner.charging .smile{border-radius:50%;height:13%}
-@keyframes squish{to{scale:1.09 .89}}
-.snack,.hugWave,.skillRay,.heartChip,.aimTile{display:block;position:absolute;pointer-events:none}
-.snack{height:23px;width:23px;translate:-50% -50%;background:center/contain no-repeat;filter:drop-shadow(0 0 2px white)}
+.hugWave,.heartChip{display:block;position:absolute;pointer-events:none}
 .hugWave{width:90%;height:90%;translate:-50% -50%;border-radius:50%;border:2px solid;box-shadow:inset 0 0 14px currentColor,0 0 4px white}
 .heartChip{font:1000 16px Arial;translate:-50% -50%;text-shadow:0 0 2px white}
-.skillRay{height:6px;border-radius:100%;transform-origin:left center;background:linear-gradient(white,currentColor,white);box-shadow:0 0 8px currentColor,0 0 3px white}
-.aimTile{width:12.5%;height:12.5%;border-radius:8px;border:2px solid currentColor;box-shadow:inset 0 0 12px 2px currentColor,inset 0 0 0 3px white}
-.flavorRule{display:grid;align-items:center;grid-template-columns:43px 1fr 58px;padding:5px 7px;text-align:left;border-radius:14px}
-.flavorRule img{height:34px;width:34px;object-fit:contain}.flavorRule small{display:block;color:#955124;font-size:12px}.flavorRule strong{text-align:right;font-size:14px}
-.focusRule{background:#ffdfae;box-shadow:0 0 0 1px #f2b265}
-.aimTile.frostPulse{background:linear-gradient(135deg,#faffff88,#3bcaff45 48%,#fff8 53%,#42afff64);font:900 23px/40px 'Segoe UI Symbol',sans-serif;color:white!important;text-align:center;text-shadow:0 2px #318ecb;box-shadow:inset 0 0 10px #2e96fa}
-.rubyRing,.sliceJet,.snowLine{position:absolute;display:block;pointer-events:none}
-.rubyRing{border:6px solid #fff8db;box-shadow:0 0 0 4px #ff5268,inset 0 0 22px #fa1830,0 0 13px #ffb858;translate:-50% -50%;height:36%;width:36%;border-radius:48%}
-.sliceJet{color:var(--juice);background:linear-gradient(90deg,transparent,currentColor,#fff 72%,#fff);width:36%;height:6%;translate:-50% -50%;border-radius:50%;box-shadow:0 0 15px currentColor}
-.snowLine{height:2px;transform-origin:left center;background:#e9ffff;box-shadow:0 0 6px #2695ff,0 0 10px #99f5ff}
-#game:has(#skipEncore:not([hidden])) #meters{pointer-events:none}
-.chargeNote{font-weight:600;line-height:1.55;font-size:12px;color:#925330;margin:10px auto}
-@media(prefers-reduced-motion:reduce){.tank,.tank em{animation:none!important;transition:none!important}}

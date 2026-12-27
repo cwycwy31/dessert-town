@@ -117,12 +117,9 @@ async function exchange(a,z){
  C.swap(s.grid,a,z);if(s.id&&s.id!==-2)s.moves--;s.turns++;updateHud();await resolve(s,step);
 }
 async function resolve(s,step){
- let depth=0,last='';const spent=new Set();
+ let depth=0;
  while(step&&state===s&&depth<32){
   depth++;
-  if(step.flavor){
-   await castPreview(s,step,depth);if(state!==s)return;
-  }
   const before=s.board;s.lastBoard=before;
   const d=C.advance(s,step,depth);
   const rainbow=Array.from(step.made.entries()).find(([i,x])=>x.kind==='rainbow');
@@ -130,12 +127,11 @@ async function resolve(s,step){
   for(const i of step.hits)s.grid[i].classList.add('popping');flash(step,s,d,depth);
   tapSound(step.effects.length?'burst':'hit',depth,step.hits.size);
   react(s,step,d,depth);
-  if(step.title)last=step.title;
+
 
   if(d.bonus)say('完成第 '+s.orders+' 单，奖励 '+d.bonus+' 分');
   else if(step.title)say(step.title);
-  else if(d.lit.length)say(d.lit.length>1?d.lit.length+' 色蓄满，准备合击！':C.boostNames[d.lit[0]]+' 蓄满！');
-  else if(depth===1)say('每色攒满 12 颗，我就来帮忙');
+  else if(depth===1)say(goalCue(s));
   else if(depth===2)say('再来一次！');
   else if(depth===4)say('好棒的连消！');
   else if(depth===7)say('太厉害了！');
@@ -154,7 +150,6 @@ async function resolve(s,step){
    syncLabels();await wait(lowMotion.matches?12:180);if(state!==s)return;
    step=C.wave(s.board,-1,-1,null,s);
   }
-  if(!step&&depth<32&&s.queue.length)step=C.takeBoost(s,spent);
  }
  if(state!==s)return;
  const spread=C.afterTurn(s);
@@ -164,8 +159,7 @@ async function resolve(s,step){
   state.board=s.id>0?C.ensurePlayable(state.board):C.ensurePlayable(state.board,s.random);
   renderBoard();toast('无可行动作，已重新整理');
  }
- if(last&&s.turns===1&&s.id===1&&s.board.some(x=>x.kind))say('双击特殊糖引爆，或滑动交换');
- else if(s.turns===1&&s.id===1&&!s.castCount)say('每色攒满 12 颗，我就来帮忙！');
+ if(s.id===1&&!progress.stars[1]&&s.turns>1&&!C.completed(s))say(goalCue(s));
  if(depth)settleCompanion(s,depth);
  await finishTurn(s);
 }
@@ -176,21 +170,31 @@ async function finishTurn(s){
  else if(s.id<0){if(finishEvent(s))return}
  else if(!s.id){tick();if(s.finished)return}
  else if(C.completed(s)){
-  s.finished=true;const id=s.id,l=s.level,starCount=s.moves>=Math.ceil(l.moves*.32)?3:s.moves>=Math.ceil(l.moves*.12)?2:1;
+  s.finished=true;const id=s.id,grade=C.starStatus(s),starCount=grade.earned;refreshGrade(s);
   const showPlan=C.encore(s);if(showPlan)s.score+=showPlan.bonus;
   const newDish=progress.stars[id]?-1:P.recipes.findIndex((v,i)=>P.gate(i)===id);
   const prize=P.win(progress,s,starCount,dateKey());save();
   if(showPlan){await playEncore(s,showPlan);if(s!==state)return}
-  const last=id===total,award=starCount===3?'三星满分':('再省 '+(Math.ceil(l.moves*(starCount===1?.12:.32))-s.moves)+' 步可多得一星');
-  modal(last?'烘焙大师！':id%10===0?'新街区解锁！':'订单出炉！','★'.repeat(starCount)+'☆'.repeat(3-starCount)+'　'+fmt(s.score)+' 分\n'+(last?'已完成全部 '+total+' 份订单':id%10===0?'接下来去'+C.CHAPTERS[id/10]:award),last?'每日冲刺':'下一关',()=>last?show('home')||dailyInfo():startLevel(id+1),starCount,'map','<div class="records">'+prize+(showPlan?'<br>余步庆典 +'+fmt(showPlan.bonus)+' 分':'')+'<br>最佳连锁 × '+s.maxChain+'　制作特殊糖 '+s.specials+' 颗</div>');
+  const last=id===total,award=starCount===3?'三星满分':('再省 '+((starCount===1?grade.two:grade.three)-s.moves)+' 步可多得一星');
+  modal(last?'烘焙大师！':id%10===0?'新街区解锁！':'订单出炉！',fmt(s.score)+' 分\n'+(last?'已完成全部 '+total+' 份订单':id%10===0?'接下来去'+C.CHAPTERS[id/10]:award),last?'每日冲刺':'下一关',()=>last?show('home')||dailyInfo():startLevel(id+1),starCount,'map','<div class="records">'+prize+(showPlan?'<br>余步庆典 +'+fmt(showPlan.bonus)+' 分':'')+'<br>最佳连锁 × '+s.maxChain+'　制作特殊糖 '+s.specials+' 颗</div>');
   panelBuddy('win');$('modalText').textContent=friends[progress.buddy].win+'\n'+$('modalText').textContent;
-  victoryLink(newDish);celebrate();pop(4);return;
+  victoryLink(newDish);
+  const row=document.createElement('div');row.className='wonStars';
+  row.setAttribute('aria-label','获得 '+starCount+' 星');
+  row.innerHTML=[1,2,3].map(k=>'<i class="'+(k<=starCount?'earned':'')+'">'+svg('star')+'</i>').join('');
+  $('modalText').prepend(row);
+  if(!lowMotion.matches)row.querySelectorAll('.earned').forEach((e,i)=>e.animate([{scale:.2,rotate:'-24deg',opacity:0},{scale:1.16,rotate:'5deg',offset:.68},{scale:1,rotate:'0deg'}],{duration:310,delay:i*145,fill:'backwards'}));
+  celebrate();pop(4);return;
  }else if(s.moves<=0){
   s.finished=true;const left=Object.keys(s.goals).filter(k=>s.goals[k]>(s.counts[k]||0)).map(k=>(s.goals[k]-(s.counts[k]||0))+(['jam','ice','honey','lock','box'].includes(k)?' 层':' 颗')+names[k]).join('、');
   modal('还差一点！',friends[progress.buddy].lose+'\n'+fmt(s.score)+' 分 · 最佳连锁 × '+s.maxChain+'\n还差 '+left+'。\n'+(levelTip(s)||'制作四连，留着条纹糖连环引爆。'),'重新开始',()=>startLevel(s.id),1,'map');panelBuddy('lose');return;
  }
  if(s.pauseAfter){s.pauseAfter=false;pause();return}
- if(s.turns===1&&s.id===1&&s.board.some(x=>x.kind)){const i=s.board.findIndex(x=>x.kind);suggest(i,i);hintHandle=setTimeout(clearHints,3000)}
+ if(s.turns===1&&s.id===1&&!progress.guide.quiet){
+  const i=s.board.findIndex(x=>x.kind);
+  if(i>=0){suggest(i,i);say('双击亮起的特殊糖，引爆它');hintHandle=setTimeout(()=>{clearHints();if(state===s&&ready()&&s.selected==null&&!s.tool)say(goalCue(s))},5200)}
+  else say(goalCue(s))
+ }
  idle();
 }
 function endRush(){
@@ -284,4 +288,4 @@ function applyTool(id,i){
  resolve(s,C.wave(s.board,-1,-1,{tool:id,i},s));
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ready()){if(state.tool||state.selected!=null){resetPick();say('已取消选择')}else pause()}});
-initSettings();buildBoardDom();visit();audioButton();
+initSettings();buildBoardDom();show('home');audioButton();

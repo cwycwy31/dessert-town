@@ -43,8 +43,8 @@ console.log('PASS all five commissions, payouts, legacy receipts, stock, trial, 
   const tap=q=>p.tap(q),act=s=>tap('[data-do="'+s+'"]'),go=()=>tap('#routeGo');
   const expect=async a=>assert.equal(await p.evaluate(()=>Q.current(progress).action),a);
   await p.goto(pathToFileURL(path.resolve(process.argv[2]||'work/play/index.html')).href);
-  await expect('star');await act('journal');assert.equal(await p.locator('.steps li').count(),5);
-  await tap('[data-guide=toggle]');await p.reload();assert(await p.isHidden('#trailBar'));
+  assert(await p.isVisible('#home.on'));await tap('#townDoor');await expect('star');await act('journal');assert.equal(await p.locator('.steps li').count(),5);
+  await tap('[data-guide=toggle]');await p.reload();await tap('#townDoor');assert(await p.isHidden('#trailBar'));
   await tap('#village');await act('tab-4');await act('toggleGuide');await tap('#ledgerBack');assert(await p.isVisible('#trailBar'));
   await go();assert(await p.isVisible('#board.learnSwap'));
   const from=await p.locator('#slots button').nth(20).boundingBox(),to=await p.locator('#slots button').nth(28).boundingBox();
@@ -52,10 +52,10 @@ console.log('PASS all five commissions, payouts, legacy receipts, stock, trial, 
   await p.waitForFunction(()=>state.turns===1&&!state.locked);assert(await p.isHidden('#board.learnSwap'));
   await p.evaluate(async()=>{progress.reduce=true;for(let i=0;i<16&&!state.finished;i++){const m=C.ranked(state)[0];await exchange(m.a,m.b)}});
   await expect('open');await tap('#modalNext');assert(await p.isVisible('[data-do=upgrade].nextAction'));await act('upgrade');await expect('bake');
-  await act('bake');await expect('sell');await p.reload();await expect('sell');
-  await go();await act('serve');await tap('[data-guide=settle]');await expect('close');
+  await act('bake');await expect('sell');await p.reload();await tap('#townDoor');await expect('sell');
+  await go();await act('serve');await tap('#modalNext');await expect('close');
   await tap('[data-biz=close-1]');await expect('gift');await go();await tap('[data-guide=stay]');
-  await expect('star');await p.reload();
+  await expect('star');await p.reload();await tap('#townDoor');
   assert(await p.evaluate(()=>Q.current(progress).j===1&&progress.tools.row===1&&progress.sold[0]===1));
   await act('house-1');assert.match(await p.innerText('.openingPerk'),/柠檬慕斯.*13/);
   assert.deepEqual(errors,[]);console.log('PASS guided first order, real swipe, quiet mode, resume, gift and next shop')

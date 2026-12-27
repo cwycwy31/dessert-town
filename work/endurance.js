@@ -16,11 +16,10 @@ for(let id=1;id<=60;id++){
    }else{
     const q=C.ranked(s)[0];assert(q);C.swap(s.board,q.a,q.b);w=C.wave(s.board,q.a,q.b,null,s);s.moves--;s.turns++;
    }
-   assert(w);const spent=new Set();for(let d=1;w;d++){
+   assert(w);for(let d=1;w;d++){
     assert(d<=32);const before=s.board.slice(),v=C.advance(s,w,d);assert(s.board.length===64&&s.board.every(Boolean));assert.equal(new Set(v.from.filter(i=>i>=0)).size,v.from.filter(i=>i>=0).length);
     for(const i of v.moved)if(v.via[i]==null)assert.equal(v.from[i]&7,i&7);
     w=C.wave(s.board,-1,-1,null,s);if(!w&&C.shiftBelt(s))w=C.wave(s.board,-1,-1,null,s);
-    if(!w&&d<32&&s.queue.length)w=C.takeBoost(s,spent)
     max=Math.max(max,d)
    }
    C.afterTurn(s);s.board=C.ensurePlayable(s.board,s.random);

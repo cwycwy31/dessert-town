@@ -6,7 +6,7 @@ p.on('pageerror',e=>{errors.push(e.message);console.log(e.stack?.slice(0,190))})
 await p.goto(pathToFileURL(path.resolve(process.argv[2]||'work/play/index.html')).href);
 const snap=async name=>{await p.waitForTimeout(300);await p.screenshot({path:'work/qa/'+name+'.png'})};
 const tap=k=>p.tap('[data-do="'+k+'"]');
-await p.tap('#village');await tap('tab-3');await snap('events');
+await p.tap('#townDoor');await p.tap('#village');await tap('tab-3');await snap('events');
 await tap('mode-4');assert(await p.isVisible('.shelf'));
 await p.evaluate(()=>{progress.reduce=true;progress.sold[0]=progress.sold[1]=progress.sold[2]=1;visit(3)});
 for(const [k,id] of [[2,-3],[4,-1],[3,-2],[1,0]]){
@@ -16,7 +16,7 @@ for(const [k,id] of [[2,-3],[4,-1],[3,-2],[1,0]]){
   await p.tap('#pause');const t=await p.evaluate(()=>state.remaining);
   await p.waitForTimeout(160);assert.equal(await p.evaluate(()=>state.remaining),t);
   await p.tap('#modalNext');await p.evaluate(()=>{state.deadline=performance.now()+120;state.score=1500});await p.waitForFunction(()=>state.finished);
-  assert.equal(await p.evaluate(()=>progress.daily[dateKey()]),1500);await p.tap('#modalMap');await p.tap('#village');await tap('tab-4');await tap('claim-d');await snap('quests');continue;
+  assert.equal(await p.evaluate(()=>progress.daily[dateKey()]),1500);await p.tap('#modalMap');await tap('tab-4');await tap('claim-d');await snap('quests');continue;
  }
  if(id===-2){
   await p.evaluate(async()=>{for(let j=0;j<8;j++){const m=C.ranked(state)[0];await exchange(m.a,m.b)}});

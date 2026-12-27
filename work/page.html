@@ -23,9 +23,25 @@
 <audio id="bgMusic" preload="none" loop src="@@MUSIC@@"></audio>
 <audio id="walkMusic" preload="none" loop data-file="@@TOWN@@"></audio>
 <main class="app">
+ <section id="home" class="screen" aria-label="游戏主界面">
+  <div class="bakeryFront" aria-hidden="true"><div id="trayOrder"></div></div>
+  <header>
+   <button id="homeStars" aria-label="查看星级进度"><svg><use href="#star"/></svg><b></b></button>
+   <button class="audio" aria-label="游戏设置"></button>
+  </header>
+  <h1 aria-label="甜点小镇"><span>甜</span><span>点</span><span>小</span><span>镇</span></h1>
+  <div id="welcomeMat">
+   <button id="homeTask"></button>
+   <nav aria-label="游戏导航">
+    <button id="homePath"><svg viewBox="0 0 30 28"><path d="m2 6 9-3 8 3 9-3v19l-9 3-8-3-9 3ZM11 3v19m8-16v19"/></svg>选关</button>
+    <button id="start"><b></b><small id="playStage"></small></button>
+    <button id="townDoor"><span></span>经营小镇</button>
+   </nav>
+  </div>
+ </section>
  <section id="map" class="screen">
   <div id="mapScroll" tabindex="0" aria-label="上下滚动探索甜点路线"><div id="island"><div id="levels"></div></div></div>
-  <header><button class="round" data-go="home" aria-label="回到小镇"><svg><use href="#back"/></svg></button><div id="sign"><button id="prev" aria-label="上个街区">‹</button><div><h2 id="chapter"></h2><small id="mapStars"></small></div><button id="next" aria-label="下个街区">›</button></div><button class="round" id="guide" aria-label="玩法说明">?</button></header>
+  <header><button class="round" data-go="home" aria-label="回到首页"><svg><use href="#back"/></svg></button><div id="sign"><button id="prev" aria-label="上个街区">‹</button><div><h2 id="chapter"></h2><small id="mapStars"></small></div><button id="next" aria-label="下个街区">›</button></div><button class="round" id="guide" aria-label="玩法说明">?</button></header>
   <button id="locate" aria-label="定位当前关卡">◎</button>
   <nav id="mapDock"><button id="visit"><i class="housePic"></i>小镇</button><button id="events"><i class="timePic"></i>挑战</button><button id="myRecipes"><i class="cupPic"></i>图鉴</button></nav>
  </section>
@@ -38,9 +54,9 @@
    </header>
    <div id="townContent"></div>
    <nav id="pier" aria-label="小镇导航">
-     <button id="village"><svg viewBox="0 0 28 28"><path d="M4 12v12h20V12M2 11l3-7h18l3 7q-3 5-6 0-3 5-6 0-3 5-6 0-3 5-6 0ZM11 24v-7h6v7"/></svg>经营</button>
-     <button id="start"><b>开始三消</b><small id="playStage"></small></button>
-     <button id="homePath"><svg viewBox="0 0 28 28"><path d="m2 6 8-3 8 3 8-3v19l-8 3-8-3-8 3ZM10 3v19m8-16v19"/></svg>选关</button>
+     <button id="village"><svg viewBox="0 0 28 28"><path d="M4 12v12h20V12M2 11l3-7h18l3 7q-3 5-6 0-3 5-6 0-3 5-6 0-3 5-6 0ZM11 24v-7h6v7"/></svg>管理</button>
+     <button id="trade"><b></b><small></small></button>
+     <button id="leaveTown"><svg viewBox="0 0 28 28"><path d="M3 13 14 3l11 10v11h-8v-8h-6v8H3Z"/></svg>首页</button>
    </nav>
    <div id="shopMenu" hidden>
     <div class="menuHead"><b>小镇经营</b><button id="how">玩法</button><button id="closeBusiness" aria-label="收起">×</button></div>
@@ -63,12 +79,13 @@
   <header>
    <button class="round" data-go="map" aria-label="返回关卡"><svg><use href="#back"/></svg></button>
    <h2 id="levelTitle"></h2>
+   <button id="starGuide" aria-label="本关星级" hidden><span id="starRow"></span><span id="starTrack"><i></i></span><span id="starRule"></span></button>
    <button id="recipe" class="round" aria-label="查看合成图鉴" title="合成图鉴"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/><path d="m5 9 4 1m6 0 4-1"/></svg></button>
    <button id="pause" class="round" aria-label="暂停"><svg><use href="#pauseIcon"/></svg></button>
   </header>
   <div class="hud">
     <div class="stat tally">
-     <div class="points"><svg aria-hidden="true"><use href="#star"/></svg><small class="readOnly">得分</small><b id="score"></b></div>
+     <div class="points"><b id="score"></b><small>分</small></div>
      <button id="oven" aria-label="热力说明" title="热力与道具"><svg><use href="#flame"/></svg><span id="heat"></span><i><b id="heatBar"></b></i></button>
     </div>
     <div class="stat order" id="targets" aria-label="本关目标"></div>
@@ -77,7 +94,7 @@
   <div class="board-wrap">
     <div id="board" class="board" aria-label="八行八列甜点棋盘"><div id="slots" class="slots"></div><div id="piecesLayer" class="piecesLayer"></div><div id="overlays"></div><div id="fx" aria-hidden="true"></div></div>
   </div>
-  <section id="partner" aria-label="伙伴合击">
+  <section id="partner" aria-label="伙伴提示">
    <div id="helperAura"></div>
    <button id="helper" aria-label="和伙伴打招呼"></button>
    <div id="toolTip" role="status" hidden></div>
@@ -85,7 +102,6 @@
     <div id="combo" aria-live="polite"></div>
     <div id="streak" hidden><small>连消</small><b></b></div>
    </div>
-   <div id="meters" aria-label="四色伙伴技能"></div>
   </section>
   <section class="worktop" aria-label="道具和热力">
   <button id="skipEncore" class="chip" hidden>跳过庆祝 ›</button>

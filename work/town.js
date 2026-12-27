@@ -37,7 +37,6 @@ function drawTown(keep=false){
  $('budget').setAttribute('aria-label','可用 '+P.free(progress)+' 星，'+progress.coins+' 金币。打开食材背包');
  homeFriend();
  $('townDay').innerHTML='<b>甜点小镇</b><small>第 '+progress.market.day+' 天 · 账本 ›</small>';
- $('playStage').textContent='第 '+progress.unlocked+' 关';
  $('menuLinks').innerHTML=tab?'':counter.map((x,i)=>button('tab-'+i,pic([10,5,7,4,9][i],41)+['店铺','图鉴','背包','挑战','任务'][i],'townTab')).join('')+button('finish','营业结算','bookTill');
  $('townNav').innerHTML=tab===0?'':counter.map((x,i)=>button('tab-'+i,pic([10,5,7,4,9][i],37)+x,'townTab'+(i===tab?' active':''))).join('');
  if(!tab){el.className='park';refreshDistrict(el);return}
@@ -51,7 +50,9 @@ function readStory(i,justServed=false,paid=0){
  modal(dishes[i],(justServed?'收到 '+paid+' 金币 · ':'')+stories[i].name+'\n'+(justServed?stories[i].thanks+'\n':'')+text,justServed?'继续营业':label,justServed?null:goPlay?openMap:()=>changeShop(j,can?i:undefined),1,'','<div class="records">'+P.recipes[i].map(k=>supplies[k]).join(' + ')+(can?'':'<br>'+lockHint(i))+'<br>制作 '+p.book[i]+' 份　售出 '+p.sold[i]+' 份</div>'+(justServed?'':button('book','返回图鉴','chip')));
  panelPic(i);
  if(justServed&&!p.guide.quiet&&Q.current(p).action==='close'){
-  $('details').insertAdjacentHTML('beforeend','<button class="chip" data-guide="settle">去收银打烊</button>')
+  $('details').insertAdjacentHTML('beforeend','<button class="chip" data-guide="stay">继续经营</button>');
+  $('modalNext').textContent='查看账本，收银打烊';
+  $('modalNext').onclick=tradingReport
  }
 }
 $('town').addEventListener('click',e=>{
@@ -70,7 +71,7 @@ $('town').addEventListener('click',e=>{
  if(a==='decor')return chooseDecor(shop);
  if(a==='book'){shelf=shop;return visit(1)}
  if(a==='stock')return visit(2);
- if(a==='play')return startLevel(progress.unlocked);
+ if(a==='play')return startLevel(nextStage());
  if(a==='dish')return readStory(v);
  if(a==='talk'){
   modal(stories[i].name,p.sold[i]?stories[i].thanks:stories[i].ask,'知道了',null);panelBuddy('poke');return;

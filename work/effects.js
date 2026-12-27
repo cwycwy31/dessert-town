@@ -14,7 +14,7 @@ function initSettings(){
 }
 function settings(){
  modal('游戏设置','','完成',null,2,'','<div class="switches">'+Object.entries({music:'背景音乐',sound:'操作音效',vibrate:'触感震动',reduce:'减少动态效果'}).map(([k,t])=>'<button class="switch" data-set="'+k+'" role="switch" aria-checked="'+!!progress[k]+'">'+t+'<i></i></button>').join('')+'</div><small class="note">'+(navigator.vibrate?'震动效果取决于设备的系统设置。':'当前浏览器不支持震动。')+'</small>');
- if(view==='town')backupOptions();
+ if(view==='town'||view==='home')backupOptions();
  document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{
   const k=b.dataset.set;progress[k]=!progress[k];b.setAttribute('aria-checked',progress[k]);save();
   document.body.classList.toggle('gentle',progress.reduce);syncMusic();if(k==='sound'&&progress.sound)counterCue('cup');if(progress.vibrate&&k==='vibrate')vibe(24);pop();

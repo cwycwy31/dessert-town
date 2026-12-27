@@ -141,11 +141,10 @@ function refreshDistrict(el){
  $('frontages').innerHTML=boothModels();
  refreshVisitors();
  refreshOrchard();
- $('districtHUD').innerHTML=(f.add||f.earned)?button('finish','结算 · '+(f.add+f.earned)+' 金','salesBadge'):'';
+ drawShift(f);
  $('counterDesk').innerHTML=deskOpen?shopDesk():'';
  el.classList.toggle('expanded',deskOpen);
  renderQuest();
- if($('routeGo')?.dataset.do==='finish')$('districtHUD').replaceChildren();
  $('riverTrip').style.bottom=$('lens').style.bottom=(el.clientHeight-$('counterDesk').offsetTop+4)+'px';
  if(first)recenter(deskOpen,false);
 }
@@ -153,12 +152,12 @@ function refreshDistrict(el){
 function refreshVisitors(){
  const p=progress,el=$('visitors'),m=p.market;
  plots.forEach(([x,y],j)=>{
-  const v=M.status(p,j),node=$('guest'+j),visitId=[m.day,m.guests[j],v.i].join('.');
-  if(!v.amount){node?.remove();return}
+  const v=M.status(p,j),node=$('guest'+j),visitId=[m.day,m.guests[j],v.i,v.amount>0,v.price].join('.');
+  if(!v.left){node?.remove();return}
   if(node?.dataset.ticket===visitId)return;
   node?.remove();
   const dir=x>0?-1:1,face=(m.day+j+m.guests[j])%3;
-  el.insertAdjacentHTML('beforeend','<button id="guest'+j+'" data-ticket="'+visitId+'" data-do="quick-'+j+'" class="buyer" style="'+position(x+dir*47,y+10,850+j)+'" aria-label="卖出一份'+dishes[v.i]+'，收取 '+v.price+' 金币">'+buddyArt(face,29,j%3,'poke')+'<i>'+dessertArt(v.i,24)+'</i></button>');
+  el.insertAdjacentHTML('beforeend','<button id="guest'+j+'" data-ticket="'+visitId+'" data-do="'+(v.amount?'quick-':'demand-')+j+'" class="buyer" style="'+position(x+dir*47,y+10,850+j)+'" aria-label="'+(v.amount?'卖出一份'+dishes[v.i]+'，收取 '+v.price+' 金币':'顾客想要'+dishes[v.i]+'，前往备货')+'">'+buddyArt(face,29,j%3,'poke')+'<i>'+dessertArt(v.i,24)+'</i></button>');
   if(!lowMotion.matches)$('guest'+j).animate([{opacity:0,transform:'translate('+dir*26+'px,19px)'},{opacity:1,transform:'translate(0,0)'}],{duration:530,easing:'ease-out'});
  })
 }

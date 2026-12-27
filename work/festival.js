@@ -42,7 +42,7 @@ function audioButton(){
 }
 function renderMap(){drawIsland()}
 function show(id){
- if(id==='home')return visit();
+ stopService();
  $('shopMenu').hidden=true;
  if(id!=='town'||tab!==0)leaveDistrict();
  resetImpact();clearInterval(countdownHandle);clearHints();dust.length=0;
@@ -52,11 +52,14 @@ function show(id){
  document.querySelectorAll('.screen').forEach(el=>el.classList.toggle('on',el.id===id));
  if(id!=='game')state=null;
  $('skipEncore').hidden=true;$('skipEncore').onclick=null;
+ if(id==='home')drawHome();
  if(id==='map')renderMap();
 
  if(id==='town')drawTown();
 }
 function modal(title,body,label,action,art=1,extras='',details=''){
+ stopService();
+ clearTimeout(toastHandle);$('toast').hidden=true;
  if(state&&!state.finished){stopTimer();clearHints();drag=null}
  $('shopMenu').hidden=true;
  $('modalIcon').innerHTML='';$('modalIcon').style.setProperty('--icon','var(--cake'+art+')');$('modalTitle').textContent=title;$('modalText').textContent=body;
@@ -91,15 +94,16 @@ safeBind('demo',demoMove);
 let demoY=null;
 $('demo').onpointerdown=e=>{demoY=e.clientY;$('demo').setPointerCapture(e.pointerId)};
 $('demo').onpointerup=e=>{if(demoY!==null&&Math.abs(demoY-e.clientY)>12)demoMove();demoY=null};
-safeBind('start',()=>startLevel(progress.unlocked));
+safeBind('start',()=>startLevel(nextStage()));
 document.querySelectorAll('.rush').forEach(b=>b.onclick=dailyInfo);
-function returnLabel(){return state?.id<0?'返回挑战':state?.viaMap?'返回关卡':'回到小镇'}
+function returnLabel(){return state?.from==='map'?'返回关卡':state?.from==='town'?'回到小镇':state?.from==='event'?'返回挑战':'回到首页'}
 function returnFromLevel(){
- if(state?.id<0)return visit(3);
- if(state?.viaMap)return show('map');
- visit()
+ const from=state?.from;
+ if(from==='event')return visit(3);
+ if(from==='town')return visit(0,!!state?.fromDesk);
+ show(from==='map'?'map':'home')
 }
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>b.dataset.go==='map'?returnFromLevel():visit());
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>b.dataset.go==='map'?returnFromLevel():show('home'));
 safeBind('modalMap',returnFromLevel);
 safeBind('restart',()=>startLevel(state.id));safeBind('pause',pause);
 safeBind('oven',()=>{
@@ -128,10 +132,12 @@ document.addEventListener('visibilitychange',()=>{
 });
 function startLevel(id){
  clearToolPreview();
- const viaMap=id>0&&(view==='map'||view==='game'&&!!state?.viaMap);
+ const from=view==='game'&&state?state.from:view==='map'?'map':view==='town'?(tab===3?'event':'town'):'home';
+ const fromDesk=view==='game'?state.fromDesk:view==='town'&&deskOpen;
+ const viaMap=from==='map';
  show('game');pop();$('helper').innerHTML=buddyArt(progress.buddy,85);
  const seed=id&&id!==-3?(Date.now()+id)>>>0:dateKey();
- state={...C.init(id,seed),viaMap,selected:null,locked:false,finished:false,tool:null,remaining:60000,deadline:0,ticking:false};
+ state={...C.init(id,seed),viaMap,from,fromDesk,selected:null,locked:false,finished:false,tool:null,remaining:60000,deadline:0,ticking:false};
  if(id>0)chapter=Math.floor((id-1)/10);
  $('game').dataset.chapter=id>0?chapter:0;
  $('game').style.setProperty('--roadPos',Math.max(0,(chapter-1)*25)+'%');
@@ -140,14 +146,15 @@ function startLevel(id){
  $('paintText').textContent=paintTarget()?'变目标':'造条纹';
  $('levelTitle').innerHTML=(id===-3?'<small>今日限定</small>':id>0?'<small>第 '+id+' 关</small>':'')+state.level.name;
  $('moves').classList.remove('urgent');$('moves').classList.toggle('endless',id===-2);
- $('score').dataset.end='';scoreRoll(0);renderBoard();buildMeters();updateHud();startTimer();
- say(id===1?'交换亮起的两颗，做出四连':!id?'凑齐订单加分，连锁有倍数':state.goals.jam?'在粉色格消除，清掉果酱':state.goals.bake?'制作特殊糖，完成两项目标':'每色攒满 12 颗，我就来帮忙');
+ $('score').dataset.end='';scoreRoll(0);renderBoard();$('streak').hidden=true;updateHud();startTimer();
+ say(id===1?'交换亮起的两颗，做出四连':!id?'凑齐订单加分，连锁有倍数':state.goals.jam?'在粉色格消除，清掉果酱':state.goals.bake?'制作特殊糖，完成两项目标':goalCue(state));
  if(id===1){suggest(20,28);hintHandle=setTimeout(clearHints,6500)}
  if(id===2)say('同色 2 × 2，做只甜心蝴蝶');if(id!==1&&levelTip(state))say(levelTip(state));if(state.board.some(x=>x.ice>1))say('双层冰要敲两次，先在旁边消除');if(state.belt.length)say('传送带每步按箭头移动一格');if(id===-2)say('不限步数，每三单奖励 2 金币');idle();
 }
 function say(msg){if($('combo').textContent!==msg)$('combo').textContent=msg}
 function updateHud(){
  const s=state;
+ refreshGrade(s);
  $('paintText').textContent=paintTarget()?'变目标':'造条纹';
  $('moves').textContent=s.id===-2?s.orders+' 单':s.id?s.moves:Math.ceil(s.remaining/1000)+'s';
  if(s.id&&s.id!==-2)$('moves').classList.toggle('urgent',s.moves<=3);

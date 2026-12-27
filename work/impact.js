@@ -32,7 +32,6 @@ function tapSound(event,depth=1,strength=1){
  }catch{}
 }
 function hitColor(w,s){
- if(w.flavor)return w.flavor;
  const freq={};
  for(const i of w.hits){
   const t=s.lastBoard[i]?.type;if(t)freq[t]=(freq[t]||0)+1;
@@ -43,29 +42,12 @@ const hues={berry:'#fa3553',lemon:'#ed920d',mint:'#00ac7e',blueberry:'#2489f5',c
 function hitEffects(w,s,d,depth){
  if(lowMotion.matches||!w.hits.size)return;
  const host=$('fx'),ids=[...w.hits],color=hues[hitColor(w,s)];
- if(w.flavor){
-  const [y,x]=xy(w.aim.i);
-  if(w.flavor==='berry'){
-   for(let k=0;k<2;k++){
-    const ring=elt(host,'rubyRing',(x+.5)*12.5,(y+.5)*12.5);
-    animate(ring,[{scale:.16,opacity:1},{scale:1.09,opacity:.86,offset:.49},{scale:1.55,opacity:0}],354,k*70);
-   }
-  }
-  if(w.flavor==='lemon'||w.flavor==='mint'){
-   const up=w.flavor==='mint';
-   for(const [i,delta] of [0,24,48].entries()){
-    const jet=elt(host,'sliceJet',up?(x+.5)*12.5+(i-1)*3:-12,up?112:(y+.5)*12.5+(i-1)*3);
-    jet.style.setProperty('--juice',color);if(up)jet.style.rotate='-90deg';
-    animate(jet,up?[{top:'110%'},{top:'-10%'}]:[{left:'-10%'},{left:'110%'}],258,delta)
-   }
-  }
- }
  const cx=ids.reduce((a,k)=>a+(k&7)+.5,0)/ids.length,cy=ids.reduce((a,k)=>a+(k>>3)+.5,0)/ids.length;
  // Local pops precede the larger shock ring. Use only a bounded set of elements.
  const ordered=ids.slice().sort((a,b)=>Math.hypot((a&7)+.5-cx,(a>>3)+.5-cy)-Math.hypot((b&7)+.5-cx,(b>>3)+.5-cy));
  for(const [idx,i] of ordered.slice(0,16).entries()){
   const mark=elt(host,'bite',(i%8+.5)*12.5,((i>>3)+.5)*12.5);
-  mark.style.setProperty('--hue',w.flavor?color:hues[s.lastBoard[i].type]||color);
+  mark.style.setProperty('--hue',hues[s.lastBoard[i].type]||color);
   animate(mark,[{opacity:.75,scale:.38},{opacity:1,scale:.94,offset:.29},{opacity:.62,scale:1.1,offset:.53},{opacity:0,scale:1.44}],245,Math.min(idx*8,58));
  }
  if(depth>=2||ids.length>4){

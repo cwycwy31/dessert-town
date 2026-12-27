@@ -11,11 +11,11 @@ function questText(q){
  switch(action){
   case 'star':return [j?'开设'+shopName:'修好草莓小屋',j?'还差 '+(cost-stars)+' 星，开店可卖'+cake:play+'赚星星，开店卖纸杯糕',replay?'去提星':'去闯关'];
   case 'previous':return ['先开设'+shops[j-1],'相邻摊位开张后才能继续。','去看看'];
-  case 'open':return ['开设'+shopName,'用 '+cost+' 颗星开店，解锁'+cake+'。','去开店'];
+  case 'open':return ['开设'+shopName,cost+' 星开店，开始卖'+cake,'去开店'];
   case 'select':return ['换回'+cake,who+'在等这份甜点。其他库存会保留。','换招牌'];
-  case 'bake':return ['做一份'+cake,who+'来下单啦，食材已备好。','去烘焙'];
-  case 'sell':return ['把甜点交给'+who,cake+'已装盒，交单收 '+price+' 金币','去交单'];
-  case 'close':return ['已交单，收银打烊','结算后可领「'+giftName(j)+'」。','去结算'];
+  case 'bake':return ['做一份'+cake,who+'在等，点下方「烘焙 1 份」','去烘焙'];
+  case 'sell':return ['把'+cake+'交给'+who,'已装盒，交单收入 '+price+' 金','去交单'];
+  case 'close':return ['第一单已送达','收银打烊后领「'+giftName(j)+'」','去结算'];
   case 'gift':return [shopName+'开张礼',giftName(j)+' · 三消时免费用','领取'];
   case 'full':return ['今天已满客','先打烊，明天再招待'+who+'。','去打烊'];
   case 'stock':return ['补齐烘焙食材','缺'+missing+'。通关补齐全部食材。','去闯关'];
@@ -26,7 +26,7 @@ function questText(q){
 }
 function currentTarget(q){
  const a=q.action;
- if(['stock','star'].includes(a))return q.level===progress.unlocked?$('start'):$('routeGo');
+ if(['stock','star'].includes(a))return $('routeGo');
  if(['close','trialClose','full','gift'].includes(a))return $('routeGo');
  const j=a==='previous'?q.j-1:q.j;
  if(!deskOpen||shop!==j)return document.querySelector('#frontages [data-do="house-'+j+'"]');
@@ -40,15 +40,19 @@ function renderQuest(){
  bar.hidden=q.done||progress.guide.quiet;
  $('townContent').classList.toggle('onTrail',!bar.hidden);
  if(bar.hidden){bar.replaceChildren();delete bar.dataset.step;return}
- const {j,n,action:a}=q,[title,line,label]=questText(q),isTill=['close','full','trialClose'].includes(a);
+ const {j,i,n,action:a}=q,[title,line,label]=questText(q),isTill=['close','full','trialClose'].includes(a);
  const target=currentTarget(q),here=!!target&&$('counterDesk').contains(target);
  const key=j+'-'+a;
  const tag=a==='gift'?'委托完成':chapterNames[j]+' · '+n+'/5';
  bar.dataset.step=key;
  bar.innerHTML='<button class="logPage" data-do="journal" aria-label="查看开店手记和后续奖励">'+
   (a==='gift'?giftArt(j):dessertArt(q.i,41))+'<span><small>'+tag+'  ›</small><b>'+title+'</b><em>'+line+'</em></span></button>'+
-  '<button id="routeGo" data-do="'+(isTill?'finish':here?'journal':'route')+'" class="'+(here||target===$('start')?'subtle':'')+'">'+(here?'步骤':label)+'</button>';
+  '<button id="routeGo" data-do="'+(isTill?'finish':here?'journal':'route')+'" class="'+(here?'subtle':'')+'">'+(here?'步骤':label)+'</button>';
  const next=currentTarget(q);
+ if(here){
+  $('routeGo').hidden=true;
+  if(a==='bake')bar.querySelector('em').textContent=stories[i].name+'在等，食材已经备齐';
+ }
  next?.classList.add('nextAction');
  if(old&&old!==key&&!lowMotion.matches)bar.animate([{translate:'0 -6px',opacity:.6},{translate:'0 0',opacity:1}],{duration:240});
 }
@@ -114,7 +118,7 @@ function journalTasks(){
 function toggleGuide(){
  progress.guide.quiet=!progress.guide.quiet;
  save();drawTown(true);if(!tab)recenter(deskOpen);
- toast(progress.guide.quiet?'已收起，可从「经营 → 任务」恢复':'已恢复小镇引导')
+ toast(progress.guide.quiet?'已收起，可从「管理 → 任务」恢复':'已恢复小镇引导')
 }
 $('details').addEventListener('click',e=>{
  const id=e.target.closest('[data-guide]')?.dataset.guide;
@@ -139,9 +143,9 @@ function guideVictory(){
  const extra=button('continue','继续闯关','chip');
  details.insertAdjacentHTML('beforeend',extra);
  details.lastElementChild.onclick=regular;
- primary.textContent='回镇开店';
+ primary.textContent='去开'+shops[q.j];
  primary.dataset.do='town';
  primary.onclick=()=>{$('modal').hidden=true;changeShop(q.j)};
- $('modalText').textContent='现在可以用 '+q.cost+' 颗星开设'+shops[q.j]+'！\n'+$('modalText').textContent.split('\n').slice(1,2).join('');
+ $('modalText').textContent='用 '+q.cost+' 星开设'+shops[q.j]+'，接第一单。\n'+$('modalText').textContent.split('\n').slice(1,2).join('');
  return true
 }

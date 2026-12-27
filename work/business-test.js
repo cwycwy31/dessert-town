@@ -47,7 +47,7 @@ console.log('Business rules, guest limits, stock, receipts, garden and compatibi
   p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(5000);
   const tap=s=>p.tap(s),act=s=>tap('[data-do="'+s+'"]'),biz=s=>tap('[data-biz="'+s+'"]');
   await p.goto(pathToFileURL(path.resolve(process.argv[2]||'work/play/index.html')).href);
-  await p.waitForFunction(()=>$('greenway').width===2200);
+  await tap('#townDoor');await p.waitForFunction(()=>$('greenway').width===2200);
   const z=await p.evaluate(()=>parkMap.z);
   await tap('#zoomIn');assert(await p.evaluate(a=>parkMap.z>a,z));
   await tap('#locatePark');await p.waitForTimeout(380);
@@ -63,7 +63,7 @@ console.log('Business rules, guest limits, stock, receipts, garden and compatibi
   await tap('#locatePark');
   await act('house-0');await act('trial');await act('batch');await biz('make-2');await act('quick-0');
   assert.equal(await p.evaluate(()=>progress.coins),12);
-  await act('finish');await biz('close-1');await p.reload();
+  await act('finish');await biz('close-1');await p.reload();await tap('#townDoor');
   assert(await p.evaluate(()=>progress.market.day===2&&progress.coins===24&&progress.sold[0]===2));
   await tap('#riverTrip');
   assert.equal(await p.locator('.orchard.ripe [data-frame="15"]').count(),4);
@@ -72,7 +72,7 @@ console.log('Business rules, guest limits, stock, receipts, garden and compatibi
   await p.evaluate(()=>{for(let i=1;i<=7;i++)P.win(progress,{id:i,score:2400,specials:3,maxChain:3},3,dateKey());visit()});
   await act('house-0');await act('upgrade');await act('rates');await biz('rate-0');await act('menu');await biz('choose-10');
   await act('expand');await biz('seats');await act('batch');await biz('make-4');
-  await act('fold');await act('finish');await biz('close-2');await p.reload();
+  await act('fold');await act('finish');await biz('close-2');await p.reload();await tap('#townDoor');
   assert(await p.evaluate(()=>progress.market.day===3&&progress.market.seats[0]===1&&progress.market.rates[0]===0&&progress.market.menu[0]===10&&progress.sold[10]===4));
   await tap('#village');await act('tab-2');assert(await p.evaluate(()=>!parkMap&&!$('parkSurface')));
   assert.deepEqual(errors,[]);console.log('Touch, camera, direct sales, rates, multi-bake, harvest & reload PASS');

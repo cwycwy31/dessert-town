@@ -13,7 +13,7 @@ const loader=`<style>
 #gameBoot i{width:48px;height:4px;background:#d7473e;border-radius:3px;animation:popBerry 1s ease-in-out infinite}
 #gameBoot a{color:#fff;background:#c04a18;padding:10px 30px;border-radius:36px;text-decoration:none}
 @keyframes popBerry{to{transform:translateY(-9px) rotate(9deg)}}@media(prefers-reduced-motion:reduce){#gameBoot i{animation:none}}
-</style></head><body><div id="gameBoot" role="status"><strong>甜点小镇</strong><i></i><p id="bootLine">正在打开小镇…</p><a id="bootRetry" hidden href="./?play=6">重新加载</a><noscript>请用支持 JavaScript 的浏览器打开</noscript></div>
+</style></head><body><div id="gameBoot" role="status"><strong>甜点小镇</strong><i></i><p id="bootLine">正在准备甜点…</p><a id="bootRetry" hidden href="./?play=6">重新加载</a><noscript>请用支持 JavaScript 的浏览器打开</noscript></div>
 <script>
 (function(){
  var box=document.getElementById("gameBoot"),tip=document.getElementById("bootLine"),retry=document.getElementById("bootRetry");
@@ -50,7 +50,7 @@ async function build(){
  .replace('const w=innerWidth,h=innerHeight,k=',"const w=innerWidth||document.documentElement.clientWidth||390,h=innerHeight||document.documentElement.clientHeight||694,k=")
  .replace(/audio\?\?=new/g,'if(!audio)audio=new')
  .replace(/progress\.(music|vibrate|reduce)\?\?=(true|false)/g,'if(progress.$1==null)progress.$1=$2')
- .replace("initSettings();buildBoardDom();visit();audioButton();","initSettings();buildBoardDom();visit();audioButton();window.townReady();");
+ .replace("initSettings();buildBoardDom();show('home');audioButton();","initSettings();buildBoardDom();show('home');audioButton();window.townReady();");
  if(!html.includes('window.townReady();')||!html.includes('terrace-v6.mp3')||html.includes('data:audio')||html.includes('??='))throw Error('build mismatch');
  fs.writeFileSync(path.join(out,'index.html'),html);
  console.log('HTML',Buffer.byteLength(html),'gzip',zlib.gzipSync(html).length);

@@ -41,7 +41,7 @@ const check=async(label)=>{
   console.log(label,details.w+'x'+details.h,details.largest.toFixed(4),'px',details.time,details.score,details.collected);
   assert.deepEqual(details.err,[]);assert.deepEqual(errors,[]);return details;
 };
-await tap('#how');await tap('#modalNext');await tap('#start');
+await tap('#village');await tap('#how');await tap('#modalNext');await tap('#start');
 for(const [width,height] of [[320,568],[375,667],[390,844],[430,932],[768,1024],[1366,768],[1920,1080],[844,390],[390,694]]){
  await p.setViewportSize({width,height});await p.waitForFunction(()=>Math.abs(+document.documentElement.style.getPropertyValue("--scale")-Math.min(innerWidth/390,innerHeight/694))<0.001);await check('viewport');
 }
@@ -69,7 +69,7 @@ for(const [a,b] of [['stripe','stripe'],['bomb','bomb'],['stripe','bomb'],['rain
  await play(27);await play(28);await check(a+'+'+b);
 }
 await p.evaluate(()=>startLevel(5));await tap('#hint');assert(await p.locator('.suggest').count()>=1);
-await tap('#game [data-go=map]');await tap('#map [data-go=home]');await tap('#home .audio');await tap('[data-set=sound]');
+await tap('#game [data-go=map]');await tap('#homePath');await tap('#map [data-go=home]');await tap('#town .audio');await tap('[data-set=sound]');
 assert.equal(await p.evaluate(()=>progress.sound),false);await p.reload();assert.equal(await p.evaluate(()=>progress.sound),false);
 assert.deepEqual(errors,[]);console.log('PASS',all.length,'boards, max',Math.max(...all.map(x=>x.largest)), 'CSS px');fs.writeFileSync('work/qa/measured.json',JSON.stringify(all,null,2));
 }finally{await browser.close()}

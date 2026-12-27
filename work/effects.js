@@ -6,19 +6,18 @@ function initSettings(){
  progress.music??=true;progress.vibrate??=false;progress.reduce??=false;
  document.body.classList.toggle('gentle',progress.reduce);
  music=$('bgMusic');music.volume=.24;
- document.addEventListener('pointerdown',syncMusic,{passive:true});document.addEventListener('keydown',syncMusic);
+ $('walkMusic').volume=.32;
+ for(const type of ['pointerdown','touchend','click','keydown'])document.addEventListener(type,armSound,{capture:true,passive:true});
  document.addEventListener('visibilitychange',syncMusic);
-}
-function syncMusic(){
- if(!progress.music||document.hidden)music.pause();
- else if(music.paused)music.play().catch(()=>{});
+ window.addEventListener('pagehide',()=>{music.pause();$('walkMusic').pause()});
+ window.addEventListener('pageshow',syncMusic);
 }
 function settings(){
  modal('游戏设置','','完成',null,2,'','<div class="switches">'+Object.entries({music:'背景音乐',sound:'操作音效',vibrate:'触感震动',reduce:'减少动态效果'}).map(([k,t])=>'<button class="switch" data-set="'+k+'" role="switch" aria-checked="'+!!progress[k]+'">'+t+'<i></i></button>').join('')+'</div><small class="note">'+(navigator.vibrate?'震动效果取决于设备的系统设置。':'当前浏览器不支持震动。')+'</small>');
- if(view==='home')backupOptions();
+ if(view==='town')backupOptions();
  document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{
   const k=b.dataset.set;progress[k]=!progress[k];b.setAttribute('aria-checked',progress[k]);save();
-  document.body.classList.toggle('gentle',progress.reduce);syncMusic();if(progress.vibrate&&k==='vibrate')vibe(24);pop();
+  document.body.classList.toggle('gentle',progress.reduce);syncMusic();if(k==='sound'&&progress.sound)counterCue('cup');if(progress.vibrate&&k==='vibrate')vibe(24);pop();
  });
 }
 function vibe(ms){if(progress.vibrate&&!lowMotion.matches)try{navigator.vibrate?.(ms)}catch{}}

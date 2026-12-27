@@ -85,14 +85,14 @@ function tradingReport(){
 function endBusinessDay(day){
  const receipt=M.close(progress,dateKey(),day);
  if(!receipt)return;
- save();deskOpen=false;order=M.menu(progress,shop);drawTown();recenter();pop(5);
+ save();deskOpen=false;order=M.menu(progress,shop);drawTown();recenter();counterCue('coins');
  const income=P.sum(receipt.till);
  receipt.till.forEach((n,j)=>{if(n)shopEffect(j,'+'+n+' 金')});
  toast('打烊啦！接待 '+P.sum(receipt.guests)+' 位，收入 '+income+' 金')
 }
 function prepareBatch(qty){
  if(!M.bake(progress,order,qty)){toast('食材不足，请先补货');return}
- save();drawTown();pop(3);shopEffect(shop,'出炉 × '+qty)
+ save();drawTown();counterCue('oven');shopEffect(shop,'出炉 × '+qty)
 }
 function farmChoices(){
  const p=progress,m=p.market,fruit=m.crop-1;
@@ -102,7 +102,7 @@ function farmChoices(){
  }else if(m.day===m.sown){
   marketDialog(supplies[fruit]+'正在生长','今天打烊后再来采收吧。',offer('town','回到店铺','去营业'),'返回农园',null,15);
  }else if(M.collect(p)){
-  save();drawTown();pop(4);toast('收获了 3 份'+supplies[fruit]+'，已放入背包')
+  save();drawTown();counterCue('leaves');toast('收获了 3 份'+supplies[fruit]+'，已放入背包')
  }
 }
 function businessAction(a,k){
@@ -110,7 +110,7 @@ function businessAction(a,k){
  switch(a){
   case 'quick':{
    const idx=Number(k),paid=M.sale(p,M.menu(p,idx),dateKey());
-   if(paid){save();drawTown();shopEffect(idx,'+'+paid+' 金');pop(4)}
+   if(paid){save();drawTown();shopEffect(idx,'+'+paid+' 金');counterCue('coins')}
    break;
   }
   case 'river':toOrchard();break;
@@ -124,7 +124,7 @@ function businessAction(a,k){
   case 'bake':prepareBatch(1);break;
   case 'serve':{
    const paid=M.sale(p,order,dateKey());
-   if(paid){save();drawTown();pop(4);shopEffect(j,'+'+paid+' 金');readStory(order,true,paid)}
+   if(paid){save();drawTown();counterCue('coins');shopEffect(j,'+'+paid+' 金');readStory(order,true,paid)}
    break;
   }
   case 'menu':menuChoices();break;
@@ -141,7 +141,8 @@ $('details').addEventListener('click',e=>{
  const [a,k]=code.split('-'),n=Number(k),p=progress,j=shop;
  if(a==='rate'&&!M.rate(p,j,n)){toast('已接客，明天可调整定价');return}
  if(a==='seats'&&!M.expand(p,j)){toast('金币不足，交付订单即可赚取');return}
- $('modal').hidden=true;pop();
+ $('modal').hidden=true;
+ if(a==='sow')counterCue('leaves');else if(a==='seats')counterCue('cup');else if(!['make','close'].includes(a))pop();
  if(a==='close')return endBusinessDay(n);
  if(a==='town')return recenter();
  if(a==='river')return toOrchard();

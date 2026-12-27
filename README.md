@@ -2,7 +2,11 @@
 
 [开始试玩](https://cwycwy31.github.io/dessert-town/) · 手机和电脑浏览器均可直接游玩，无需登录。
 
-![选关地图、三消棋盘和甜品店](preview.png)
+![小镇首页、三消棋盘和选关地图](preview.png)
+
+打开游戏直接进入小镇。底部「开始三消」继续当前关卡，「选关」打开街区路线，「经营」收纳店铺、图鉴、背包、挑战、任务和教学。直接开局会返回小镇，选关开局会返回路线。点左上角伙伴换装，点右上角齿轮设置声音或管理存档。
+
+小镇和关卡分别使用两段原创配乐，首次点按后播放，切换场景时另一首暂停。店铺开门、出炉、收款、播种和收获有独立反馈。音乐和操作音效可以分别关闭。
 
 ## 玩法
 
@@ -23,7 +27,7 @@
 
 ## 经营小镇
 
-从首页进入「我的小镇」。单指拖动，双指捏合或滚轮缩放，点右下角定位键回到全镇视角。点店铺看经营面板，点空地收起。
+单指拖动，双指捏合或滚轮缩放，点右下角定位键回到全镇视角。点店铺看经营面板，点空地收起。
 
 1. 没有星星时可以先用草莓餐车免费试卖一天。通关取得第一颗星，就能把木屋改成永久营业的甜品店。
 2. 每家店选一个招牌。当天的热卖品每份多赚 2 金。第一单售出前，可以在亲民、标准、精品三档中调价，每天基础客流分别为 3、2、1 位。每添一张露天桌多接待一位。
@@ -54,7 +58,10 @@ npm run test:web
 | `work/connect.js`、`work/effects.js`、`work/impact.js` | 交互、动画和音效 |
 | `work/pantry.js`、`work/backup.js` | 进度、奖励、存档导入导出 |
 | `work/business.js`、`work/management.js` | 店铺经营、农园、定价、账本 |
-| `work/district.js`、`work/district.css`、`work/market.webp` | 2.5D 地图、店铺图集、镜头和顾客 |
+| `work/landscape.js`、`work/village-art.js` | 画布地形和手工绘制的矢量建筑 |
+| `work/district.js`、`work/district.css` | 小镇镜头、地图交互、店铺和顾客 |
+| `work/soundscape.js`、`work/terrace.mp3`、`work/counter.wav` | 小镇配乐、经营音效与场景切换 |
+| `work/arrival-test.js` | 首页、返回路径、自动播放限制与静音设置回归测试 |
 | `work/build.js`、`work/web-build.js` | 离线打包与网页资源优化 |
 
 GitHub Pages 从 `main` 分支的 `/docs` 目录发布。修改源码后运行构建与测试，将更新后的 `docs/` 随源码一起提交。

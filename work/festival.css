@@ -7,8 +7,6 @@
 .home-path .chip{height:38px;padding:0 17px 2px;font-size:14px}
 .home-path .rush{background:linear-gradient(#b0c953,#77982f);color:#fff;border-color:#668223;text-shadow:0 1px #51690c;box-shadow:inset 0 -3px #617b1c,inset 0 2px #d8e777,0 3px 4px #6b3c183b}
 .rush svg{width:19px;height:19px;margin-right:4px}
-#demo{position:absolute;width:140px;height:95px;right:5%;top:44.7%;border-radius:25px;border:3px solid #d88b47;box-shadow:inset 0 -4px #f9ce8c,0 5px 8px #71381245;background:linear-gradient(#fff4d8,#fffef3);font-size:13px}
-#demo:after{content:'';position:absolute;bottom:-8px;left:19px;width:15px;height:15px;transform:skew(-24deg) rotate(33deg);border-right:3px solid #d88b47;border-bottom:3px solid #d88b47;background:#ffefcc;border-bottom-right-radius:6px}
 #demo span{position:absolute;left:9px;top:8px;font-size:12px;color:#a45328}
 #sample{position:absolute;top:34px;left:7px;width:120px;height:51px}
 #sample img{position:absolute;width:27px;height:27px;top:20px;left:0;filter:drop-shadow(0 2px 1px #a9643644);animation:demoChime 4s ease-in-out infinite}

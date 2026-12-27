@@ -4,16 +4,16 @@ const out=path.resolve('docs');
 fs.mkdirSync(out,{recursive:true});
 const raw=fs.readFileSync('work/play/index.html','utf8');
 const sprites=require('./sprites.json');
-const large={market:'market',atlas:'map',roads:'roads',patisserie:'patisserie',village:'village'};
+const large={atlas:'map',roads:'roads',patisserie:'patisserie',village:'village'};
 const sizes={berry:128,mint:128,lemon:128,blueberry:128,candy:128,cookie:128,street:360,home:800,order:560,top:680,side:48,bar:460,tool0:110,tool1:110,tool2:110,tool3:110,cake1:180,cake2:180,cake3:180};
 const loader=`<style>
-#gameBoot{position:fixed;inset:0;z-index:2147483646;background:radial-gradient(ellipse at 50% 42%,#fff9df,#ffe3b2 60%,#ffc789);display:flex;flex-direction:column;justify-content:center;align-items:center;color:#80391e;font:600 15px system-ui;text-align:center}
+#gameBoot{position:fixed;inset:0;z-index:2147483646;background:radial-gradient(ellipse at 50% 42%,#fff9df,#f8edd8 60%,#dfe9d0);display:flex;flex-direction:column;justify-content:center;align-items:center;color:#80391e;font:600 15px system-ui;text-align:center}
 #gameBoot strong{font:900 38px system-ui;color:#ae392a;text-shadow:0 3px #fff8da}
 #gameBoot p{margin:14px 0;line-height:1.55;padding:0 22px}
 #gameBoot i{font-style:normal;font-size:58px;animation:popBerry .64s ease-in-out alternate infinite}
 #gameBoot a{color:#fff;background:#c04a18;padding:10px 30px;border-radius:36px;text-decoration:none}
 @keyframes popBerry{to{transform:translateY(-9px) rotate(9deg)}}@media(prefers-reduced-motion:reduce){#gameBoot i{animation:none}}
-</style></head><body><div id="gameBoot" role="status"><i>🍓</i><strong>甜点小镇</strong><p id="bootLine">正在准备甜点…</p><a id="bootRetry" hidden href="./?play=6">重新加载</a><noscript>请用支持 JavaScript 的浏览器打开</noscript></div>
+</style></head><body><div id="gameBoot" role="status"><i>🍓</i><strong>甜点小镇</strong><p id="bootLine">正在打开小镇…</p><a id="bootRetry" hidden href="./?play=6">重新加载</a><noscript>请用支持 JavaScript 的浏览器打开</noscript></div>
 <script>
 (function(){
  var box=document.getElementById("gameBoot"),tip=document.getElementById("bootLine"),retry=document.getElementById("bootRetry");
@@ -43,15 +43,15 @@ async function build(){
   urls.set('data:image/webp;base64,'+buf.toString('base64'),name);
  }
  fs.copyFileSync('work/cafe.wav',path.join(out,'cafe-v5.wav'));
- let html=raw.replace(/<audio id="bgMusic" preload="none" loop src="[^"]+"><\/audio>/,'<audio id="bgMusic" preload="none" loop data-file="cafe-v5.wav"></audio>')
+ fs.copyFileSync('work/terrace.mp3',path.join(out,'terrace-v6.mp3'));
+ let html=raw.replace(/data:audio\/mpeg;base64,[A-Za-z0-9+/=]+/,'terrace-v6.mp3').replace(/<audio id="bgMusic" preload="none" loop src="[^"]+"><\/audio>/,'<audio id="bgMusic" preload="none" loop data-file="cafe-v5.wav"></audio>')
  .replace(/data:image\/[a-z]+;base64,[A-Za-z0-9+/=]+/g,s=>{if(!urls.has(s))throw Error('asset missing');return urls.get(s)})
  .replace(/<\/head>\s*<body>/,'').replace('<style>:root{',()=>loader+'<style>:root{')
- .replace('else if(music.paused)music.play().catch(()=>{});',"else if(music.paused){if(!music.hasAttribute('src'))music.src=music.dataset.file;const start=music.play();if(start)start.catch(()=>{});}")
  .replace('const w=innerWidth,h=innerHeight,k=',"const w=innerWidth||document.documentElement.clientWidth||390,h=innerHeight||document.documentElement.clientHeight||694,k=")
  .replace(/audio\?\?=new/g,'if(!audio)audio=new')
  .replace(/progress\.(music|vibrate|reduce)\?\?=(true|false)/g,'if(progress.$1==null)progress.$1=$2')
- .replace("initSettings();buildBoardDom();show('home');audioButton();","initSettings();buildBoardDom();show('home');audioButton();window.townReady();");
- if(!html.includes('window.townReady();')||!html.includes('music.src=music.dataset.file')||html.includes('data:audio')||html.includes('??='))throw Error('build mismatch');
+ .replace("initSettings();buildBoardDom();visit();audioButton();","initSettings();buildBoardDom();visit();audioButton();window.townReady();");
+ if(!html.includes('window.townReady();')||!html.includes('terrace-v6.mp3')||html.includes('data:audio')||html.includes('??='))throw Error('build mismatch');
  fs.writeFileSync(path.join(out,'index.html'),html);
  console.log('HTML',Buffer.byteLength(html),'gzip',zlib.gzipSync(html).length);
 }

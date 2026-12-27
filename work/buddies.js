@@ -6,7 +6,7 @@ function buddyArt(k,sz,look=progress.aprons[k],mood='calm'){
  '<i class="face"><i class="blush"></i><i class="blush right"></i><i class="eye"></i><i class="eye right"></i><i class="smile"></i></i><i class="hat"></i><i class="bowTie"></i></span>';
 }
 function homeFriend(){
- $('wardrobe').innerHTML=buddyArt(progress.buddy,92)+'<b>伙伴衣橱</b>';
+ $('wardrobe').innerHTML=buddyArt(progress.buddy,38);
 }
 function panelBuddy(mood){
  $('modalIcon').style.setProperty('--icon','none');
@@ -26,7 +26,7 @@ function wardrobe(k=progress.buddy,look=progress.aprons[k]){
  modal('伙伴衣橱',earned[k]?friends[k].hello:friendNames[k]+'还在旅途上。',can?'一起出发':'先去收集',()=>{
   if(!can)return visit(1);
   if(P.dress(progress,k,look)){save();homeFriend();toast(friends[k].poke);pop(4)}
- },1,'','<div class="buddyRow">'+list+'</div><div class="buddyRow">'+fabrics+'</div><button class="chip" id="leaveCloset">返回首页</button>');
+ },1,'','<div class="buddyRow">'+list+'</div><div class="buddyRow">'+fabrics+'</div><button class="chip" id="leaveCloset">回到小镇</button>');
  $('modalIcon').style.setProperty('--icon','none');$('modalIcon').innerHTML=buddyArt(k,100,look,'win');
  for(const el of document.querySelectorAll('[data-pet]'))el.onclick=()=>wardrobe(+el.dataset.pet);
  for(const el of document.querySelectorAll('[data-fabric]'))el.onclick=()=>wardrobe(k,+el.dataset.fabric);
@@ -34,8 +34,3 @@ function wardrobe(k=progress.buddy,look=progress.aprons[k]){
 }
 safeBind('wardrobe',()=>wardrobe());
 safeBind('helper',()=>{if(ready()){cheer();say(friends[progress.buddy].poke);pop()}});
-safeBind('greet',()=>{
- pop(1);toast(friends[progress.buddy].hello);
- const tray=document.querySelector('.tray-dessert');
- if(!lowMotion.matches)tray.animate([{scale:1},{scale:1.22,translate:'0 -9px'},{scale:1}],{duration:430});
-});

@@ -40,32 +40,29 @@ function audioButton(){
   b.innerHTML='<span class="gear">⚙</span>';b.setAttribute('aria-label','游戏设置');b.onclick=settings;
  }
 }
-function renderHome(){
- homeFriend();
- $('starCount').textContent=scoreStars()+' / '+total*3;
- $('start').textContent=scoreStars()===0?'开始烘焙':'继续 · 第 '+progress.unlocked+' 关';
- $('sample').innerHTML=['berry','berry','candy','berry','berry'].map(image).join('')+'<i>✦</i>';
-}
 function renderMap(){drawIsland()}
 function show(id){
+ if(id==='home')return visit();
+ $('shopMenu').hidden=true;
  if(id!=='town'||tab!==0)leaveDistrict();
  resetImpact();clearInterval(countdownHandle);clearHints();dust.length=0;
  if(dustFrame){cancelAnimationFrame(dustFrame);dustFrame=0;ctx.clearRect(0,0,408,408)}
  $('sparks').replaceChildren();$('fx').replaceChildren();
- view=id;drag=null;$('modal').hidden=true;$('toast').hidden=true;
+ view=id;syncMusic();drag=null;$('modal').hidden=true;$('toast').hidden=true;
  document.querySelectorAll('.screen').forEach(el=>el.classList.toggle('on',el.id===id));
  if(id!=='game')state=null;
  $('skipEncore').hidden=true;$('skipEncore').onclick=null;
  if(id==='map')renderMap();
- if(id==='home')renderHome();
+
  if(id==='town')drawTown();
 }
 function modal(title,body,label,action,art=1,extras='',details=''){
  if(state&&!state.finished){stopTimer();clearHints();drag=null}
+ $('shopMenu').hidden=true;
  $('modalIcon').innerHTML='';$('modalIcon').style.setProperty('--icon','var(--cake'+art+')');$('modalTitle').textContent=title;$('modalText').textContent=body;
  $('details').innerHTML=details;$('modalNext').textContent=label;
  $('modalNext').onclick=()=>{$('modal').hidden=true;action?.();if(ready()){startTimer();idle()}};
- $('extra').hidden=!extras;$('restart').hidden=extras==='map';$('modalMap').textContent=state?.id<0?'返回挑战':state?.id===0?'返回首页':'返回关卡';
+ $('extra').hidden=!extras;$('restart').hidden=extras==='map';$('modalMap').textContent=returnLabel();
  $('modal').hidden=false;$('modalNext').focus({preventScroll:true});audioButton();
 }
 const howto='<div class="manual"><p><i class="ex stripe">↔</i><span><b>四个连成一线</b> · 清一行或一列</span></p><p><i class="ex bomb">✹</i><span><b>T 形或 L 形</b> · 引爆周围 5×5</span></p><p><i class="ex rainbow"></i><span><b>五个连成一线</b> · 消除交换的颜色</span></p><p><i class="jamicon"></i><span><b>果酱</b> · 在粉色格消除，深色要两次</span></p><p>'+svg('flame')+'<span><b>热力</b> · 每消一颗加一点，攒够换道具</span></p></div>';
@@ -80,12 +77,12 @@ function pause(){
  modal('休息一下',state.id===-2?'无限烘焙 · 已完成 '+state.orders+' 单':state.id?(state.id>0?'第 '+state.id+' 关 · ':'')+state.level.name+'　剩 '+state.moves+' 步':'今日冲刺 · 已完成 '+state.orders+' 单','继续游戏',null,2,'all','<div class="records">最高连锁 × '+state.maxChain+'　 制作 '+state.specials+' 颗特殊糖</div><button class="audio chip" aria-label="游戏设置"></button>');
  if(state.id===-2){$('details').insertAdjacentHTML('beforeend','<button class="chip" id="bank">结算本局</button>');$('bank').onclick=closeEndless}
 }
-safeBind('orders',openMap);safeBind('homePath',openMap);
+safeBind('homePath',openMap);
 function openMap(){chapter=Math.floor((progress.unlocked-1)/10);show('map')}
 safeBind('how',help);safeBind('guide',help);safeBind('recipe',help);
 safeBind('prev',()=>{chapter--;renderMap()});safeBind('next',()=>{chapter++;renderMap()});
 function demoMove(){
- if(view!=='home')return;
+ if(view!=='town')return;
  startLevel(1);
  const s=state;s.locked=true;say('草莓向下一格，看看会发生什么');
  setTimeout(()=>{if(state===s){s.locked=false;exchange(20,28)}},520);
@@ -96,8 +93,14 @@ $('demo').onpointerdown=e=>{demoY=e.clientY;$('demo').setPointerCapture(e.pointe
 $('demo').onpointerup=e=>{if(demoY!==null&&Math.abs(demoY-e.clientY)>12)demoMove();demoY=null};
 safeBind('start',()=>startLevel(progress.unlocked));
 document.querySelectorAll('.rush').forEach(b=>b.onclick=dailyInfo);
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>b.dataset.go==='map'&&state?.id<0?visit(3):show(b.dataset.go));
-safeBind('modalMap',()=>state?.id<0?visit(3):show(state?.id===0?'home':'map'));
+function returnLabel(){return state?.id<0?'返回挑战':state?.viaMap?'返回关卡':'回到小镇'}
+function returnFromLevel(){
+ if(state?.id<0)return visit(3);
+ if(state?.viaMap)return show('map');
+ visit()
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>b.dataset.go==='map'?returnFromLevel():visit());
+safeBind('modalMap',returnFromLevel);
 safeBind('restart',()=>startLevel(state.id));safeBind('pause',pause);
 safeBind('oven',()=>{
  if(!ready())return;
@@ -124,13 +127,14 @@ document.addEventListener('visibilitychange',()=>{
  else if(state.hiddenPause){state.hiddenPause=false;if(ready())pause();else if(state.locked)state.pauseAfter=true}
 });
 function startLevel(id){
+ const viaMap=id>0&&(view==='map'||view==='game'&&!!state?.viaMap);
  show('game');pop();$('helper').innerHTML=buddyArt(progress.buddy,85);
  const seed=id&&id!==-3?(Date.now()+id)>>>0:dateKey();
- state={...C.init(id,seed),selected:null,locked:false,finished:false,tool:null,remaining:60000,deadline:0,ticking:false};
+ state={...C.init(id,seed),viaMap,selected:null,locked:false,finished:false,tool:null,remaining:60000,deadline:0,ticking:false};
  if(id>0)chapter=Math.floor((id-1)/10);
  $('game').dataset.chapter=id>0?chapter:0;
  $('game').style.setProperty('--roadPos',Math.max(0,(chapter-1)*25)+'%');
- $('game').querySelector('[data-go]').setAttribute('aria-label',id<0?'返回挑战':'返回关卡');
+ $('game').querySelector('[data-go]').setAttribute('aria-label',returnLabel());
  $('unit').textContent=id===-2?'已完成':id?'剩余步数':'倒计时';$('more').textContent=id===-2?'换订单':id?'加三步':'加五秒';
  $('paintText').textContent=paintTarget()?'变目标':'造条纹';
  $('levelTitle').innerHTML=(id===-3?'<small>今日限定</small>':id>0?'<small>第 '+id+' 关</small>':'')+state.level.name;

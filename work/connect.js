@@ -242,4 +242,4 @@ function applyTool(id,i){
  resolve(s,C.wave(s.board,-1,-1,{tool:id,i},s));
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ready()){if(state.tool||state.selected!=null){resetPick();say('已取消选择')}else pause()}});
-initSettings();buildBoardDom();show('home');audioButton();
+initSettings();buildBoardDom();visit();audioButton();

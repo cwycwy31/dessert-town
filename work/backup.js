@@ -14,11 +14,11 @@ function backupOptions(){
    if(f.size>1000000)throw Error();
    const obj=JSON.parse(await f.text()),data=obj.data;
    if(obj.game!=='dessert-town'||![3,4].includes(data?.version)||!Number.isInteger(data.unlocked)||!data.stars||!Array.isArray(data.built))throw Error();
-   if(view!=='home'||!input.isConnected||$('modal').hidden)return;
+   if(view!=='town'||!input.isConnected||$('modal').hidden)return;
    const restored=P.migrate(data);
    modal('恢复这份存档？','存档进度 · 第 '+restored.unlocked+' 关　金币 '+restored.coins+'\n确认后会替换本机当前进度。','确认恢复',()=>{
     try{P.write(localStorage,progressKey,restored)}catch{toast('无法保存，恢复未完成');return}
-    progress=restored;document.body.classList.toggle('gentle',progress.reduce);syncMusic();renderHome();toast('存档已恢复')
+    progress=restored;document.body.classList.toggle('gentle',progress.reduce);syncMusic();shop=0;visit();toast('存档已恢复')
    },2,'','<button id="cancelLoad" class="chip">保留当前进度</button>');
    $('cancelLoad').onclick=settings;
   }catch{toast('未识别这份存档，原进度已保留')}

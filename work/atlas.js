@@ -55,7 +55,7 @@ function previewLevel(id){
  const l=C.LEVELS[id-1],goals=Object.entries(l.goals);
  const detail='<div class="orderTiles">'+goals.map(([k,n])=>'<div>'+icon(k)+'<b>'+names[k]+' × '+n+'</b></div>').join('')+'</div>';
  const tips=[...new Set([...Object.keys(l.goals),...Object.keys(l.extra||{})].map(k=>tileHelp[k]).filter(Boolean))];
- modal('第 '+id+' 关 · '+l.name,l.moves+' 步内完成订单'+(progress.best[id]?'　最佳 '+fmt(progress.best[id])+' 分':''),'开始烘焙',()=>startLevel(id),1+(id-1)%3,'',detail+'<div class="levelTips">'+(tips.join('<br>')||'交换相邻甜点，横竖三连消除')+'</div><button id="closeStage" class="chip">继续看地图</button>');
+ modal('第 '+id+' 关 · '+l.name,l.moves+' 步内完成订单'+(progress.best[id]?'　最佳 '+fmt(progress.best[id])+' 分':''),'开始三消',()=>startLevel(id),1+(id-1)%3,'',detail+'<div class="levelTips">'+(tips.join('<br>')||'交换相邻甜点，横竖三连消除')+'</div><button id="closeStage" class="chip">继续看地图</button>');
  $('closeStage').onclick=()=>$('modal').hidden=true;
 }
 safeBind('locate',openMap);

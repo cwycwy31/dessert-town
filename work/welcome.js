@@ -52,7 +52,7 @@ function refreshGrade(s){
  if(!grade)return;
  const {potential,earned,budget,two,three}=grade;
  const n=earned||potential,word=['','一','二','三'][n]+'星';
- const caption=earned?'已获'+word:n===1?'通关拿一星':budget?budget+' 步内拿'+word:'本步保'+word;
+ const caption=earned?'已获'+word:n===1?'通关拿一星':budget?budget+' 步内拿'+word:'再走降为'+(n===3?'二':'一')+'星';
  const row=$('starRow');
  if(row.dataset.stars!==String(n)){
   row.dataset.stars=n;

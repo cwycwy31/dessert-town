@@ -49,6 +49,10 @@ console.log('PASS grade thresholds across 60 levels, no automatic boosts, no gra
   await tap('#start');await tap('#starGuide');
   assert.equal(await p.locator('.gradeTable div').count(),3);await tap('#modalNext');
   const plus=p.locator('[data-tool=plus]');
+  for(const [moves,caption] of [[7,'1 步内拿三星'],[6,'再走降为二星'],[5,'3 步内拿二星'],[2,'再走降为一星'],[1,'通关拿一星']]){
+   await p.evaluate(m=>{state.moves=m;updateHud()},moves);
+   assert.equal(await p.innerText('#starRule'),caption)
+  }
   await p.evaluate(()=>{state.moves=3;state.heat=50;updateHud()});
   assert.equal(await p.locator('#starRow .on').count(),2);
   await plus.hover();await p.mouse.down();await p.waitForSelector('#toolTip:not([hidden])',{timeout:2000});

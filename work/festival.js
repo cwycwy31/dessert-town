@@ -48,6 +48,7 @@ function renderHome(){
 }
 function renderMap(){drawIsland()}
 function show(id){
+ if(id!=='town'||tab!==0)leaveDistrict();
  resetImpact();clearInterval(countdownHandle);clearHints();dust.length=0;
  if(dustFrame){cancelAnimationFrame(dustFrame);dustFrame=0;ctx.clearRect(0,0,408,408)}
  $('sparks').replaceChildren();$('fx').replaceChildren();

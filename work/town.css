@@ -5,34 +5,15 @@
 #town header .chip{height:39px}
 #budget{color:#943d15}
 #townContent{width:364px;flex:1;min-height:0;display:flex;flex-direction:column}
-#townNav,.tray,.ledger{background:linear-gradient(#fff9e6,#ffe4be);border-radius:26px;border:3px solid #e5a65a;box-shadow:0 3px #a4562a,0 5px 10px #913f2355,inset 0 2px 3px white}
+#townNav,.ledger{background:linear-gradient(#fff9e6,#ffe4be);border-radius:26px;border:3px solid #e5a65a;box-shadow:0 3px #a4562a,0 5px 10px #913f2355,inset 0 2px 3px white}
 #townNav{display:flex;margin:12px auto 14px;width:364px;padding:2px}
 .townTab{flex:1;min-height:59px;font-size:13px;letter-spacing:-.4px}
 .townTab .sculpt{display:block;margin:auto}
 .townTab.active{border-radius:20px;background:linear-gradient(#ffbd51,#ee791c);box-shadow:inset 0 2px 3px #ffeda4;color:white;text-shadow:0 1px #8d3d13}
-.villageMap{flex:1;position:relative}
-.house{position:absolute;display:flex;flex-direction:column;align-items:center;width:95px;translate:-50% -50%}
-.house b{border-radius:18px;padding:3px 10px;background:#ffefd0;color:#813e1b;box-shadow:0 2px 0 #934624,0 3px 8px #7b392d55;font-size:13px;border:1px solid #d88634}
-.house svg{height:13px;width:13px;vertical-align:-1px}
-.house .sculpt{filter:drop-shadow(2px 5px 4px #61220b66)}
-.house.empty .sculpt{filter:sepia(.3) saturate(.38) brightness(.76) drop-shadow(1px 2px 2px #60240588)}
-.house.picked b{color:white;background:#e8582e;border:2px solid white}
-.house.picked .sculpt{animation:bobble 2s ease-in-out infinite}
 @keyframes bobble{50%{translate:0 -4px}}
-.house.picked:before{content:"";position:absolute;inset:6px 0 12px;background:radial-gradient(#fffabb 20%,transparent 73%);border-radius:50%}
-.h0{left:25%;top:76%}.h1{left:74%;top:76%}.h2{left:51%;top:46%}.h3{left:19%;top:21%}.h4{left:82%;top:21%}
-.lights{position:absolute;top:26%;left:7%;font-size:24px;color:#fff389;text-shadow:0 0 3px #ff7423,0 0 7px #ffa011,0 0 10px white;animation:bobble 1s infinite}
-.tray{padding:11px 14px 5px;margin-top:6px}
 #town h2{margin:0;line-height:1.42;font-size:20px}
-.shopline,.orderSpeech{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.shopline{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #town small{color:#99552e;font-size:12px;font-weight:700}
-.orderSpeech{margin:6px 0 4px;font-size:13px;line-height:1.6;background:#ffdfad80;border-radius:16px;padding:3px 8px 3px 4px;justify-content:start;min-height:66px}
-.orderSpeech b{color:#b44b25}
-.host{animation:bobble 2.6s ease-in-out infinite}
-.formula{flex:1;font-size:15px}
-.formula div{display:flex;margin-top:5px;gap:3px}
-.formula img{width:23px;vertical-align:middle}
-.formula span{font-size:13px;font-weight:bold}
 .short{color:#d02520}
 .treat{font-size:14px;padding:2px 13px 4px;min-width:83px;min-height:39px;color:white;white-space:nowrap;border-radius:24px;border:2px solid #e58224;background:linear-gradient(#ffba39,#f57813);text-shadow:0 1px #9f3714;box-shadow:0 2px #b44f10,inset 0 2px 2px #ffe696}
 .link{color:#b85028;font-size:13px;min-height:35px}

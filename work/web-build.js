@@ -4,7 +4,7 @@ const out=path.resolve('docs');
 fs.mkdirSync(out,{recursive:true});
 const raw=fs.readFileSync('work/play/index.html','utf8');
 const sprites=require('./sprites.json');
-const large={atlas:'map',roads:'roads',patisserie:'patisserie',village:'village'};
+const large={market:'market',atlas:'map',roads:'roads',patisserie:'patisserie',village:'village'};
 const sizes={berry:128,mint:128,lemon:128,blueberry:128,candy:128,cookie:128,street:360,home:800,order:560,top:680,side:48,bar:460,tool0:110,tool1:110,tool2:110,tool3:110,cake1:180,cake2:180,cake3:180};
 const loader=`<style>
 #gameBoot{position:fixed;inset:0;z-index:2147483646;background:radial-gradient(ellipse at 50% 42%,#fff9df,#ffe3b2 60%,#ffc789);display:flex;flex-direction:column;justify-content:center;align-items:center;color:#80391e;font:600 15px system-ui;text-align:center}

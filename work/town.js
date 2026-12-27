@@ -6,26 +6,20 @@ const shopTool={row:'清一行',plus:'加三步',paint:'变目标',jar:'消同�
 const pic=(i,size=60)=>'<i class="sculpt" style="--size:'+size+'px;background-position:'+(i%4*100/3)+'% '+(Math.floor(i/4)*100/3)+'%"></i>';
 const button=(action,text,cls='treat')=>'<button class="'+cls+'" data-do="'+action+'">'+text+'</button>';
 let tab=0,shop=0,order=0;
-function visit(k=0){tab=k;show('town')}
+function visit(k=0,open=false){
+ tab=k;deskOpen=k===0&&open;
+ if(!k)order=M.menu(progress,shop);
+ show('town');if(!k)recenter(deskOpen,false)
+}
 safeBind('village',()=>visit());safeBind('visit',()=>visit());safeBind('events',()=>visit(3));safeBind('myRecipes',()=>visit(1));
 safeBind('budget',()=>visit(2));safeBind('townMap',openMap);
 function panelPic(i){$('modalIcon').style.setProperty('--icon','none');$('modalIcon').innerHTML=dessertArt(i,90)}
 function changeShop(i,j){
- shop=i;order=j??availableOrders(i).sort((a,b)=>progress.sweets[b]-progress.sweets[a]||progress.sold[a]-progress.sold[b])[0]??2*i;visit()
-}
-function villageView(){
- const p=progress,n=p.built[shop],i=order,price=P.costs[shop][n],earlier=shop>0&&!p.built[shop-1],available=P.free(p);
- const upgrade=earlier?'先开'+shops[shop-1]:price?(n?'装彩灯':'开店')+' ★'+price:'已装饰';
- const houses=shops.map((title,j)=>{
-  const open=p.built[j],light=open===2;
-  return button('house-'+j,'<span class="model style'+(light?p.decor[j]:0)+'">'+pic(j+10,86)+'</span>'+(light?'<i class="lights">'+['✦ ✦ ✦','❀ ❀ ❀','❄ ❄ ❄'][p.decor[j]]+'</i>':'')+'<b>'+(open?'':svg('lock'))+title+'</b>','house h'+j+(shop===j?' picked':'')+(open?'':' empty'));
- }).join('');
- const heading='<div class="shopline"><div><small>'+['奶油广场','果酱花园','星光工坊','蜂蜜港湾','甜点盛典'][shop]+' · '+(n===2?'交单多赚 4 金':n?'装彩灯解锁新甜点':'尚未开张')+'</small><h2>'+shops[shop]+'</h2></div>'+(price?button('upgrade',upgrade):button('decor','换装饰','chip'))+'</div>';
- const ready=p.sweets[i]>0,need=P.recipes[i].some(j=>!p.stock[j]);
- const talking='<div class="orderSpeech">'+button('talk',buddyArt(progress.buddy,62),'host')+'<div><b>'+stories[i].name+'</b>　'+(n?stories[i].ask:'这里能做'+dishes[shop*2]+'。先用星星把店开起来吧！')+'</div></div>';
- const recipe='<div class="shopline recipe">'+dessertArt(i,68)+'<div class="formula"><b>'+dishes[i]+'</b><div>'+P.recipes[i].map(j=>'<span title="'+supplies[j]+'" class="'+(!p.stock[j]?'short':'')+'">'+image(C.TYPES[j])+(p.stock[j]>99?'99+':p.stock[j])+'</span>').join('')+'</div></div>'+button(!n?'play':ready?'serve':need?'stock':'bake',!n?'赚星星':ready?'交单 +'+P.price(p,i):need?'补食材':'烘焙')+'</div>';
- const switcher=availableOrders(shop).length>1?button('other','换一位顾客  ›','link'):button('book','查看全部配方  ›','link');
- return '<div class="villageMap">'+houses+'</div><div class="tray">'+heading+talking+recipe+'<div class="shopline"><small>每种食材消耗 1 份</small>'+switcher+'</div></div>';
+ shop=i;
+ if(j!=null&&M.select(progress,i,j))save();
+ order=M.menu(progress,i);deskOpen=true;
+ if(view==='town'&&tab===0&&parkMap){drawTown();recenter(true)}
+ else visit(0,true)
 }
 function bookView(){return shelves()}
 function storeView(){
@@ -33,16 +27,19 @@ function storeView(){
 }
 function drawTown(keep=false){
  const el=$('townContent'),y=keep?el.scrollTop:0;
- $('budget').innerHTML=svg('star')+' 可用 '+P.free(progress)+'　金币 '+progress.coins;
+ $('town').classList.toggle('inPark',tab===0);
+ $('budget').innerHTML=svg('star')+' '+P.free(progress)+'<i class="coinMark" aria-hidden="true"></i>'+fmt(progress.coins);
+ $('budget').setAttribute('aria-label','可用 '+P.free(progress)+' 星，'+progress.coins+' 金币。打开食材背包');
  $('townNav').innerHTML=counter.map((x,i)=>button('tab-'+i,pic([10,5,7,4,9][i],37)+x,'townTab'+(i===tab?' active':''))).join('');
- el.className=tab?'ledger':'';
- el.innerHTML=tab===0?villageView():tab===1?bookView():tab===2?storeView():tab===3?challengeView():taskView();el.scrollTop=y;
+ if(!tab){el.className='park';refreshDistrict(el);return}
+ el.className='ledger';
+ el.innerHTML=tab===1?bookView():tab===2?storeView():tab===3?challengeView():taskView();el.scrollTop=y;
 }
-function readStory(i,justServed=false){
+function readStory(i,justServed=false,paid=0){
  const p=progress,j=P.shopOf(i);
  const text=p.sold[i]?stories[i].story:stories[i].ask;
  const can=P.unlocked(p,i),goPlay=p.built[j]>=P.tier(i)&&!can,label=can?'去接单':goPlay?'去闯关':'前往'+shops[j];
- modal(dishes[i],(justServed?'收到 '+P.price(p,i)+' 金币 · ':'')+stories[i].name+'\n'+(justServed?stories[i].thanks+'\n':'')+text,justServed?'继续营业':label,justServed?null:goPlay?openMap:()=>changeShop(j,can?i:undefined),1,'','<div class="records">'+P.recipes[i].map(k=>supplies[k]).join(' + ')+(can?'':'<br>'+lockHint(i))+'<br>制作 '+p.book[i]+' 份　售出 '+p.sold[i]+' 份</div>'+(justServed?'':button('book','返回图鉴','chip')));
+ modal(dishes[i],(justServed?'收到 '+paid+' 金币 · ':'')+stories[i].name+'\n'+(justServed?stories[i].thanks+'\n':'')+text,justServed?'继续营业':label,justServed?null:goPlay?openMap:()=>changeShop(j,can?i:undefined),1,'','<div class="records">'+P.recipes[i].map(k=>supplies[k]).join(' + ')+(can?'':'<br>'+lockHint(i))+'<br>制作 '+p.book[i]+' 份　售出 '+p.sold[i]+' 份</div>'+(justServed?'':button('book','返回图鉴','chip')));
  panelPic(i)
 }
 $('town').addEventListener('click',e=>{
@@ -50,9 +47,7 @@ $('town').addEventListener('click',e=>{
  const [a,k]=code.split('-'),v=Number(k),p=progress,i=order;
  pop();if(a==='tab')return visit(v);
  if(a==='house')return changeShop(v);
- if(a==='other'){
-  const seq=availableOrders(shop);return changeShop(shop,seq[(seq.indexOf(i)+1)%seq.length]);
- }
+ if(businessAction(a,k))return;
  if(a==='shelf'){shelf=v;return drawTown()}
  if(a==='decor')return chooseDecor(shop);
  if(a==='book'){shelf=shop;return visit(1)}
@@ -66,15 +61,10 @@ $('town').addEventListener('click',e=>{
   if(shop&&!p.built[shop-1])return changeShop(shop-1);
   const left=P.costs[shop][p.built[shop]]-P.free(p);
   if(!P.upgrade(p,shop)){toast('还需 '+left+' 颗星，去闯关或提升星级');return}
-  order=shop*2+p.built[shop]-1;save();drawTown();celebrate();pop(4);toast('解锁了'+dishes[order]);return;
+  order=shop*2+p.built[shop]-1;M.select(p,shop,order);deskOpen=true;save();drawTown();recenter(true);shopEffect(shop,'开业啦');celebrate();pop(4);toast('解锁了'+dishes[order]);return;
  }
- if(a==='bake'&&P.bake(p,i)){
-  save();drawTown();pop(1);const made=p.book.filter(Boolean).length;
-  toast(p.book[i]===1&&[3,12].includes(made)?'衣橱解锁 · '+(made===3?'莓果蝴蝶结':'星光小礼服'):friends[p.buddy].bake);return
- }
- if(a==='serve'&&P.serve(p,i,dateKey())){save();drawTown();readStory(i,true);pop(4);celebrate();return}
  if(a==='buy'){
-  if(!P.buy(p,k)){toast('金币不够，完成订单或闯关赚金币');return}
+  if(!M.buy(p,k)){toast('金币不够，完成订单或闯关赚金币');return}
   save();drawTown(true);toast('已放入背包');return;
  }
  playEvent(a,k);
@@ -90,5 +80,5 @@ function victoryLink(newDish){
  }
 
  const b=button('town',progress.built[0]?'回小镇交单':'用星星开店','chip');$('details').insertAdjacentHTML('beforeend',b);
- $('details').lastElementChild.onclick=()=>visit();
+ $('details').lastElementChild.onclick=()=>{if(!progress.built[0])shop=0;visit(0,true)};
 }

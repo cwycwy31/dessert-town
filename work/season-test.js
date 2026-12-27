@@ -57,7 +57,7 @@ try{
  await page.waitForTimeout(900);assert(await page.evaluate(()=>ready()&&state.id===3));
  await page.evaluate(data=>{progress=data;save();show('home')},p);
  await tap('#wardrobe');await tap('[data-pet="1"]');await tap('[data-fabric="1"]');await snap('closet2');await tap('#modalNext');
- await tap('#village');await tap('[data-do=decor]');await tap('[data-style="1"]');await snap('styles');await tap('#modalNext');await page.reload();
+ await tap('#village');await tap('[data-do=house-0]');await tap('[data-do=decor]');await tap('[data-style="1"]');await snap('styles');await tap('#modalNext');await page.reload();
  assert(await page.evaluate(()=>progress.buddy===1&&progress.aprons[1]===1&&progress.decor[0]===1));
  await tap('#village');await tap('[data-do=tab-1]');await tap('[data-do=shelf-4]');await tap('[data-do=dish-59]');await tap('#modalNext');
  await snap('recipe59');await tap('[data-do=bake]');await tap('[data-do=serve]');await tap('#modalNext');

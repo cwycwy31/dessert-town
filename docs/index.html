@@ -45,7 +45,8 @@
 --atlas:url("map-v5.webp");
 --village:url("village-v5.webp");
 --roads:url("roads-v5.webp");
---patisserie:url("patisserie-v5.webp");}</style>
+--patisserie:url("patisserie-v5.webp");
+--market:url("market-v5.webp");}</style>
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--ink:#703517;--rose:#bf3d37;--cream:#fff5d8;--gold:#f8b550}
 body{margin:0;overflow:hidden;background:#f4d6a6;color:var(--ink);font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-size:14px;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
@@ -331,34 +332,15 @@ body.gentle *,body.gentle *:before,body.gentle *:after{animation:none!important;
 #town header .chip{height:39px}
 #budget{color:#943d15}
 #townContent{width:364px;flex:1;min-height:0;display:flex;flex-direction:column}
-#townNav,.tray,.ledger{background:linear-gradient(#fff9e6,#ffe4be);border-radius:26px;border:3px solid #e5a65a;box-shadow:0 3px #a4562a,0 5px 10px #913f2355,inset 0 2px 3px white}
+#townNav,.ledger{background:linear-gradient(#fff9e6,#ffe4be);border-radius:26px;border:3px solid #e5a65a;box-shadow:0 3px #a4562a,0 5px 10px #913f2355,inset 0 2px 3px white}
 #townNav{display:flex;margin:12px auto 14px;width:364px;padding:2px}
 .townTab{flex:1;min-height:59px;font-size:13px;letter-spacing:-.4px}
 .townTab .sculpt{display:block;margin:auto}
 .townTab.active{border-radius:20px;background:linear-gradient(#ffbd51,#ee791c);box-shadow:inset 0 2px 3px #ffeda4;color:white;text-shadow:0 1px #8d3d13}
-.villageMap{flex:1;position:relative}
-.house{position:absolute;display:flex;flex-direction:column;align-items:center;width:95px;translate:-50% -50%}
-.house b{border-radius:18px;padding:3px 10px;background:#ffefd0;color:#813e1b;box-shadow:0 2px 0 #934624,0 3px 8px #7b392d55;font-size:13px;border:1px solid #d88634}
-.house svg{height:13px;width:13px;vertical-align:-1px}
-.house .sculpt{filter:drop-shadow(2px 5px 4px #61220b66)}
-.house.empty .sculpt{filter:sepia(.3) saturate(.38) brightness(.76) drop-shadow(1px 2px 2px #60240588)}
-.house.picked b{color:white;background:#e8582e;border:2px solid white}
-.house.picked .sculpt{animation:bobble 2s ease-in-out infinite}
 @keyframes bobble{50%{translate:0 -4px}}
-.house.picked:before{content:"";position:absolute;inset:6px 0 12px;background:radial-gradient(#fffabb 20%,transparent 73%);border-radius:50%}
-.h0{left:25%;top:76%}.h1{left:74%;top:76%}.h2{left:51%;top:46%}.h3{left:19%;top:21%}.h4{left:82%;top:21%}
-.lights{position:absolute;top:26%;left:7%;font-size:24px;color:#fff389;text-shadow:0 0 3px #ff7423,0 0 7px #ffa011,0 0 10px white;animation:bobble 1s infinite}
-.tray{padding:11px 14px 5px;margin-top:6px}
 #town h2{margin:0;line-height:1.42;font-size:20px}
-.shopline,.orderSpeech{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.shopline{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #town small{color:#99552e;font-size:12px;font-weight:700}
-.orderSpeech{margin:6px 0 4px;font-size:13px;line-height:1.6;background:#ffdfad80;border-radius:16px;padding:3px 8px 3px 4px;justify-content:start;min-height:66px}
-.orderSpeech b{color:#b44b25}
-.host{animation:bobble 2.6s ease-in-out infinite}
-.formula{flex:1;font-size:15px}
-.formula div{display:flex;margin-top:5px;gap:3px}
-.formula img{width:23px;vertical-align:middle}
-.formula span{font-size:13px;font-weight:bold}
 .short{color:#d02520}
 .treat{font-size:14px;padding:2px 13px 4px;min-width:83px;min-height:39px;color:white;white-space:nowrap;border-radius:24px;border:2px solid #e58224;background:linear-gradient(#ffba39,#f57813);text-shadow:0 1px #9f3714;box-shadow:0 2px #b44f10,inset 0 2px 2px #ffe696}
 .link{color:#b85028;font-size:13px;min-height:35px}
@@ -657,6 +639,101 @@ body:has(#game.on):before{opacity:.13}
 #game #heat{font-size:13px}
 #game #skipEncore{bottom:calc(18px + var(--room)*.13)}
 @media(prefers-reduced-motion:reduce){.tank em{transition:none}}
+
+/* Isometric market scene. The plane is the sole camera transform. */
+#townContent.park{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background:#bbdf8b}
+#town.inPark header{position:absolute;top:0;z-index:3;pointer-events:none}
+#town.inPark header button{pointer-events:auto}
+#town.inPark #townNav{position:absolute;bottom:9px;margin:0;z-index:2;border-width:2px;border-color:#ffedc7;background:#fff5de;box-shadow:0 3px 12px #54341642}
+#town.inPark .townTab.active{background:#ffdfaa;color:#9a4118;text-shadow:none;box-shadow:none}
+#parkSurface{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab}
+#parkSurface:active{cursor:grabbing}
+#parkPlane{position:absolute;top:0;left:0;width:0;height:0;transform-origin:0 0;overflow:visible;will-change:transform}
+#greenway{position:absolute;width:1100px;height:1100px;left:-550px;top:-550px;pointer-events:none}
+.miniature{display:inline-block;background:var(--market) no-repeat;vertical-align:middle;flex-shrink:0;pointer-events:none}
+.shopPlot,.landProp{position:absolute;translate:-50% -100%;line-height:0}
+.landProp,.shopPlot *,.pedestrian{pointer-events:none}
+.shopPlot{width:var(--w);touch-action:none}
+.shopBody{display:flex;justify-content:center;position:relative}
+.shopBody:before,.landProp:before{content:"";position:absolute;bottom:0;left:0;right:0;height:39%;border-radius:50%;background:radial-gradient(ellipse,#6e421779 10%,#8e572354 43%,transparent 72%);z-index:-1}
+.shopBody .miniature,.landProp .miniature{filter:drop-shadow(1px 3px 1px #64381737)}
+.paint1 .shopBody .miniature,.style1 .miniature{filter:hue-rotate(315deg) saturate(1.12) drop-shadow(1px 3px 1px #64381737)}
+.paint2 .shopBody .miniature,.style2 .miniature{filter:hue-rotate(171deg) brightness(1.1) drop-shadow(1px 3px 1px #64381737)}
+.shopPlot.closed .miniature{filter:saturate(.80) drop-shadow(1px 3px 1px #64381737)}
+.shopPlot b,.marketStop,.floatReceipt{position:absolute;top:calc(100% - 4px);left:50%;translate:-50% 0;white-space:nowrap;background:#fff8df;color:#70431f;border-radius:16px;font-weight:800;font-size:12px;line-height:20px;padding:0 9px;box-shadow:0 2px 0 #9660376b,0 3px 5px #75300f2b}
+.shopPlot.closed b{background:#fff7dff2;color:#72523a}
+.shopPlot b svg{height:11px;width:11px;vertical-align:-1px;margin-right:3px}
+.shopPlot.focusShop b,.floatReceipt{background:#ad4828;color:#fff7d8;box-shadow:0 0 0 1.5px #fff4d7,0 3px 6px #5e332e4d}
+.floatReceipt{pointer-events:none;line-height:25px;font-size:14px}
+.garland,.chimney,.glint{position:absolute;pointer-events:none}
+.garland{bottom:38%;font-size:12px;color:#fffbbf;text-shadow:0 1px 2px #ad5728,0 0 4px #fe6b0a}
+.hasGuest{display:inline-block;background:#649c36;color:white;border-radius:50%;width:15px;line-height:15px;margin-right:3px;font-style:normal}
+.chimney{width:10px;height:10px;left:64%;top:15%;background:white;border-radius:50%;animation:aroma 3s linear infinite}
+@keyframes aroma{0%{scale:.3;opacity:0}35%{opacity:.8}100%{translate:10px -27px;scale:1.6;opacity:0}}
+.glint{background:white;clip-path:polygon(50% 0,60% 38%,100% 50%,60% 63%,50% 100%,40% 63%,0 50%,40% 38%);width:11px;height:13px;animation:twinkleWater 3.6s ease-in-out infinite}
+@keyframes twinkleWater{0%,56%,100%{scale:0;opacity:0}78%{scale:1;opacity:.9}}
+.pedestrian{position:absolute;line-height:0;translate:-50% -95%;will-change:transform}
+.pedestrian:before{content:"";position:absolute;bottom:-1px;left:0;width:100%;height:22%;background:#71461f45;border-radius:50%}
+.pedestrian .baker{animation:waddle .36s ease-in-out infinite alternate}
+@keyframes waddle{from{rotate:-6deg;translate:0 -1px}to{rotate:6deg;translate:0 1px}}
+#districtHUD{position:absolute;top:61px;left:13px;right:13px;display:flex;justify-content:space-between;pointer-events:none}
+#districtHUD button,#lens{color:#693416;box-shadow:0 2px 6px #55360833;background:#fff9e9f5;border-radius:17px;pointer-events:auto}
+#districtHUD button{display:grid;place-items:center;padding:6px 13px;line-height:18px;font-size:15px}
+#town #districtHUD small{font-size:11px;color:#875539}
+#districtHUD .salesBadge{color:#974121}
+#lens{position:absolute;display:flex;align-items:center;flex-direction:column;right:14px;width:39px;border-radius:22px}
+#lens button{position:relative;width:40px;height:40px;font-size:22px;color:#834721}
+#lens button:disabled{opacity:.42}
+#lens button+button:before{content:"";width:22px;position:absolute;left:9px;top:0;border-top:1px solid #be8c593d}
+#lens svg{vertical-align:middle;stroke-width:2.3;width:21px;height:21px}
+
+#counterDesk{position:absolute;bottom:84px;left:13px;width:364px;padding:6px 12px 7px;border-radius:23px;background:linear-gradient(#fffcf0,#fff1d7);box-shadow:0 3px 12px #6743174d,inset 0 1px 1px white}
+.welcome,.deskTop,.signature,.deskOps,.recipeStock{display:flex;align-items:center;gap:8px}
+.welcome{min-height:58px}
+.deskName{display:grid;gap:4px;flex:1}
+.deskName b,.deskTop b{font-size:17px;color:#713818}
+.deskTop{height:38px}
+.deskTop .houseLink{margin-left:auto;color:#a45517;font-size:13px;background:#ffe5b4;border-radius:16px;padding:8px 10px}
+.fold{width:33px;height:38px;font-size:24px;color:#ac7753}
+.signature{padding:7px 5px;background:#f3cb813d;border-radius:16px;margin:4px 0 2px}
+.signature .deskName{gap:1px}
+.signature .deskName b{font-size:15px}
+.recipeStock{font-size:12px;font-weight:700;gap:5px}
+.recipeStock img{width:19px;vertical-align:middle;margin-right:2px}
+.deskOps .op{position:relative;flex:1;height:39px;color:#814420;font-size:14px}
+.deskOps .op+.op:before{content:"";height:15px;border-left:1px solid #d993455c;position:absolute;left:0;top:12px}
+.shopOptions{max-height:287px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;margin:0 0 12px}
+.shopOptions button,.cashLine{display:flex;align-items:center;justify-content:space-between;width:100%;padding:5px 10px;font-size:14px;min-height:28px}
+.shopOptions button{background:#fff7e6;border-radius:13px;border:2px solid transparent;min-height:43px;margin:4px 0}
+.shopOptions button[aria-pressed=true]{background:#ffe6aa;border-color:#e09737}
+.shopOptions button[data-biz^="close"]{background:#ca5623;color:white}
+.shopOptions button b{color:#9e451e}
+.shopOptions button[data-biz^="close"] b{color:white}
+.shopOptions .miniature,.shopOptions .sculpt,.shopOptions .delicacy{vertical-align:middle;margin-right:4px}
+.shopOptions small{font-size:12px;line-height:23px}
+.cashLine b{color:#9f4118}
+.tillRows{max-height:137px;overflow:auto}
+.tillRows button{min-height:40px}
+@media (prefers-reduced-motion:reduce){.pedestrian .baker,.chimney,.glint{animation:none}}
+
+#budget .coinMark{display:inline-grid;place-items:center;margin-left:9px;width:16px;height:16px;background:#ffcf56;color:#ae510d;border:2px solid #ed9924;box-shadow:inset 1px 1px #fff1a0;border-radius:50%;font-size:10px;line-height:1}
+#budget .coinMark:after{content:"✦"}
+#lens{flex-direction:row;width:120px;height:39px}
+#lens button+button:before{width:0;height:22px;left:0;top:9px;border-left:1px solid #be8c593d;border-top:none}
+#riverTrip{display:flex;align-items:center;gap:5px;justify-content:center;position:absolute;left:13px;background:#fff9e9f5;box-shadow:0 2px 6px #55360833;border-radius:20px;padding:4px 13px 4px 9px;height:39px}
+.orchard{position:absolute;line-height:0;width:130px;height:109px;touch-action:none}
+.seedBed{position:absolute;translate:-50% -50%}
+.seedBed img{position:absolute;width:18px;left:50%;top:8px;translate:-50% 0;filter:drop-shadow(0 2px 1px #69350c57)}
+.ripe .seedBed img{width:33px;top:-12px}
+.orchard b,.marketStop{position:absolute;left:50%;top:77px;background:#fffae8;border-radius:17px;translate:-50% 0;font-size:13px;white-space:nowrap;line-height:25px;padding:0 11px;box-shadow:0 2px 1px #8d632077}
+.ripe b{background:#537a28;color:white}
+.shopOptions img{width:31px;vertical-align:middle;margin-right:8px}
+.buyer{position:absolute;translate:-50% -72%;width:39px;height:61px;display:flex;align-items:end;justify-content:center;touch-action:none}
+.buyer *,.orchard *{pointer-events:none}
+.buyer>i{position:absolute;top:0;left:4px;background:#fffdf5;box-shadow:0 1px 3px #87432763;border-radius:14px;padding:3px;line-height:0;animation:bobble 2s ease-in-out infinite}
+.buyer>i:after{content:"";position:absolute;left:10px;bottom:-3px;border-top:5px solid #fffdf5;border-inline:5px solid transparent}
+#parkPlane .marketStop{translate:-50% -10px;width:92px;height:34px}
+.gentle .pedestrian .baker,.gentle .chimney,.gentle .glint,.gentle .buyer>i{animation:none}
 </style>
 
 <svg width="0" height="0" class="icons" aria-hidden="true"><defs>
@@ -1287,6 +1364,7 @@ function migrate(old={},total=60){
  p.book=bag(old.book,60);p.sold=bag(old.sold,60);
  p.decor=bag(old.decor,5,2);p.aprons=bag(old.aprons,3,2);p.buddy=Math.min(2,natural(old.buddy));p.tools=record(old.tools);
  p.coins=natural(old.coins)+gift*5;p.stats=record(old.stats);p.claimed=record(old.claimed);
+ p.market=api.market.restore(old.market);
  p.today=record(old.today);p.endless=natural(old.endless);p.bonus=natural(old.bonus);
  return p;
 }
@@ -1308,9 +1386,9 @@ const free=p=>Math.max(0,stars(p)-sum(p.built.map((n,i)=>sum(costs[i].slice(0,n)
 function upgrade(p,i){
  const price=costs[i]?.[p.built[i]];
  if(!price||free(p)<price||i>0&&!p.built[i-1])return false;
- p.built[i]++;return true;
+ p.built[i]++;if(!i&&p.market.trial===1)p.market.trial=2;return true;
 }
-const unlocked=(p,i)=>!!recipes[i]&&p.built[shopOf(i)]>=tier(i)&&(!gate(i)||!!p.stars[gate(i)]);
+const unlocked=(p,i)=>!!recipes[i]&&((i===0&&p.market?.trial===1)||(p.built[shopOf(i)]>=tier(i)&&(!gate(i)||!!p.stars[gate(i)])));
 const friends=p=>[true,!!p.stars[3]||p.sold.filter(Boolean).length>=2,!!p.stars[15]||p.sold.filter(Boolean).length>=8];
 function dress(p,k,n){
  if(!friends(p)[k]||![0,1,2].includes(n)||p.book.filter(Boolean).length<[0,3,12][n])return false;
@@ -1371,6 +1449,97 @@ function claim(p,id,key){
  (t.daily?p.today:p.claimed)[id]=1;p.coins+=t.value;return true;
 }
 const api={shopOf,gate,tier,friends,dress,decorate,migrate,read,write,free,upgrade,unlocked,bake,serve,price,buy,win,rewards,claim,day,recipes,toolPrices,costs,sum};
+api.market=(function(){// Economic rules for one player-controlled trading day. No timers or random state.
+return function business(P){
+ const indexes=f=>Array.from({length:5},(_,n)=>f(n));
+ const int=(v,max=99999999)=>Number.isSafeInteger(v)&&v>0?Math.min(v,max):0;
+ const rates=['亲民','标准','精品'];
+ const row=(a,max)=>indexes(i=>int(a?.[i],max));
+ function restore(old){
+  const m=old||{},last=m.last||{};
+  return {v:1,day:Math.max(1,int(m.day)),trial:int(m.trial,2),
+   crop:int(m.crop,4),sown:int(m.sown),seats:row(m.seats,2),rates:indexes(j=>[0,1,2].includes(m.rates?.[j])?m.rates[j]:1),
+   menu:indexes(j=>P.recipes[m.menu?.[j]]&&P.shopOf(m.menu[j])===j&&Number.isInteger(m.menu[j])?m.menu[j]:2*j),
+   guests:row(m.guests,6),till:row(m.till),spent:int(m.spent),total:int(m.total),
+   last:{day:int(last.day),guests:row(last.guests,6),till:row(last.till),spent:int(last.spent)}};
+ }
+ const active=(p,j)=>!!p.built[j]||(j===0&&p.market.trial===1);
+ function trial(p){
+  if(p.market.trial||p.built[0]||P.free(p))return false;
+  p.market.trial=1;p.stock[0]+=2;p.stock[5]+=2;return true;
+ }
+ const menu=(p,j)=>P.unlocked(p,p.market.menu[j])?p.market.menu[j]:2*j;
+ const options=(p,j)=>P.recipes.flatMap((_,i)=>P.shopOf(i)===j&&P.unlocked(p,i)?[i]:[]);
+ function feature(p,j){
+  const a=options(p,j);return a.length?a[(p.market.day-1+j)%a.length]:-1;
+ }
+ function select(p,j,i){
+  if(!Number.isInteger(i)||j!==P.shopOf(i)||!P.unlocked(p,i))return false;
+  p.market.menu[j]=i;return true;
+ }
+ function rate(p,j,n){
+  if(!p.built[j]||p.market.guests[j]||![0,1,2].includes(n))return false;
+  p.market.rates[j]=n;return true
+ }
+ function status(p,j,i=menu(p,j)){
+  const m=p.market,mode=p.built[j]?m.rates[j]:1;
+  const cap=!active(p,j)?0:!p.built[j]?2:3-mode+m.seats[j];
+  const left=Math.max(0,cap-m.guests[j]),hot=feature(p,j)===i;
+  const price=Math.round(P.price(p,i)*[.78,1,1.45][mode])+(hot?2:0);
+  const amount=P.unlocked(p,i)?Math.min(left,p.sweets[i]):0;
+  const possible=Math.min(...P.recipes[i].map(k=>p.stock[k]));
+  return {i,j,mode,cap,left,price,hot,amount,possible,expected:price*amount};
+ }
+ function bake(p,i,qty){
+  if(!Number.isInteger(i)||!P.unlocked(p,i)||!Number.isInteger(qty)||qty<1||qty>6)return false;
+  if(P.recipes[i].some(k=>p.stock[k]<qty))return false;
+  for(let n=0;n<qty;n++)P.bake(p,i);
+  return true;
+ }
+ const seatCost=(p,j)=>[18+6*j,38+10*j][p.market.seats[j]]||0;
+ function expand(p,j){
+  const cost=seatCost(p,j);if(!cost||!p.built[j]||p.coins<cost)return false;
+  p.coins-=cost;p.market.spent+=cost;p.market.seats[j]++;return true;
+ }
+ // One small field. The next successful close ripens it, even if the player leaves the game.
+ function plant(p,k){
+  const m=p.market;
+  if(m.crop||!Number.isInteger(k)||k<0||k>3)return false;
+  m.crop=k+1;m.sown=m.day;return true
+ }
+ function collect(p){
+  const m=p.market;
+  if(!m.crop||m.sown>=m.day)return false;
+  p.stock[m.crop-1]+=3;m.crop=0;m.sown=0;return true
+ }
+ function buy(p,k){
+  const before=p.coins;if(!P.buy(p,k))return false;
+  if(/^[0-5]$/.test(k))p.market.spent+=before-p.coins;
+  return true
+ }
+ function sale(p,i,key){
+  if(!Number.isInteger(i)||!P.unlocked(p,i))return 0;
+  const j=P.shopOf(i),v=status(p,j,i);
+  if(!v.amount||!P.serve(p,i,key))return 0;
+  p.coins+=v.price-P.price(p,i);
+  p.market.guests[j]++;p.market.till[j]+=v.price;p.market.total+=v.price;
+  return v.price
+ }
+ function forecast(p){
+  const rows=indexes(j=>status(p,j));
+  return {rows,add:rows.reduce((s,v)=>s+v.expected,0),earned:P.sum(p.market.till),visitors:P.sum(p.market.guests),waiting:rows.reduce((s,v)=>s+v.amount,0)}
+ }
+ function close(p,key,day){
+  const m=p.market,f=forecast(p);
+  if(day!==m.day||(!f.add&&!f.earned))return null;
+  for(const v of f.rows)for(let n=0;n<v.amount;n++)sale(p,v.i,key);
+  m.last={day:m.day,till:m.till.slice(),guests:m.guests.slice(),spent:m.spent};
+  m.day++;m.till=row();m.guests=row();m.spent=0;if(m.trial===1)m.trial=2;
+  return m.last;
+ }
+ return {restore,plant,collect,active,trial,menu,options,feature,select,rate,status,bake,seatCost,expand,buy,sale,forecast,close,rates};
+};
+})()(api);
 if(typeof module!=='undefined')module.exports=api;else root.Pantry=api;
 })(globalThis);
 </script>
@@ -1425,6 +1594,7 @@ function renderHome(){
 }
 function renderMap(){drawIsland()}
 function show(id){
+ if(id!=='town'||tab!==0)leaveDistrict();
  resetImpact();clearInterval(countdownHandle);clearHints();dust.length=0;
  if(dustFrame){cancelAnimationFrame(dustFrame);dustFrame=0;ctx.clearRect(0,0,408,408)}
  $('sparks').replaceChildren();$('fx').replaceChildren();
@@ -1743,26 +1913,20 @@ const shopTool={row:'清一行',plus:'加三步',paint:'变目标',jar:'消同�
 const pic=(i,size=60)=>'<i class="sculpt" style="--size:'+size+'px;background-position:'+(i%4*100/3)+'% '+(Math.floor(i/4)*100/3)+'%"></i>';
 const button=(action,text,cls='treat')=>'<button class="'+cls+'" data-do="'+action+'">'+text+'</button>';
 let tab=0,shop=0,order=0;
-function visit(k=0){tab=k;show('town')}
+function visit(k=0,open=false){
+ tab=k;deskOpen=k===0&&open;
+ if(!k)order=M.menu(progress,shop);
+ show('town');if(!k)recenter(deskOpen,false)
+}
 safeBind('village',()=>visit());safeBind('visit',()=>visit());safeBind('events',()=>visit(3));safeBind('myRecipes',()=>visit(1));
 safeBind('budget',()=>visit(2));safeBind('townMap',openMap);
 function panelPic(i){$('modalIcon').style.setProperty('--icon','none');$('modalIcon').innerHTML=dessertArt(i,90)}
 function changeShop(i,j){
- shop=i;order=j??availableOrders(i).sort((a,b)=>progress.sweets[b]-progress.sweets[a]||progress.sold[a]-progress.sold[b])[0]??2*i;visit()
-}
-function villageView(){
- const p=progress,n=p.built[shop],i=order,price=P.costs[shop][n],earlier=shop>0&&!p.built[shop-1],available=P.free(p);
- const upgrade=earlier?'先开'+shops[shop-1]:price?(n?'装彩灯':'开店')+' ★'+price:'已装饰';
- const houses=shops.map((title,j)=>{
-  const open=p.built[j],light=open===2;
-  return button('house-'+j,'<span class="model style'+(light?p.decor[j]:0)+'">'+pic(j+10,86)+'</span>'+(light?'<i class="lights">'+['✦ ✦ ✦','❀ ❀ ❀','❄ ❄ ❄'][p.decor[j]]+'</i>':'')+'<b>'+(open?'':svg('lock'))+title+'</b>','house h'+j+(shop===j?' picked':'')+(open?'':' empty'));
- }).join('');
- const heading='<div class="shopline"><div><small>'+['奶油广场','果酱花园','星光工坊','蜂蜜港湾','甜点盛典'][shop]+' · '+(n===2?'交单多赚 4 金':n?'装彩灯解锁新甜点':'尚未开张')+'</small><h2>'+shops[shop]+'</h2></div>'+(price?button('upgrade',upgrade):button('decor','换装饰','chip'))+'</div>';
- const ready=p.sweets[i]>0,need=P.recipes[i].some(j=>!p.stock[j]);
- const talking='<div class="orderSpeech">'+button('talk',buddyArt(progress.buddy,62),'host')+'<div><b>'+stories[i].name+'</b>　'+(n?stories[i].ask:'这里能做'+dishes[shop*2]+'。先用星星把店开起来吧！')+'</div></div>';
- const recipe='<div class="shopline recipe">'+dessertArt(i,68)+'<div class="formula"><b>'+dishes[i]+'</b><div>'+P.recipes[i].map(j=>'<span title="'+supplies[j]+'" class="'+(!p.stock[j]?'short':'')+'">'+image(C.TYPES[j])+(p.stock[j]>99?'99+':p.stock[j])+'</span>').join('')+'</div></div>'+button(!n?'play':ready?'serve':need?'stock':'bake',!n?'赚星星':ready?'交单 +'+P.price(p,i):need?'补食材':'烘焙')+'</div>';
- const switcher=availableOrders(shop).length>1?button('other','换一位顾客  ›','link'):button('book','查看全部配方  ›','link');
- return '<div class="villageMap">'+houses+'</div><div class="tray">'+heading+talking+recipe+'<div class="shopline"><small>每种食材消耗 1 份</small>'+switcher+'</div></div>';
+ shop=i;
+ if(j!=null&&M.select(progress,i,j))save();
+ order=M.menu(progress,i);deskOpen=true;
+ if(view==='town'&&tab===0&&parkMap){drawTown();recenter(true)}
+ else visit(0,true)
 }
 function bookView(){return shelves()}
 function storeView(){
@@ -1770,16 +1934,19 @@ function storeView(){
 }
 function drawTown(keep=false){
  const el=$('townContent'),y=keep?el.scrollTop:0;
- $('budget').innerHTML=svg('star')+' 可用 '+P.free(progress)+'　金币 '+progress.coins;
+ $('town').classList.toggle('inPark',tab===0);
+ $('budget').innerHTML=svg('star')+' '+P.free(progress)+'<i class="coinMark" aria-hidden="true"></i>'+fmt(progress.coins);
+ $('budget').setAttribute('aria-label','可用 '+P.free(progress)+' 星，'+progress.coins+' 金币。打开食材背包');
  $('townNav').innerHTML=counter.map((x,i)=>button('tab-'+i,pic([10,5,7,4,9][i],37)+x,'townTab'+(i===tab?' active':''))).join('');
- el.className=tab?'ledger':'';
- el.innerHTML=tab===0?villageView():tab===1?bookView():tab===2?storeView():tab===3?challengeView():taskView();el.scrollTop=y;
+ if(!tab){el.className='park';refreshDistrict(el);return}
+ el.className='ledger';
+ el.innerHTML=tab===1?bookView():tab===2?storeView():tab===3?challengeView():taskView();el.scrollTop=y;
 }
-function readStory(i,justServed=false){
+function readStory(i,justServed=false,paid=0){
  const p=progress,j=P.shopOf(i);
  const text=p.sold[i]?stories[i].story:stories[i].ask;
  const can=P.unlocked(p,i),goPlay=p.built[j]>=P.tier(i)&&!can,label=can?'去接单':goPlay?'去闯关':'前往'+shops[j];
- modal(dishes[i],(justServed?'收到 '+P.price(p,i)+' 金币 · ':'')+stories[i].name+'\n'+(justServed?stories[i].thanks+'\n':'')+text,justServed?'继续营业':label,justServed?null:goPlay?openMap:()=>changeShop(j,can?i:undefined),1,'','<div class="records">'+P.recipes[i].map(k=>supplies[k]).join(' + ')+(can?'':'<br>'+lockHint(i))+'<br>制作 '+p.book[i]+' 份　售出 '+p.sold[i]+' 份</div>'+(justServed?'':button('book','返回图鉴','chip')));
+ modal(dishes[i],(justServed?'收到 '+paid+' 金币 · ':'')+stories[i].name+'\n'+(justServed?stories[i].thanks+'\n':'')+text,justServed?'继续营业':label,justServed?null:goPlay?openMap:()=>changeShop(j,can?i:undefined),1,'','<div class="records">'+P.recipes[i].map(k=>supplies[k]).join(' + ')+(can?'':'<br>'+lockHint(i))+'<br>制作 '+p.book[i]+' 份　售出 '+p.sold[i]+' 份</div>'+(justServed?'':button('book','返回图鉴','chip')));
  panelPic(i)
 }
 $('town').addEventListener('click',e=>{
@@ -1787,9 +1954,7 @@ $('town').addEventListener('click',e=>{
  const [a,k]=code.split('-'),v=Number(k),p=progress,i=order;
  pop();if(a==='tab')return visit(v);
  if(a==='house')return changeShop(v);
- if(a==='other'){
-  const seq=availableOrders(shop);return changeShop(shop,seq[(seq.indexOf(i)+1)%seq.length]);
- }
+ if(businessAction(a,k))return;
  if(a==='shelf'){shelf=v;return drawTown()}
  if(a==='decor')return chooseDecor(shop);
  if(a==='book'){shelf=shop;return visit(1)}
@@ -1803,15 +1968,10 @@ $('town').addEventListener('click',e=>{
   if(shop&&!p.built[shop-1])return changeShop(shop-1);
   const left=P.costs[shop][p.built[shop]]-P.free(p);
   if(!P.upgrade(p,shop)){toast('还需 '+left+' 颗星，去闯关或提升星级');return}
-  order=shop*2+p.built[shop]-1;save();drawTown();celebrate();pop(4);toast('解锁了'+dishes[order]);return;
+  order=shop*2+p.built[shop]-1;M.select(p,shop,order);deskOpen=true;save();drawTown();recenter(true);shopEffect(shop,'开业啦');celebrate();pop(4);toast('解锁了'+dishes[order]);return;
  }
- if(a==='bake'&&P.bake(p,i)){
-  save();drawTown();pop(1);const made=p.book.filter(Boolean).length;
-  toast(p.book[i]===1&&[3,12].includes(made)?'衣橱解锁 · '+(made===3?'莓果蝴蝶结':'星光小礼服'):friends[p.buddy].bake);return
- }
- if(a==='serve'&&P.serve(p,i,dateKey())){save();drawTown();readStory(i,true);pop(4);celebrate();return}
  if(a==='buy'){
-  if(!P.buy(p,k)){toast('金币不够，完成订单或闯关赚金币');return}
+  if(!M.buy(p,k)){toast('金币不够，完成订单或闯关赚金币');return}
   save();drawTown(true);toast('已放入背包');return;
  }
  playEvent(a,k);
@@ -1827,7 +1987,7 @@ function victoryLink(newDish){
  }
 
  const b=button('town',progress.built[0]?'回小镇交单':'用星星开店','chip');$('details').insertAdjacentHTML('beforeend',b);
- $('details').lastElementChild.onclick=()=>visit();
+ $('details').lastElementChild.onclick=()=>{if(!progress.built[0])shop=0;visit(0,true)};
 }
 
 const lines=[
@@ -1886,14 +2046,479 @@ function shelves(){
  return '<h2>甜点图鉴　'+p.book.filter(Boolean).length+' / 60</h2><p>通过主线获得配方 · 亲手烘焙点亮图鉴</p><div class="shelfTabs">'+shops.map((x,i)=>button('shelf-'+i,pic(i+10,39)+'<small>'+x.slice(0,2)+'</small>','tabShop'+(i===shelf?' chosen':''))).join('')+'</div><div class="shelf">'+ids.map(i=>button('dish-'+i,dessertArt(i,70)+'<b>'+dishes[i]+'</b><small>'+(p.sold[i]?'读故事 · 已售 '+p.sold[i]:p.book[i]?'待交单':P.unlocked(p,i)?'可以烘焙':lockHint(i))+'</small>','plate '+(P.unlocked(p,i)?'':'unknown'))).join('')+'</div>';
 }
 function chooseDecor(j){
- modal(shops[j]+' · 装饰','选择喜欢的外观，随时可以更换。','完成',null,1,'','<div class="styles">'+['蜜糖灯串','樱花小院','冬日雪屋'].map((label,i)=>'<button class="themePick style'+i+'" data-style="'+i+'" aria-pressed="'+(progress.decor[j]===i)+'">'+pic(j+10,74)+label+'</button>').join('')+'</div>');
- panelPic(j+10);
+ modal(shops[j]+' · 装饰','选择喜欢的外观，随时可以更换。','完成',null,1,'','<div class="styles">'+['蜜糖灯串','樱花小院','冬日雪屋'].map((label,i)=>'<button class="themePick style'+i+'" data-style="'+i+'" aria-pressed="'+(progress.decor[j]===i)+'">'+miniature(j,74)+label+'</button>').join('')+'</div>');
+ $('modalIcon').style.setProperty('--icon','none');$('modalIcon').innerHTML=miniature(j,90);
  for(const b of document.querySelectorAll('[data-style]'))b.onclick=()=>{
   if(!P.decorate(progress,j,Number(b.dataset.style)))return;
   save();drawTown();pop();for(const e of document.querySelectorAll('[data-style]'))e.setAttribute('aria-pressed',e===b);
-  $('modalIcon').innerHTML='<span class="style'+progress.decor[j]+'">'+pic(j+10,90)+'</span>';
+  $('modalIcon').innerHTML='<span class="style'+progress.decor[j]+'">'+miniature(j,90)+'</span>';
  };
 }
+
+// Town coordinates use an oblique projection: an east/west tile is 2 × its depth.
+// Static terrain is painted only when the scene is mounted; buildings and visitors
+// remain independent, depth-sorted objects during camera moves.
+const M=P.market;
+const plots=[[-99,81,124],[99,81,118],[-103,-59,113],[103,-59,111],[0,-165,130]];
+const districtArt=[
+ [9,5,301,306],[323,6,297,307],[642,6,277,302],[948,4,302,313],
+ [2,314,307,315],[316,331,309,286],[637,331,294,286],[954,323,296,305],
+ [7,637,301,288],[317,625,307,302],[651,628,263,297],[945,672,304,230],
+ [13,966,297,279],[400,931,140,311],[633,931,305,311],[945,951,304,284]
+];
+function miniature(id,size,cls=''){
+ const [x,y,w,h]=districtArt[id],k=size/Math.max(w,h);
+ return '<i aria-hidden="true" class="miniature '+cls+'" style="width:'+w*k+'px;height:'+h*k+'px;background-size:'+1254*k+'px '+1254*k+'px;background-position:-'+x*k+'px -'+y*k+'px"></i>';
+}
+const parcSize=1100;
+let parkArt=null,parkMap=null;
+const waterline=x=>171+.21*x+22*Math.sin(x/77+.75);
+function paintGround(canvas,img){
+ const g=canvas.getContext('2d'),n=parcSize,r=n/2;
+ canvas.width=canvas.height=n*2;g.scale(2,2);g.translate(r,r);
+ let seed=42954;
+ function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+ const ellipse=(x,y,w,h,color)=>{g.fillStyle=color;g.beginPath();g.ellipse(x,y,w,h,0,0,Math.PI*2);g.fill()};
+ const stroke=(path,c,size)=>{g.strokeStyle=c;g.lineWidth=size;g.stroke(path)};
+ const diamond=(x,y,w,h,c)=>{
+  const p=new Path2D();p.moveTo(x-w,y);p.lineTo(x,y-h);p.lineTo(x+w,y);p.lineTo(x,y+h);p.closePath();g.fillStyle=c;g.fill(p);return p
+ };
+ function sprite(id,x,y,size){
+  const [sx,sy,w,h]=districtArt[id],k=size/Math.max(w,h);
+  ellipse(x+size*.035,y-1,w*k*.45,w*k*.13,'#4a701b42');
+  g.drawImage(img,sx,sy,w,h,x-w*k/2,y-h*k,w*k,h*k)
+ }
+ const lawn=g.createLinearGradient(-180,-310,140,380);
+ lawn.addColorStop(0,'#8cc96c');lawn.addColorStop(.49,'#bee078');lawn.addColorStop(1,'#96d474');
+ g.fillStyle=lawn;g.fillRect(-r,-r,n,n);
+ for(let k=0;k<1900;k++){
+  const x=rand()*n-r,y=rand()*n-r;
+  ellipse(x,y,15+rand()*50,6+rand()*21,rand()>.55?'#feffa913':'#5f9c3510');
+ }
+ for(let k=0;k<11000;k++){
+  const x=rand()*n-r,y=rand()*n-r;
+  ellipse(x,y,1+rand()*1.7,rand()*1.35,rand()>.6?'#6e9a362f':'#f7ffc347');
+  if(k%9===0)for(let j=0;j<3;j++)ellipse(x+rand()*9,y+rand()*6,1.4,1,['#fff9d8','#f8a69c','#ffdb5a'][k%5%3])
+ }
+ const river=new Path2D();river.moveTo(-r-6,waterline(-r-6));
+ for(let x=-r;x<=r+10;x+=4)river.lineTo(x,waterline(x));
+ g.lineJoin=g.lineCap='round';
+ for(const [c,w] of [['#7bac49',96],['#d4e784',92],['#bf8652',87],['#edb973',81],['#f8db9a',77],['#cbf5c2',73],['#8ce4d7',66],['#61d3d4',54],['#44c1d1',38]])stroke(river,c,w);
+ for(let k=0;k<610;k++){
+  const x=rand()*n-r,y=waterline(x)+(rand()-.5)*60;
+  ellipse(x,y,rand()*6+1,.45+rand()*.4,rand()<.7?'#e0fff6a0':'#14879942');
+  if(k%9===0){ellipse(x,y,3.6,1.9,'#71b662');ellipse(x-1,y-1,2.8,1.25,'#afdf7b')}
+ }
+ const paths=new Path2D();
+ const line=arr=>arr.forEach(([x,y],i)=>i?paths.lineTo(x,y):paths.moveTo(x,y));
+ line([[0,-121],[199,-5],[0,116],[-199,-5],[0,-121]]);
+ line([[-234,-144],[0,0],[234,139]]);
+ line([[220,-132],[0,0],[-271,167]]);
+ line([[0,-120],[0,116],[-32,207],[-140,279],[-224,330]]);
+ line([[-140,279],[46,386],[246,278],[113,214],[44,262],[-32,207]]);
+ line([[-299,-65],[-199,-5],[-327,69],[-452,-5]]);
+ line([[202,-5],[328,-78],[446,-9],[306,73],[202,-5]]);
+ line([[-299,-65],[-272,-221],[3,-369],[237,-227],[220,-132]]);
+ const townRoad=p=>{
+  for(const [c,w] of [['#79a94762',32],['#ffedb0',29],['#d7aa71',26],['#f2ce91',24],['#ffe2ab',19]])stroke(p,c,w);
+  g.setLineDash([5,7]);stroke(p,'#fff2c590',9);g.setLineDash([]);
+ };
+ townRoad(paths);
+ // A second bank follows the water; the bridge deck is raised above both banks.
+ const bridge=(x,y,angle)=>{
+  g.save();g.translate(x,y);g.rotate(angle);
+  g.fillStyle='#347c7255';g.fillRect(-21,-45,54,111);
+  g.fillStyle='#af6638';g.fillRect(-24,-54,48,109);
+  for(let i=-6;i<=6;i++){
+   g.fillStyle=i%2?'#e5a866':'#f8c37d';g.fillRect(-21,i*8.4-4,42,7.6);
+   g.fillStyle='#ffda91';g.fillRect(-21,i*8.4-4,42,1);
+  }
+  for(let s of [-1,1]){
+   g.fillStyle='#9e5432';g.fillRect(s*22-2,-59,5,108);
+   g.fillStyle='#ffcb7b';g.fillRect(s*22-1,-60,4,108);
+   for(const i of [-1,0,1]){
+    g.fillStyle='#ae663b';g.fillRect(s*22-4,i*50-12,8,15);
+    ellipse(s*22,i*50-12,5,3,'#ffce85');
+   }
+  }
+  g.restore()
+ };
+ bridge(-24,waterline(-24),.33);bridge(-193,waterline(-193),.98);
+ ellipse(0,6,66,39,'#99aa54');ellipse(0,4,66,39,'#fff4bd');
+ ellipse(0,4,61,35,'#eec183');ellipse(0,4,58,33,'#ffdda5');
+ for(let i=0;i<30;i++){const a=i*Math.PI/15;ellipse(Math.cos(a)*53,4+Math.sin(a)*30,3,1.8,'#fff0bd')}
+ ellipse(0,4,44,25,'#f4c688');ellipse(0,4,41,23,'#ffedbf');
+ // Rounded, bevelled building plots with diagonal paving and planted borders.
+ for(const [x,y] of plots){
+  const tile=diamond(x,y,79,42,'#7ca548');
+  stroke(tile,'#84af4a',9);g.save();g.translate(0,-4);
+  const p=diamond(x,y,79,42,'#fff0ad');stroke(p,'#fff4bc',7);
+  const inner=diamond(x,y,71,37,'#e8b77c');stroke(inner,'#e8b77c',9);
+  g.clip(inner);
+  for(let a=-5;a<=5;a++)for(let b=-5;b<=5;b++)diamond(x+(a-b)*12,y+(a+b)*6,11.7,5.7,['#ffe4af','#ffdfa2','#f7ce91'][(a+b+12)%3]);
+  g.restore()
+ }
+ const props=[];
+ const place=(...a)=>props.push(a);
+ for(let i=0;i<900;i++){
+  const x=rand()*(n+20)-r-10,y=rand()*(n+30)-r;
+  if(Math.abs(y-waterline(x))<49||Math.abs(x)<181&&y>-218&&y<146)continue;
+  if(Math.abs(x)<80&&y>-266&&y<0)continue;
+  if(g.isPointInStroke(paths,(x+r)*2,(y+r)*2))continue;
+  if(Math.abs(x)<80&&y>183&&y<315)continue;
+  if(Math.abs(x)<206&&y>192&&y<310)continue;
+  const which=[8,9,10,10,11,11,8][Math.floor(rand()*7)];
+  place(which,x,y,(which===11?21:44)+rand()*33);
+ }
+ for(let x=-500;x<501;x+=14+rand()*27){
+  let y=waterline(x)+(rand()>.5?56:-44);
+  if(Math.abs(x+25)>45&&Math.abs(x+195)>65)place(11,x,y,17+rand()*20)
+ }
+ for(const side of [-1,1]){
+  for(const [i,x,y,z] of [[9,154,-177,77],[10,109,-189,68],[11,69,-150,36],[8,171,54,52],[9,168,113,68],[11,139,125,27],[13,48,40,42],[11,51,-36,23],[13,46,-23,39],[15,82,-135,35],[10,202,-20,67],[11,161,-15,31],[12,85,9,30],[15,146,30,28]])place(i,side*x,y,z);
+ }
+ for(let j=0;j<3;j++)for(let i=0;i<3;i++)place(15,-125+(i-j)*29,197+(i+j)*15,38);
+ for(let x=0;x<3;x++)place(8,150+x*28,319-x*18,60);
+ place(9,56,313,65);place(12,6,275,49);place(14,95,330,65);
+ props.sort((a,b)=>a[2]-b[2]);for(const item of props)sprite(...item);
+}
+
+
+const position=(x,y,z=Math.round(y)+500)=>'left:'+x+'px;top:'+y+'px;z-index:'+z;
+const atGround=(x,y,id,w,cls='')=>'<div class="landProp '+cls+'" style="'+position(x,y)+'">'+miniature(id,w)+'</div>';
+const clampView=(v,l,h)=>Math.min(Math.max(v,l),h);
+let deskOpen=false;
+function leaveDistrict(){
+ if(!parkMap)return;
+ parkMap.observer?.disconnect();
+ parkMap.animate?.cancel();parkMap=null;
+ $('townContent').replaceChildren();
+}
+function boothModels(){
+ const p=progress;
+ return plots.map(([x,y,w],j)=>{
+  const open=M.active(p,j),old=!p.built[j]&&j===0,level=p.built[j],s=level===2?p.decor[j]:0;
+  const sign=open?shops[j]:j===0?(p.market.trial===1?'草莓餐车':p.market.trial?'待开业':'草莓小屋'):shops[j];
+  const tag=!open&&j>0?svg('lock'):'';
+  const light=level===2?'<div class="garland">'+['✦　✦　✦','✿　✿　✿','❄　❄　❄'][s]+'</div>':'';
+  let yard='';
+  if(open){
+   yard+=atGround(x-47,y+12,11,26);
+   yard+=atGround(x+48,y+11,15,25);
+   if(level===2)yard+=atGround(x+(j%2?50:-50),y-10,[13,9,10][s],55);
+   for(let t=0;t<p.market.seats[j];t++)yard+=atGround(x+(t?55:-55),y+30,14,40,'patio');
+  }
+  if(old)yard+=atGround(x+42,y+21,7,p.market.trial===1?67:42,'starterCart');
+  const size=w*(level===2?1.08:old?.84:open?1:.89);
+  return yard+'<button type="button" data-do="house-'+j+'" class="shopPlot paint'+s+(open?' trading':' closed')+(j===shop&&deskOpen?' focusShop':'')+'" style="'+position(x,y+12)+';--w:'+size+'px" aria-label="'+shops[j]+'，'+(open?'营业中':'未开业')+'"><span class="shopBody">'+miniature(old?5:j,size)+light+(open?'<span class="chimney"></span>':'')+'</span><b>'+tag+sign+'</b></button>'
+ }).join('');
+}
+const streetRoutes=[
+ [[-191,-6],[-94,52],[0,115],[100,55],[187,0]],
+ [[190,0],[99,-57],[42,-23],[0,-33],[-46,-22],[-103,-57],[-190,0]],
+ [[200,121],[90,56],[42,33],[0,41],[-42,30],[-99,55],[-193,6]],
+ [[-49,246],[-17,162],[0,115],[0,44],[51,16],[43,-20],[0,-34],[0,-125]]
+];
+function walkers(){
+ const people=3+progress.built.filter(Boolean).length;
+ return Array.from({length:people},(_,i)=>{
+  const path=streetRoutes[i%4],start=path[i%path.length];
+  return '<span class="pedestrian" style="'+position(...start)+'" data-walk="'+(i%4)+'">'+buddyArt(i%3,24+(i%3)*2,(i*7)%3)+'</span>'
+ }).join('');
+}
+function moveWalkers(){
+ if(lowMotion.matches)return;
+ parkMap.root.querySelectorAll('[data-walk]').forEach((e,i)=>{
+  const points=streetRoutes[+e.dataset.walk],time=16700+(i%5)*1630;
+  e.style.left=e.style.top='0';
+  e.animate(points.map(([x,y])=>({transform:'translate('+x+'px,'+y+'px)',zIndex:500+y})),{duration:time,iterations:Infinity,delay:-time*((i*.237+.12)%1),direction:'alternate'});
+ });
+}
+function setCamera(smooth=false){
+ const m=parkMap;if(!m)return;
+ const h=m.root.clientHeight;
+ const limit=parcSize*m.z/2;
+ m.x=clampView(m.x,390-limit,limit);
+ m.y=clampView(m.y,h-148-limit,limit+46);
+ const style='translate3d('+m.x+'px,'+m.y+'px,0) scale('+m.z+')';
+ m.plane.style.transition=smooth&&!lowMotion.matches?'transform .35s cubic-bezier(.22,.74,.3,1)':'none';
+ m.plane.style.transform=style;
+ $('zoomIn').disabled=m.z>=1.8;$('zoomOut').disabled=m.z<=.78;
+}
+function recenter(focus=false,smooth=true){
+ const m=parkMap;if(!m)return;
+ $('riverTrip').hidden=false;
+ const panel=$('counterDesk'),end=panel.offsetTop,mid=(107+end)/2;
+ if(focus&&deskOpen){
+  const [x,y]=plots[shop];
+  m.z=1.16;m.x=195-x*m.z;m.y=mid-(y-33)*m.z
+ }else{
+  m.z=clampView((end-110)/444,.81,1.08);
+  m.x=195;m.y=mid+51*m.z;
+ }
+ setCamera(smooth)
+}
+function zoomMap(zoom,cx=195,cy=($('counterDesk').offsetTop+100)/2,smooth=true){
+ const m=parkMap;if(!m)return;
+ const to=clampView(zoom,.78,1.8);
+ m.x=cx+(m.x-cx)*to/m.z;m.y=cy+(m.y-cy)*to/m.z;m.z=to;setCamera(smooth)
+}
+function cameraGestures(m){
+ const scene=m.stage,ptr=new Map();
+ let moved=false,blockUntil=0;
+ const pt=e=>{const r=scene.getBoundingClientRect(),k=390/r.width;return {x:(e.clientX-r.left)*k,y:(e.clientY-r.top)*k}};
+ const pair=()=>{
+  const [a,b]=ptr.values();
+  if(!b)return a;
+  return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)}
+ };
+ scene.addEventListener('pointerdown',e=>{
+  if(e.button!==0||ptr.size>1)return;
+  moved=ptr.size>0;if(!moved)blockUntil=0;
+  ptr.set(e.pointerId,pt(e));e.target.setPointerCapture?.(e.pointerId)
+ });
+ scene.addEventListener('pointermove',e=>{
+  if(!ptr.has(e.pointerId))return;
+  const old=pair(),v=pt(e);
+  if(!moved&&Math.hypot(v.x-old.x,v.y-old.y)<5)return;
+  moved=true;ptr.set(e.pointerId,v);const cur=pair();
+  m.x+=cur.x-old.x;m.y+=cur.y-old.y;
+  if(cur.d&&old.d)zoomMap(m.z*cur.d/old.d,cur.x,cur.y,false);
+  else setCamera();
+ });
+ const up=e=>{if(ptr.delete(e.pointerId)&&moved)blockUntil=performance.now()+350};
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])scene.addEventListener(type,up);
+ scene.addEventListener('click',e=>{
+  if(e.detail&&performance.now()<blockUntil){e.stopPropagation();return}
+  if(!e.target.closest('button')&&deskOpen){deskOpen=false;drawTown();recenter()}
+ },true);
+ scene.addEventListener('wheel',e=>{e.preventDefault();const a=pt(e);zoomMap(m.z*Math.exp(-.0017*e.deltaY),a.x,a.y,false)},{passive:false});
+}
+function mountPark(el){
+ const root=el;
+ root.innerHTML='<div id="parkSurface" aria-label="可拖动的街区地图"><div id="parkPlane"><canvas id="greenway" aria-hidden="true"></canvas><div id="landmarks"></div><div id="frontages"></div><div id="visitors"></div><div id="farmPlot"></div>'+walkers()+'</div></div>'+
+ '<div id="districtHUD"></div><button id="riverTrip" data-do="river"></button><div id="lens"><button id="zoomIn" aria-label="放大地图">+</button><button id="zoomOut" aria-label="缩小地图">−</button><button id="locatePark" aria-label="全镇视角"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg></button></div><div id="counterDesk"></div>';
+ parkMap={x:195,y:310,z:1,root,stage:$('parkSurface'),plane:$('parkPlane')};
+ const m=parkMap;
+ $('landmarks').innerHTML=atGround(0,16,6,81,'fountain')+atGround(-87,282,7,83)+
+  '<button class="marketStop" data-do="stock" style="'+position(-87,286)+'">食材市集</button>'+
+  Array.from({length:12},(_,i)=>{const x=i*36-189;return '<i class="glint" style="'+position(x,waterline(x)+Math.sin(i)*20,2)+';animation-delay:-'+(i*1.213)+'s"></i>'}).join('');
+ if(!parkArt){
+  parkArt=new Image();
+  parkArt.src=getComputedStyle(document.documentElement).getPropertyValue('--market').trim().replace(/^url\(["']?|["']?\)$/g,'')
+ }
+ const paint=()=>{if(parkMap===m&&parkArt.naturalWidth)paintGround($('greenway'),parkArt)};
+ if(parkArt.complete)paint();else parkArt.addEventListener('load',paint,{once:true});
+ $('zoomIn').onclick=()=>zoomMap(m.z+.23);$('zoomOut').onclick=()=>zoomMap(m.z-.23);
+ $('locatePark').onclick=()=>{deskOpen=false;drawTown();recenter()};
+ cameraGestures(m);moveWalkers();
+ if(window.ResizeObserver){
+  let lastH=root.clientHeight;
+  m.observer=new ResizeObserver(()=>{if(m===parkMap&&lastH!==root.clientHeight){lastH=root.clientHeight;recenter(deskOpen,false)}});
+  m.observer.observe(root)
+ }
+}
+function refreshDistrict(el){
+ const first=!parkMap;
+ if(first)mountPark(el);
+ const m=progress.market,f=M.forecast(progress);
+ $('frontages').innerHTML=boothModels();
+ refreshVisitors();
+ refreshOrchard();
+ $('districtHUD').innerHTML=button('summary','<span>第 '+m.day+' 天</span><small>已接待 '+f.visitors+' 位</small>','dayBadge')+
+  button('finish','<span>营业结算</span><small>'+(f.add?'待售 +'+f.add+' 金':'今日收入 '+f.earned+' 金')+'</small>','salesBadge');
+ $('counterDesk').innerHTML=shopDesk();
+ el.classList.toggle('expanded',deskOpen);
+ $('riverTrip').style.bottom=$('lens').style.bottom=(el.clientHeight-$('counterDesk').offsetTop+10)+'px';
+ if(first)recenter(deskOpen,false);
+}
+
+function refreshVisitors(){
+ const p=progress,el=$('visitors'),m=p.market;
+ plots.forEach(([x,y],j)=>{
+  const v=M.status(p,j),node=$('guest'+j),visitId=[m.day,m.guests[j],v.i].join('.');
+  if(!v.amount){node?.remove();return}
+  if(node?.dataset.ticket===visitId)return;
+  node?.remove();
+  const dir=x>0?-1:1,face=(m.day+j+m.guests[j])%3;
+  el.insertAdjacentHTML('beforeend','<button id="guest'+j+'" data-ticket="'+visitId+'" data-do="quick-'+j+'" class="buyer" style="'+position(x+dir*47,y+10,850+j)+'" aria-label="卖出一份'+dishes[v.i]+'，收取 '+v.price+' 金币">'+buddyArt(face,29,j%3,'poke')+'<i>'+dessertArt(v.i,24)+'</i></button>');
+  if(!lowMotion.matches)$('guest'+j).animate([{opacity:0,transform:'translate('+dir*26+'px,19px)'},{opacity:1,transform:'translate(0,0)'}],{duration:530,easing:'ease-out'});
+ })
+}
+function refreshOrchard(){
+ const m=progress.market,fruit=m.crop-1,ripe=!!m.crop&&m.day>m.sown;
+ const hint=ripe?'采收'+supplies[fruit]:m.crop?'种植中 · '+supplies[fruit]:'河畔农园';
+ $('riverTrip').innerHTML=miniature(15,28)+hint;
+ let beds='';
+ for(let x=0;x<2;x++)for(let y=0;y<2;y++){
+  const dx=(x-y)*32,dy=(x+y)*16;
+  beds+='<span class="seedBed" style="left:'+(dx+65)+'px;top:'+(dy+25)+'px">'+miniature(15,53)+(m.crop?image(C.TYPES[fruit]):'')+'</span>';
+ }
+ $('farmPlot').innerHTML='<button class="orchard '+(ripe?'ripe':'')+'" data-do="farm" style="'+position(30,202)+'">'+beds+'<b>'+(!m.crop?'播种':ripe?'收获 × 3':'打烊后成熟')+'</b></button>'
+}
+function toOrchard(){
+ deskOpen=false;drawTown();
+ const m=parkMap;
+$('riverTrip').hidden=true;
+ m.z=1.23;m.x=210;m.y=(110+$('counterDesk').offsetTop)/2-239*m.z;setCamera(true);
+}
+
+// The shop drawer and the end-of-day till both use the same inventory as the recipe book.
+function shopDesk(){
+ const p=progress,j=shop,m=p.market,v=M.status(p,j),i=v.i,level=p.built[j],cost=P.costs[j][level],trial=!level&&M.active(p,j);
+ const close=deskOpen?'<button class="fold" aria-label="收起店铺" data-do="fold">×</button>':'';
+ const title=trial?'草莓餐车':shops[j],sprite=miniature(trial?7:!level&&!j?5:j,58);
+ const badge=(hint,cta)=>'<div class="welcome">'+sprite+'<div class="deskName"><b>'+title+'</b><small>'+hint+'</small></div>'+cta+close+'</div>';
+ if(!v.cap){
+  if(j&&!p.built[j-1])return badge('先开设'+shops[j-1],button('house-'+(j-1),'去看看'));
+  if(!j&&!m.trial&&!P.free(p))return badge('免费试卖两份纸杯糕',button('trial','餐车试营业'));
+  if(cost>P.free(p))return badge('开业还需 '+(cost-P.free(p))+' 颗星',button('play','去闯关'));
+  return badge('开店解锁'+dishes[i],button('upgrade','开店 · '+cost+' 星'));
+ }
+ const guests='已接待 '+m.guests[j]+' / '+v.cap+' 位';
+ if(!deskOpen)return badge(guests+' · '+(trial?'试营业':M.rates[v.mode]+'价'),button('house-'+j,'进店经营'));
+ const upgrade=level===2?button('decor','装饰','houseLink'):level?button('upgrade','升级 · '+cost+' 星','houseLink'):P.free(p)?button('upgrade','开店 · 1 星','houseLink'):button('play','闯关开店','houseLink');
+ const cta=!v.left?button('finish','营业结算'):v.amount?button('serve','交单 +'+v.price):v.possible?button('bake','烘焙 1 份'):button('stock','补食材');
+ const ing=P.recipes[i].map(k=>'<span class="'+(p.stock[k]?'':'short')+'">'+image(C.TYPES[k])+p.stock[k]+'</span>').join('');
+ return '<div class="deskTop"><b>'+title+'</b><small>'+guests+'</small>'+upgrade+close+'</div>'+
+  '<div class="signature">'+button('talk',dessertArt(i,55),'dishTalk')+'<div class="deskName"><b>'+dishes[i]+' × '+p.sweets[i]+'</b><small>'+v.price+' 金 / 份'+(v.hot?' · 今日热卖':'')+'</small><div class="recipeStock">'+ing+'</div></div>'+cta+'</div>'+
+  '<div class="deskOps">'+(trial?button('talk','顾客心愿','op')+button('book','看图鉴','op'):button('menu','换招牌','op')+button('rates',M.rates[v.mode]+'价','op'))+
+   button('batch','批量备货','op')+(trial?button('finish','结算','op'):button('expand',m.seats[j]===2?'座位已满':'加座','op'))+'</div>'
+}
+function shopEffect(j,label){
+ if(!parkMap)return;
+ const el=document.createElement('span'),[x,y]=plots[j];
+ el.textContent=label;el.className='floatReceipt';el.style.cssText=position(x,y-90,990);
+ $('frontages').appendChild(el);
+ const motion=el.animate([{opacity:1,transform:'translateY(0)'},{opacity:1,offset:.65},{opacity:0,transform:'translateY('+(lowMotion.matches?0:-29)+'px)'}],{duration:1050,easing:'ease-out'});
+ motion.onfinish=()=>el.remove();
+}
+function marketDialog(title,desc,actions,label='返回店铺',fn=null,id=shop){
+ modal(title,desc,label,fn,1,'','<div class="shopOptions">'+actions+'</div>');
+ $('modalIcon').style.setProperty('--icon','none');$('modalIcon').innerHTML=miniature(id,91);
+}
+const offer=(code,left,right,current=false)=>'<button data-biz="'+code+'" aria-pressed="'+current+'"><span>'+left+'</span><b>'+right+'</b></button>';
+function priceChoices(){
+ const p=progress,j=shop,m=p.market,locked=m.guests[j]>0;
+ const rows=M.rates.map((label,n)=>{
+  const rates=m.rates.slice();rates[j]=n;
+  const v=M.status({...p,market:{...m,rates}},j);
+  return offer('rate-'+n,label+'价 · '+v.price+' 金 / 份','每天 '+v.cap+' 位',m.rates[j]===n);
+ }).join('');
+ marketDialog('调整定价',locked?'今天已经接客，明天开张前可以改价。':'价格越低，愿意光顾的客人越多。\n每天第一单卖出前都能改价。',rows);
+}
+function menuChoices(){
+ const p=progress,j=shop;
+ const rows=M.options(p,j).map(i=>{
+  const v=M.status(p,j,i);
+  return offer('choose-'+i,dessertArt(i,36)+dishes[i],(v.hot?'热卖 ':'')+v.price+' 金',i===order);
+ }).join('');
+ marketDialog('今日招牌','打烊时自动卖出招牌甜点。热卖单价已加 2 金，换招牌后原有库存会保留。',rows+offer('book','打开甜点图鉴','解锁配方'));
+}
+function batchChoices(){
+ const v=M.status(progress,shop),i=v.i;
+ const rows=Array.from({length:Math.min(6,v.possible)},(_,k)=>offer('make-'+(k+1),'烘焙 '+(k+1)+' 份','备好 '+(progress.sweets[i]+k+1)+' 份')).join('');
+ marketDialog(dishes[i],'每份各用一份'+P.recipes[i].map(k=>supplies[k]).join('、')+'。\n库存 '+progress.sweets[i]+' 份，今天还能接待 '+v.left+' 位。',rows+offer('stock','采购食材','去背包'));
+ panelPic(i)
+}
+function moreSeats(){
+ const p=progress,j=shop,c=M.seatCost(p,j),n=p.market.seats[j];
+ marketDialog('露天座位 · '+n+' / 2',c?'每添一张桌子，每天多接待 1 位顾客。\n现有 '+p.coins+' 金币。':'两张露天桌都已摆好，每天多接待 2 位。',c?offer('seats','添置桌椅',c+' 金'):'','返回店铺',null,14);
+}
+
+function salesHistory(){
+ const p=progress,m=p.market,last=m.last;
+ const list=last.day?last.till.map((n,j)=>n?'<div class="cashLine"><span>'+shops[j]+' · '+last.guests[j]+' 位</span><b>'+n+' 金</b></div>':'').join('')+
+ '<div class="cashLine"><span>昨日结余</span><b>'+(P.sum(last.till)-last.spent)+' 金</b></div>':
+ '<small>通关赚星星开店，河畔农园可以免费种食材。<br>热卖甜点每份多赚 2 金，打烊时刷新。</small>';
+ marketDialog(last.day?'第 '+last.day+' 天 · 昨日报表':'小镇经营手册','累计营业额 '+fmt(m.total)+' 金 · 开店 '+p.built.filter(Boolean).length+' / 5\n选招牌、定价、备货后，点顾客交单，也可以在营业结算时一并卖出。',list+offer('river','河畔农园','过桥看看'),'回到小镇',null,6);
+}
+function tradingReport(){
+ const p=progress,m=p.market,day=m.day,f=M.forecast(p),last=m.last;
+ const due=f.add+f.earned,valid=due>0;
+ const rows=f.rows.filter(v=>v.cap).map(v=>{
+  const j=v.j;
+  return offer('store-'+j,(p.built[j]?shops[j]:'餐车')+' · '+m.guests[j]+' 人',v.amount?'待售 '+v.amount+' 份 +'+v.expected+' 金':v.left?'去备货':'已满客');
+ }).join('');
+ const cash=(title,n)=>'<div class="cashLine"><span>'+title+'</span><b>'+n+' 金</b></div>';
+ const prev=last.day?'<small>昨日接待 '+P.sum(last.guests)+' 位，收入 '+P.sum(last.till)+' 金</small>':'';
+ const body=valid?'打烊时再售 '+f.waiting+' 份，收取 '+f.add+' 金。\n剩余库存留到明天，客流会刷新。':rows?'先备好招牌甜点，再结算今天的收入。':'点店铺开店，备好甜点就能接待顾客。';
+ marketDialog('第 '+day+' 天 · 营业账本',body,
+  '<div class="tillRows">'+rows+'</div>'+cash('已入账',f.earned)+cash('采购与加座',m.spent)+cash('预计今日结余',due-m.spent)+prev+
+  (valid?offer('close-'+day,'收银并打烊','进入第 '+(day+1)+' 天'):''),'继续经营',null,7);
+}
+function endBusinessDay(day){
+ const receipt=M.close(progress,dateKey(),day);
+ if(!receipt)return;
+ save();deskOpen=false;order=M.menu(progress,shop);drawTown();recenter();pop(5);
+ const income=P.sum(receipt.till);
+ receipt.till.forEach((n,j)=>{if(n)shopEffect(j,'+'+n+' 金')});
+ toast('打烊啦！接待 '+P.sum(receipt.guests)+' 位，收入 '+income+' 金')
+}
+function prepareBatch(qty){
+ if(!M.bake(progress,order,qty)){toast('食材不足，请先补货');return}
+ save();drawTown();pop(3);shopEffect(shop,'出炉 × '+qty)
+}
+function farmChoices(){
+ const p=progress,m=p.market,fruit=m.crop-1;
+ if(!m.crop){
+  const items=supplies.slice(0,4).map((s,k)=>offer('sow-'+k,image(C.TYPES[k])+s,'库存 '+p.stock[k])).join('');
+  marketDialog('河畔农园','选一种食材免费播种。\n完成一天营业后，可以收获 3 份。',items,'返回农园',null,15);
+ }else if(m.day===m.sown){
+  marketDialog(supplies[fruit]+'正在生长','今天打烊后再来采收吧。',offer('town','回到店铺','去营业'),'返回农园',null,15);
+ }else if(M.collect(p)){
+  save();drawTown();pop(4);toast('收获了 3 份'+supplies[fruit]+'，已放入背包')
+ }
+}
+function businessAction(a,k){
+ const p=progress,j=shop;
+ switch(a){
+  case 'quick':{
+   const idx=Number(k),paid=M.sale(p,M.menu(p,idx),dateKey());
+   if(paid){save();drawTown();shopEffect(idx,'+'+paid+' 金');pop(4)}
+   break;
+  }
+  case 'river':toOrchard();break;
+  case 'farm':farmChoices();break;
+  case 'summary':salesHistory();break;
+  case 'finish':tradingReport();break;
+  case 'fold':deskOpen=false;drawTown();recenter();break;
+  case 'trial':
+   if(M.trial(p)){save();changeShop(0);shopEffect(0,'试卖一天')}
+   break;
+  case 'bake':prepareBatch(1);break;
+  case 'serve':{
+   const paid=M.sale(p,order,dateKey());
+   if(paid){save();drawTown();pop(4);shopEffect(j,'+'+paid+' 金');readStory(order,true,paid)}
+   break;
+  }
+  case 'menu':menuChoices();break;
+  case 'rates':priceChoices();break;
+  case 'expand':moreSeats();break;
+  case 'batch':batchChoices();break;
+  default:return false
+ }
+ return true
+}
+$('details').addEventListener('click',e=>{
+ const code=e.target.closest('[data-biz]')?.dataset.biz;
+ if(!code||view!=='town'||tab!==0||$('modal').hidden)return;
+ const [a,k]=code.split('-'),n=Number(k),p=progress,j=shop;
+ if(a==='rate'&&!M.rate(p,j,n)){toast('已接客，明天可调整定价');return}
+ if(a==='seats'&&!M.expand(p,j)){toast('金币不足，交付订单即可赚取');return}
+ $('modal').hidden=true;pop();
+ if(a==='close')return endBusinessDay(n);
+ if(a==='town')return recenter();
+ if(a==='river')return toOrchard();
+ if(a==='sow'){if(M.plant(p,n)){save();drawTown();toast(supplies[n]+'已种下，打烊后回来采收吧')}return}
+ if(a==='book'){shelf=j;return visit(1)}
+ if(a==='stock')return visit(2);
+ if(a==='store')return changeShop(n);
+ if(a==='choose')return changeShop(j,n);
+ if(a==='make')return prepareBatch(n);
+ save();drawTown();
+ shopEffect(j,a==='seats'?'座位 +1':M.rates[n]+'价')
+});
 
 const friends=[{"hello":"嗨，我是草莓宝宝！","poke":"别戳啦，我会害羞的！","win":"太棒啦，我们赢啦！","lose":"没关系，下次再来！","bake":"甜点出炉啦，快交单！"},{"hello":"你好呀，我是奶油兔。","poke":"轻一点，人家怕痒呢。","win":"好开心呀，我们赢啦。","lose":"别难过，我陪你再来。","bake":"香喷喷的甜点做好了。"},{"hello":"嘿嘿，我是巧克力熊。","poke":"嘿嘿，你戳到我的肚子。","win":"嘿嘿，我们赢啦！","lose":"没关系，再来一次吧。","bake":"嘿嘿，好香呀！可以交单啦。"}];
 const friendNames=['草莓宝宝','奶油兔','巧克力熊'];

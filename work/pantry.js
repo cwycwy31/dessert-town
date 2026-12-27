@@ -33,6 +33,7 @@ function migrate(old={},total=60){
  p.book=bag(old.book,60);p.sold=bag(old.sold,60);
  p.decor=bag(old.decor,5,2);p.aprons=bag(old.aprons,3,2);p.buddy=Math.min(2,natural(old.buddy));p.tools=record(old.tools);
  p.coins=natural(old.coins)+gift*5;p.stats=record(old.stats);p.claimed=record(old.claimed);
+ p.market=api.market.restore(old.market);
  p.today=record(old.today);p.endless=natural(old.endless);p.bonus=natural(old.bonus);
  return p;
 }
@@ -54,9 +55,9 @@ const free=p=>Math.max(0,stars(p)-sum(p.built.map((n,i)=>sum(costs[i].slice(0,n)
 function upgrade(p,i){
  const price=costs[i]?.[p.built[i]];
  if(!price||free(p)<price||i>0&&!p.built[i-1])return false;
- p.built[i]++;return true;
+ p.built[i]++;if(!i&&p.market.trial===1)p.market.trial=2;return true;
 }
-const unlocked=(p,i)=>!!recipes[i]&&p.built[shopOf(i)]>=tier(i)&&(!gate(i)||!!p.stars[gate(i)]);
+const unlocked=(p,i)=>!!recipes[i]&&((i===0&&p.market?.trial===1)||(p.built[shopOf(i)]>=tier(i)&&(!gate(i)||!!p.stars[gate(i)])));
 const friends=p=>[true,!!p.stars[3]||p.sold.filter(Boolean).length>=2,!!p.stars[15]||p.sold.filter(Boolean).length>=8];
 function dress(p,k,n){
  if(!friends(p)[k]||![0,1,2].includes(n)||p.book.filter(Boolean).length<[0,3,12][n])return false;
@@ -117,5 +118,6 @@ function claim(p,id,key){
  (t.daily?p.today:p.claimed)[id]=1;p.coins+=t.value;return true;
 }
 const api={shopOf,gate,tier,friends,dress,decorate,migrate,read,write,free,upgrade,unlocked,bake,serve,price,buy,win,rewards,claim,day,recipes,toolPrices,costs,sum};
+api.market=require('./business')(api);
 if(typeof module!=='undefined')module.exports=api;else root.Pantry=api;
 })(globalThis);

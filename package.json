@@ -1,16 +1,16 @@
 {
   "name": "dessert-town",
-  "version": "7.0.0",
+  "version": "3.0.0-prototype.1",
   "private": true,
   "scripts": {
     "build": "node work/build.js && node work/web-build.js",
-    "test": "node work/build.js && node work/rules-test.js && node work/economy-test.js && node work/business-test.js && node work/arrival-test.js && node work/apprentice-test.js && node work/dsh-regression.js && node work/phase1.js && node work/phase2.js && node work/phase3.js && node work/phase4.js && node work/backup-test.js && node work/season-test.js && node work/progression-test.js && node work/layout.js",
+    "test": "node work/build.js && node work/rules-test.js && node work/economy-test.js && node work/island-test.js && node work/business-test.js && node work/island-touch.js && node work/arrival-test.js && node work/apprentice-test.js && node work/dsh-regression.js && node work/phase1.js && node work/phase2.js && node work/phase3.js && node work/phase4.js && node work/backup-test.js && node work/season-test.js && node work/progression-test.js && node work/layout.js",
     "simulate": "node work/build.js && node work/endurance.js 24",
-    "test:web": "node work/economy-test.js && node work/business-test.js docs/index.html && node work/arrival-test.js docs/index.html && node work/apprentice-test.js docs/index.html && node work/phase3.js docs/index.html && node work/progression-test.js docs/index.html"
+    "test:web": "node work/economy-test.js && node work/island-test.js && node work/business-test.js docs/index.html && node work/island-touch.js docs/index.html && node work/arrival-test.js docs/index.html && node work/apprentice-test.js docs/index.html && node work/phase3.js docs/index.html && node work/progression-test.js docs/index.html"
   },
   "devDependencies": {
     "playwright": "1.62.1",
     "sharp": "0.35.5"
   },
-  "description": "甜点小镇 · 三消与甜品街经营"
+  "description": "甜点小镇 · 等距小镇自由建设原型"
 }

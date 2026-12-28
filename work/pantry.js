@@ -35,6 +35,8 @@ function migrate(old={},total=60){
  p.coins=natural(old.coins)+gift*5;p.stats=record(old.stats);p.claimed=record(old.claimed);
  p.market=api.market.restore(old.market,p,old.version!==5);
  api.quests.restore(p,old.guide);
+ if(old.layout?.version===1&&Array.isArray(old.layout.items)&&old.layout.items.length<=155)
+  p.layout={version:1,items:old.layout.items.map(row=>Array.isArray(row)?row.slice(0,3):[])};
  p.today=record(old.today);p.endless=natural(old.endless);p.bonus=natural(old.bonus);
  return p;
 }
@@ -51,7 +53,8 @@ function read(storage,key,total){
 function write(storage,key,p){
  const data=JSON.stringify(p);
  storage.setItem(key,data);
- storage.setItem(key+'-backup',data);
+ // The primary write above is the commit. A full quota may prevent a duplicate.
+ try{storage.setItem(key+'-backup',data)}catch{}
 }
 const sum=a=>a.reduce((n,x)=>n+x,0);
 const stars=p=>sum(Object.values(p.stars));

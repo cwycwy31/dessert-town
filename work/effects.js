@@ -16,14 +16,11 @@ function settings(){
  modal('游戏设置','','完成',null,2,'','<div class="switches">'+Object.entries({music:'背景音乐',sound:'操作音效',vibrate:'触感震动',reduce:'减少动态效果'}).map(([k,t])=>'<button class="switch" data-set="'+k+'" role="switch" aria-checked="'+!!progress[k]+'">'+t+'<i></i></button>').join('')+'</div><small class="note">'+(navigator.vibrate?'震动效果取决于设备的系统设置。':'当前浏览器不支持震动。')+'</small>');
  if(view==='town'||view==='home')backupOptions();
  if(view==='town'){
-  const guide=document.createElement('button');
-  guide.className='switch';guide.type='button';guide.setAttribute('role','switch');
-  guide.innerHTML='经营引导<i></i>';guide.setAttribute('aria-checked',!progress.guide.quiet);
-  guide.onclick=()=>{
-   progress.guide.quiet=!progress.guide.quiet;save();
-   guide.setAttribute('aria-checked',!progress.guide.quiet);if(!tab){renderQuest();recenter(deskOpen)}
-  };
-  $('details').querySelector('.switches').append(guide)
+  const links=document.createElement('div');links.className='townLinks';
+  for(const [s,action] of [['选关地图',openMap],['挑战',()=>visit(3)],['营业账本',salesHistory]]){
+   const b=document.createElement('button');b.textContent=s;b.onclick=action;links.append(b)
+  }
+  $('details').append(links)
  }
  document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{
   const k=b.dataset.set;progress[k]=!progress[k];b.setAttribute('aria-checked',progress[k]);save();

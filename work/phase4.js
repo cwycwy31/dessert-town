@@ -6,7 +6,7 @@ p.on('pageerror',e=>{errors.push(e.message);console.log(e.stack?.slice(0,190))})
 await p.goto(pathToFileURL(path.resolve(process.argv[2]||'work/play/index.html')).href);
 const snap=async name=>{await p.waitForTimeout(300);await p.screenshot({path:'work/qa/'+name+'.png'})};
 const tap=k=>p.tap('[data-do="'+k+'"]');
-await p.tap('#start');await p.tap('#village');await tap('tab-3');await snap('events');
+await p.tap('#town .audio');await p.tap('.townLinks button:nth-child(2)');await snap('events');
 await tap('mode-4');assert(await p.isVisible('.shelf'));
 await p.evaluate(()=>{progress.reduce=true;progress.sold[0]=progress.sold[1]=progress.sold[2]=1;visit(3)});
 for(const [k,id] of [[2,-3],[4,-1],[3,-2],[1,0]]){

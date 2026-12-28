@@ -28,13 +28,13 @@ console.log('PASS grade thresholds across 60 levels, no automatic boosts, no gra
     return r.bottom>innerHeight+1||r.top<0||r.left<0||r.right>innerWidth+1||!document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)?.closest(s)
    })
   },list);
-  await tap('#start');
+  await p.waitForSelector('#town.on');
   for(const [width,height] of [[320,568],[375,667],[390,844],[414,896],[768,1024]]){
    await p.setViewportSize({width,height});
    // Chrome delivers viewport changes asynchronously, especially while decoding the cover.
    await p.waitForFunction(([w,h])=>innerWidth===w&&innerHeight===h&&
     Math.abs(document.querySelector('.app').getBoundingClientRect().width-390*Math.min(w/390,h/694))<.1,[width,height]);
-   assert.deepEqual(await check(['#trade','#myBook','#village','#routeGo','#budget','#town .audio']),[]);
+   assert.deepEqual(await check(['#trade','#myBook','#village','#warehouse','#townHome','#wardrobe','#town .audio']),[]);
    await tap('#trade');await p.waitForTimeout(270);
    assert.deepEqual(await check(['#oven','#recipe','#pause','#starGuide','#helper','#hint',...['row','plus','paint','jar'].map(k=>'[data-tool='+k+']')]),[]);
    const fits=await p.evaluate(()=>{

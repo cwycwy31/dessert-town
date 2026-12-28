@@ -15,7 +15,7 @@ console.log('500 starts and',n,'combinations pass');
 try{const errors=[];
 const p=await browser.newPage({viewport:{width:390,height:750},hasTouch:true});p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(8000);
 await p.goto(pathToFileURL(path.resolve(process.argv[2]||'work/play/index.html')).href);
-await p.tap('#start');await p.tap('#trade');await p.waitForTimeout(300);
+await p.waitForSelector('#town.on');await p.tap('#trade');await p.waitForTimeout(300);
 const data=await p.evaluate(async()=>{
  const board=$('board'),B=board.getBoundingClientRect(),unit=B.width/8;
  const result={samples:0,x:0,fall:0,up:0,decoded:$('bgMusic').duration,live:!$('bgMusic').paused};

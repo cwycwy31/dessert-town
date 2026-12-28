@@ -6,7 +6,7 @@ function buddyArt(k,sz,look=progress.aprons[k],mood='calm'){
  '<i class="face"><i class="blush"></i><i class="blush right"></i><i class="eye"></i><i class="eye right"></i><i class="smile"></i></i><i class="hat"></i><i class="bowTie"></i></span>';
 }
 function homeFriend(){
- $('wardrobe').innerHTML=buddyArt(progress.buddy,38);
+ $('wardrobe').setAttribute('aria-label','小镇等级与伙伴衣橱');
 }
 function panelBuddy(mood){
  $('modalIcon').style.setProperty('--icon','none');

@@ -1,82 +1,101 @@
-// A seeded, painted backdrop. Everything is drawn in the same units as the interactive shops.
-function paintGround(canvas){
- const n=parcSize,r=n/2,g=canvas.getContext('2d');
- canvas.width=canvas.height=n*2;g.scale(2,2);g.translate(r,r);
- let seed=1837;
- const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
- const oval=(x,y,w,h,c)=>{g.beginPath();g.ellipse(x,y,w,h,0,0,2*Math.PI);g.fillStyle=c;g.fill()};
- const stroke=(p,c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.stroke(p)};
- const line=(d,c,w)=>stroke(new Path2D(d),c,w);
- g.lineJoin=g.lineCap='round';
- g.fillStyle='#bade82';g.fillRect(-r,-r,n,n);
- for(let k=0;k<590;k++)oval(rand()*n-r,rand()*n-r,rand()*34+10,rand()*16+6,k%2?'#faf7970d':'#6fbc7208');
- // Paths join the square to the residential lane, orchard and river landing.
- const ways=new Path2D();
- for(const [a,b] of edges){ways.moveTo(...pixel(a));ways.lineTo(...pixel(b))}
- function paths(){
-  stroke(ways,'#97c56d',28);stroke(ways,'#f4d29a',26);stroke(ways,'#ffedc6',23);
-  g.setLineDash([1.4,16,1,24]);stroke(ways,'#e5b77e55',2);g.setLineDash([]);
+// Paint terrain in tile space, then use the same 2:1 projection as the mesh camera.
+const groundSize=35;
+const rectPath=(c,x,y,w,h,r)=>{c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h)};
+let terrainCache;
+function meadow(){
+ if(terrainCache)return terrainCache;
+ const el=document.createElement('canvas'),scale=32,s=groundSize;
+ el.width=el.height=2*s*scale;
+ const c=el.getContext('2d');c.scale(scale,scale);c.translate(s,s);
+ let seed=42422;
+ const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+ const oval=(x,y,w,h,color)=>{
+  c.beginPath();c.ellipse(x,y,w,h,0,0,Math.PI*2);c.fillStyle=color;c.fill()
+ };
+ c.fillStyle='#b9d975';c.fillRect(-s,-s,2*s,2*s);
+ for(let i=0;i<4800;i++){
+  const x=(random()-.5)*2*s,y=(random()-.5)*2*s,r=random()*2+.15;
+  const grad=c.createRadialGradient(x,y,0,x,y,r);
+  grad.addColorStop(0,i%2?'#fbf9892b':'#7cb95026');grad.addColorStop(1,i%2?'#fbf98900':'#7cb95000');
+  c.fillStyle=grad;c.fillRect(x-r,y-r,r*2,r*2)
  }
- paths();
- for(const [j,[x,y,w]] of plots.entries()){
-  if(!progress.built[j])continue;
-  oval(x,y-3,w*.53,w*.218,'#efcb94');
-  oval(x,y-5,w*.53,w*.217,'#ffedc6')
+ for(let n=0;n<15500;n++){
+  const x=(random()-.5)*2*s,y=(random()-.5)*2*s;
+  c.save();c.translate(x,y);c.rotate(-.8);
+  oval(0,0,.085,.038,'#6b9d473b');
+  if(n%5===0)for(let v of [-1,0,1]){
+   c.fillStyle=v?'#81b651':'#73af45';c.beginPath();c.moveTo(.02,0);
+   c.lineTo(v*.11,-.14);c.lineTo(v*.065,.018);c.fill()
+  }
+  if(n%17===0)for(let k=0;k<4;k++)oval(random()*.48,random()*.32,.058,.078,k?'#fff5c7':'#ffbc3f');
+  c.restore()
  }
- oval(0,1,48,27,'#f1cc94');oval(0,-1,48,27,'#ffedc6');
- const river=new Path2D();river.moveTo(-r-10,waterline(-r-10));
- for(let x=-r;x<=r+10;x+=3)river.lineTo(x,waterline(x));
- for(const [c,w] of [['#93c86a',81],['#f4cc8e',76],['#ffeab5',72],['#a0eddf',67],['#62d2d8',59],['#51c6d9',40]])stroke(river,c,w);
- for(let k=0;k<148;k++){
-  const x=rand()*n-r,y=waterline(x)+(rand()-.5)*58;
-  oval(x,y,rand()*6+1,.5+rand()*.6,rand()<.6?'#d6fcf791':'#318c982b');
-  if(k%17===0){oval(x,y,5,2.1,'#73a989');oval(x-1,y-1,4,1.5,'#b6d19d');oval(x,y-2,1.8,1.7,'#fff6da')}
+ // A shallow scalloped bank keeps the channel fully inside its reserved cells.
+ const bank=(x,edge)=>edge+.055*Math.sin(x*1.8)+.048*Math.sin(x*3);
+ for(const [grow,color] of [[.27,'#87bf62'],[.167,'#e8c268'],[.086,'#ffdf96'],[0,'#96e8d8'],[-.15,'#66d3d1'],[-.38,'#53c0ce']]){
+  c.beginPath();
+  for(let x=-s;x<s+.1;x+=.1)c.lineTo(x,bank(x,7-grow));
+  for(let x=s;x>-s-.1;x-=.1)c.lineTo(x,bank(x,10+grow));
+  c.fillStyle=color;c.fill()
  }
- g.save();g.translate(0,waterline(0));
- g.fillStyle='#337e7350';g.fillRect(-19,-40,47,103);
- for(let i=-6;i<=6;i++){
-  g.fillStyle=i%2?'#cc9767':'#e3b283';g.fillRect(-21,i*7.8-4,42,7.8);
-  g.fillStyle='#ffdb9e';g.fillRect(-21,i*7.8-4,42,1.1)
- }
- for(const s of [-1,1]){
-  g.fillStyle='#966a49';g.fillRect(s*21-2,-54,4,104);
-  g.fillStyle='#efc592';g.fillRect(s*21-1.5,-54,3,104);
-  for(const i of [-1,0,1]){g.fillStyle='#99674b';g.fillRect(s*21-3.5,i*46-10,7,13);oval(s*21,i*46-10,4.5,2,'#f2cba1')}
- }
- g.restore();
- // Low contrast paving follows the exact centrelines used by the path finder.
- for(const [a,b] of edges){
-  if(b==='bridge')continue;
-  const segment=streetPath(a,b);
-  for(let s=7;s<segment.length-5;s+=10){
-   const [x,y]=segment.at(s/segment.length);
-   const side=(rand()-.5)*13;
-   oval(x+side,y+(rand()-.5)*8,2+rand()*3,1.7,'#e9bf8759');
+ for(let i=0;i<500;i++){
+  const x=(random()-.5)*2*s,y=7.23+2.54*random();
+  oval(x,y,random()*.18+.03,.021,i%2?'#baf2dc8a':'#289eac5c');
+  if(i%13===0&&absDist(x-5.5)>1.5){
+   oval(x,y,.18,.15,'#439f9a');oval(x,y-.046,.162,.15,'#84c954');
+   if(i%3)oval(x,y-.09,.082,.082,'#fffadb')
   }
  }
- function tufts(x,y){
-  g.save();g.translate(x,y);
-  line('M-4 -3l2 3m2 -4v3m4 -1 2 -2','#68a84861',1.4);
-  if(rand()<.22){oval(-4,-4,1.9,1.6,'#fff8d8');oval(2,-3,1.6,1.7,'#e3ab64')}g.restore()
+ terrainCache=el;return el
+}
+function absDist(x){return Math.abs(x)}
+function paintRoads(scene,el=document.createElement('canvas')){
+ const pixels=36;if(el.width!==36*pixels)el.width=el.height=36*pixels;
+ const c=el.getContext('2d');c.resetTransform();c.clearRect(0,0,el.width,el.height);c.scale(pixels,pixels);c.translate(18,18);
+ c.lineCap=c.lineJoin='round';
+ const path=new Path2D();
+ for(const [a,b] of scene.links){
+  path.moveTo(a[0]+.5,a[1]+.5);path.lineTo(b[0]+.5,b[1]+.5)
  }
- const occupied=(x,y)=>Math.abs(y-waterline(x))<46||plots.some(([a,b,w])=>Math.abs(x-a)<w*.58&&y>b-w&&y<b+w*.2)||g.isPointInStroke(ways,(x+r)*2,(y+r)*2);
- g.lineWidth=31;
- for(let k=0;k<1160;k++){
-  const x=rand()*n-r,y=rand()*n-r;
-  if(!occupied(x,y)&&Math.hypot(x,y)>47)tufts(x,y)
+ for(const [k,[a,b]] of scene.doors){
+  path.moveTo(a+.5,b+.5);
+  path.lineTo(a+(k==='farm'?.5:-.15),b+(k==='farm'?-.1:0))
  }
- const grove=[[-49,-207,1.15,2],[29,-202,.85,3],[-37,-97,.72,3],[41,-102,.72,0],[-150,-89,.76,0],[143,-79,.86,2],[130,97,.56,3],[-173,-161,1.1,2],[8,-190,.9,3],[161,-124,.87,2],[-152,44,.77,3],[153,32,.8,1],[-128,249,.8,0],[-94,240,.86,3],[76,276,.89,1],[143,254,.91,2]];
- for(let x=-515;x<535;x+=43)for(let y=-470;y<520;y+=49){
-  const a=x+rand()*30,b=y+rand()*33;
-  if(Math.abs(a)<188&&b>-267&&b<284||occupied(a,b)||rand()<.44||grove.some(([x,y])=>Math.hypot(a-x,b-y)<41))continue;
-  grove.push([a,b,.68+rand()*.73,[0,2,0,3,0,2,1][Math.floor(rand()*7)]])
+ for(const [color,width] of [['#63964f77',1.18],['#b47e46',1.03],['#e9b978',.96],['#f8d699',.84]]){
+  c.strokeStyle=color;c.lineWidth=width;c.stroke(path)
  }
- grove.sort((a,b)=>a[1]-b[1]);
- const canopy=grove.map(([x,y,s,k])=>{
-  const id=[10,9,11,8][k],size=(k===2?45:54)*s;
-  oval(x,y,size*.38,size*.13,'#57763435');
-  return groveArt(x,y,size,id)
- });
- $('landmarks').insertAdjacentHTML('beforeend',canopy.join(''));
-
+ for(const [x,y] of scene.roads.values()){
+  for(let i=0;i<2;i++)for(let j=0;j<2;j++){
+   const n=Math.abs(46*x+13*y+3*i+7*j);
+   c.fillStyle=['#ffdfa8','#ffe5ad','#f5cc90','#ffe0a0','#f6d29b'][n%5];
+   rectPath(c,x+i*.424+.092,y+j*.424+.092,.384,.384,.082);c.fill()
+  }
+ }
+ return el
+}
+function paintTerrain(c,m,t){
+ const {project}=TownGrid;
+ c.save();
+ c.transform(22,11,-22,11,0,0);
+ // Mirror the outer margins at wide zoom so the bank never ends in the viewport.
+ const [a,b]=worldTile(m,{x:195,y:m.h/2}),extent=(390/4+m.h/2)/(22*m.z);
+ const s=groundSize;
+ for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){
+  if(Math.abs(a-i*2*s)>s+extent||Math.abs(b-j*2*s)>s+extent)continue;
+  c.save();c.translate(i*2*s,j*2*s);c.scale(i?-1:1,j?-1:1);c.drawImage(m.grass,-s,-s,2*s,2*s);c.restore()
+ }
+ if(!lowMotion.matches)for(let i=-15;i<16;i++) {
+  c.fillStyle='#e0fff6ad';c.fillRect(i+Math.sin(t/1250+i)*.32,8.5+1.1*Math.sin(i*12.6+i*3.3),.38,.04)
+ }
+ c.drawImage(m.roads,-18,-18,36,36);
+ if(m.edit){
+  const [min,max]=TownGrid.bounds;c.strokeStyle='#fcffe682';c.lineWidth=.039;
+  c.beginPath();for(let k=min;k<=max;k++){
+   c.moveTo(k,min);c.lineTo(k,max);c.moveTo(min,k);c.lineTo(max,k)
+  }c.stroke();c.lineWidth=.14;c.strokeStyle='#fff6d1';c.strokeRect(min,min,max-min,max-min);
+  const [k,x,y]=m.edit.item,[a,b]=TownGrid.sizes[k];
+  const ok=m.edit.valid;c.fillStyle=ok?'#42d14ddd':'#f3413de0';c.strokeStyle=ok?'#116b39':'#b82326';c.lineWidth=.069;
+  for(let i=x;i<x+a;i++)for(let j=y;j<y+b;j++){c.fillRect(i,j,1,1);c.strokeRect(i,j,1,1)}
+ }
+ c.restore()
 }

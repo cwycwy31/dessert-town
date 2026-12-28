@@ -25,10 +25,6 @@
 .gradeTable div{display:flex;align-items:center;padding:9px;gap:3px;color:#765335;font-size:14px}
 .gradeTable .possible{background:#ffebaf;border-radius:6px}
 .gradeTable b{margin-left:auto}
-#town #trade{flex-direction:column;gap:2px}
-#town #trade small{border:0;padding:0;line-height:1.15}
-#town #trade b{font-size:18px}
-#town #trade{background:#337a49;box-shadow:0 3px #235d39}
 #trayOrder{position:absolute;left:51.7%;top:67%;translate:-50% -100%;line-height:0}
 .wonStars{display:flex;align-items:center;justify-content:center;gap:5px;margin:3px 0 7px}
 .wonStars i{width:34px;height:34px}

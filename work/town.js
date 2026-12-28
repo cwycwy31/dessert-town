@@ -11,12 +11,14 @@ function visit(k=0,open=false){
  if(!k&&shop<5)order=M.menu(progress,shop);
  show('town');if(!k)recenter(deskOpen,false)
 }
-safeBind('village',()=>{if(!$('shopMenu').hidden){$('shopMenu').hidden=true;return}pop();deskOpen=false;drawTown();recenter();$('shopMenu').hidden=false});
+safeBind('village',showCatalog);
+safeBind('townHome',()=>{const m=parkMap;if(!m)return;closeDrawers(m);recenter()});
+safeBind('warehouse',()=>visit(2));
 safeBind('closeBusiness',()=>{$('shopMenu').hidden=true});
 safeBind('ledgerBack',()=>visit());
-safeBind('townDay',salesHistory);
+
 safeBind('visit',()=>visit());safeBind('events',()=>visit(3));safeBind('myRecipes',()=>visit(1));
-safeBind('budget',()=>visit(2));
+
 function panelPic(i){$('modalIcon').style.setProperty('--icon','none');$('modalIcon').innerHTML=dessertArt(i,90)}
 function changeShop(i,j){
  shop=i;
@@ -32,12 +34,13 @@ function storeView(){
 function drawTown(keep=false){
  const el=$('townContent'),y=keep?el.scrollTop:0;
  $('town').classList.toggle('inPark',tab===0);
- $('budget').innerHTML=svg('star')+' '+P.free(progress)+'<i class="coinMark" aria-hidden="true"></i>'+fmt(progress.coins);
- $('budget').classList.toggle('largeCount',progress.coins>=10000);
- $('budget').setAttribute('aria-label','可用 '+P.free(progress)+' 星，'+progress.coins+' 金币。打开食材背包');
- homeFriend();
- $('townDay').innerHTML='<b>甜点小镇</b><small>营业账本 ›</small>';
- $('menuLinks').innerHTML=tab?'':[0,2,3,4].map(i=>button('tab-'+i,pic([10,5,7,4,9][i],41)+['店铺','','背包','挑战','任务'][i],'townTab')).join('');
+ $('budget').textContent=fmt(progress.coins);
+ $('budget').classList.toggle('largeCount',fmt(progress.coins).length>6);
+ $('starsHeld').textContent=P.free(progress);
+ const level=P.sum(progress.built)+progress.market.field-1;
+ $('wardrobe').innerHTML='<span>Lv.</span>'+level;
+ $('wardrobe').setAttribute('aria-label','小镇等级 '+level+'，查看伙伴');
+ $('trade').innerHTML='<b>三消 · 第 '+nextStage()+' 关</b><small>'+svg('star')+' 星星 '+image('candy')+' 紫莓糖</small>';
  $('townNav').innerHTML=tab===0?'':counter.map((x,i)=>button('tab-'+i,pic([10,5,7,4,9][i],37)+x,'townTab'+(i===tab?' active':''))).join('');
  if(!tab){el.className='park';refreshDistrict(el);return}
  el.className='ledger';

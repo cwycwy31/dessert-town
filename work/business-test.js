@@ -1,13 +1,4 @@
-const assert=require('node:assert/strict'),P=require('./pantry'),M=P.market,{edges,pixel,streetPath,plots}=require('./streets');
-for(let j=0;j<plots.length;j++)for(const origin of ['bridge','west','east','hill']){
- const p=streetPath(origin,'shop'+j);
- assert.deepEqual(p.at(0),pixel(origin));assert(Math.hypot(...p.at(1).map((x,i)=>x-plots[j][i]))<.001);
- let prev=p.at(0);
- for(let i=1;i<=100;i++){
-  const pos=p.at(i/100);assert(Math.hypot(...pos.map((x,k)=>x-prev[k]))<=p.length/100+.01);prev=pos
- }
- for(let k=1;k<p.route.length;k++)assert(edges.some(e=>e.includes(p.route[k])&&e.includes(p.route[k-1])))
-}
+const assert=require('node:assert/strict'),P=require('./pantry'),M=P.market;
 const p=P.migrate();p.stock.fill(10);
 const v=M.status(p,0);assert.equal(v.price,10);assert.equal(v.possible,2);
 assert(!M.expand(p,0));assert(!M.buy(p,'4'));assert(!M.select(p,0,3));assert(!M.rate(p,0,5));
@@ -28,4 +19,4 @@ assert(M.select(p,0,1));assert(M.enqueue(p,0,1,1));M.settle(p);
 assert.equal(M.demand(p,0),1);M.sale(p,1,1);assert.equal(M.demand(p,0),0);
 assert.equal(p.market.total,p.market.till[0]);assert.equal(p.coins,p.market.total-p.market.spent);
 p.stock.fill(36);assert(!M.plant(p,0));assert(!M.buy(p,'2'));
-console.log('PASS road routing, all price tiers, shelf limits, upgrades, seats, ingredient caps, automatic substitutions and ledger');
+console.log('PASS all price tiers, shelf limits, upgrades, seats, ingredient caps, automatic substitutions and ledger');

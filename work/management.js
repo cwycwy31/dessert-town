@@ -10,11 +10,10 @@ function inspectProject(j){
 }
 function buildProject(j){
  const p=progress;
+ if(j<5&&!p.built[j]&&parkMap)return selectAsset(parkMap,'shop'+j);
  if(!P.upgrade(p,j))return;
  save();deskOpen=false;drawTown();recenter(false);
  counterCue('coins');toast(siteName(j)+' · '+(j===5?'每次收获 5 份':p.built[j]===2?'双层烤箱开工了':'可以开工了'));
- const el=document.querySelector(j===5?'.orchard':'[data-do="house-'+j+'"]');
- if(!lowMotion.matches&&el)el.animate([{scale:.84},{scale:1.06},{scale:1}],{duration:560})
 }
 function construction(j){
  const plan=P.project(progress,j);
@@ -65,14 +64,6 @@ function harvest(){
  const r=M.collect(progress);if(!r)return;
  save();deskOpen=false;drawTown();recenter();counterCue('leaves');
  toast(supplies[r[0]]+' +'+r[1]+'　饼干粉 +'+r[2])
-}
-function shopEffect(j,label){
- if(!parkMap)return;
- const el=document.createElement('span'),[x,y]=plots[j];
- el.textContent=label;el.className='floatReceipt';el.style.cssText=position(x,y-90,990);
- $('frontages').appendChild(el);
- const motion=el.animate([{opacity:1,transform:'translateY(0)'},{opacity:1,offset:.65},{opacity:0,transform:'translateY('+(lowMotion.matches?0:-29)+'px)'}],{duration:1050,easing:'ease-out'});
- motion.onfinish=()=>el.remove();
 }
 function marketDialog(title,desc,actions,label='返回店铺',fn=null,id=shop){
  modal(title,desc,label,fn,1,'','<div class="shopOptions">'+actions+'</div>');

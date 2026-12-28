@@ -5,7 +5,7 @@ const p=await browser.newPage({viewport:{width:390,height:750},hasTouch:true}),e
 p.on('pageerror',e=>{errors.push(e.message);console.log(e.stack.slice(0,250))});p.setDefaultTimeout(4000);
 await p.goto(pathToFileURL(path.resolve(process.argv[2]||'work/play/index.html')).href);
 const snap=async name=>{await p.waitForTimeout(320);await p.screenshot({path:'work/qa/'+name+'.png'})};
-await p.tap('#start');await p.tap('#village');await p.tap('#homePath');await snap('path');
+await p.tap('#town .audio');await p.tap('.townLinks button:first-child');await snap('path');
 await p.tap('[data-id="2"]');assert(await p.isVisible('#toast'));await p.tap('#next');assert.equal(await p.locator('.stage').count(),10);await p.tap('#locate');
 await p.tap('[data-id="1"]');await snap('preview');await p.tap('#modalNext');await snap('newGame');
 await p.evaluate(()=>{progress.reduce=true});

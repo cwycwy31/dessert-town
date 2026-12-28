@@ -54,7 +54,7 @@ function shelves(){
  return '<h2>甜点图鉴　'+p.book.filter(Boolean).length+' / 60</h2><p>通过主线获得配方 · 亲手烘焙点亮图鉴</p><div class="shelfTabs">'+shops.map((x,i)=>button('shelf-'+i,pic(i+10,39)+'<small>'+x.slice(0,2)+'</small>','tabShop'+(i===shelf?' chosen':''))).join('')+'</div><div class="shelf">'+ids.map(i=>button('dish-'+i,dessertArt(i,70)+'<b>'+dishes[i]+'</b><small>'+(p.sold[i]?'读故事 · 已售 '+p.sold[i]:p.book[i]?'已制作':P.unlocked(p,i)?'可以烘焙':lockHint(i))+'</small>','plate '+(P.unlocked(p,i)?'':'unknown'))).join('')+'</div>';
 }
 function chooseDecor(j){
- modal(shops[j]+' · 装饰','选择喜欢的外观，随时可以更换。','完成',null,1,'','<div class="styles">'+['蜜糖灯串','樱花小院','冬日雪屋'].map((label,i)=>'<button class="themePick style'+i+'" data-style="'+i+'" aria-pressed="'+(progress.decor[j]===i)+'">'+miniature(j,74)+label+'</button>').join('')+'</div>');
+ modal(shops[j]+' · 装饰','选择喜欢的外观，随时可以更换。','完成',null,1,'','<div class="styles">'+['蜜糖灯串','樱花小院','冬日雪屋'].map((label,i)=>'<button class="themePick style'+i+'" data-style="'+i+'" aria-pressed="'+(progress.decor[j]===i)+'">'+miniature(j,74,i)+label+'</button>').join('')+'</div>');
  $('modalIcon').style.setProperty('--icon','none');$('modalIcon').innerHTML=miniature(j,90);
  for(const b of document.querySelectorAll('[data-style]'))b.onclick=()=>{
   if(!P.decorate(progress,j,Number(b.dataset.style)))return;

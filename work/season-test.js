@@ -36,8 +36,8 @@ try{
  await page.goto(pathToFileURL(path.resolve(process.argv[2]||'work/play/index.html')).href);
  const snap=async k=>{await page.waitForTimeout(295);await page.screenshot({path:'work/qa/'+k+'.png'})};
  const tap=sel=>page.tap(sel);
- await tap('#start');await tap('#wardrobe');await snap('closet');await tap('[data-pet="2"]');await tap('#leaveCloset');
- await tap('#village');await tap('#homePath');
+ await page.waitForSelector('#town.on');await tap('#wardrobe');await snap('closet');await tap('[data-pet="2"]');await tap('#leaveCloset');
+ await tap('#town .audio');await tap('.townLinks button:first-child');
  for(let i=1;i<6;i++){await tap('#next');await snap('zone'+i);assert.equal(await page.locator('.stage').count(),10)}
  const won=async skip=>{
    const result=page.evaluate(async()=>{
@@ -56,11 +56,11 @@ try{
  await page.evaluate(()=>{progress.reduce=false});
  await page.evaluate(()=>{startLevel(1);state.counts={...state.goals};finishTurn(state);startLevel(3)});
  await page.waitForTimeout(900);assert(await page.evaluate(()=>ready()&&state.id===3));
- await page.evaluate(data=>{progress=data;save();show('home')},p);
- await tap('#start');await tap('#wardrobe');await tap('[data-pet="1"]');await tap('[data-fabric="1"]');await snap('closet2');await tap('#modalNext');
- await tap('[data-do=house-0]');await tap('[data-do=decor]');await tap('[data-style="1"]');await snap('styles');await tap('#modalNext');await page.reload();
+ await page.evaluate(data=>{progress=data;save();leaveDistrict();visit()},p);
+ await page.waitForSelector('#town.on');await tap('#wardrobe');await tap('[data-pet="1"]');await tap('[data-fabric="1"]');await snap('closet2');await tap('#modalNext');
+ await page.evaluate(()=>changeShop(0));await tap('[data-do=decor]');await tap('[data-style="1"]');await snap('styles');await tap('#modalNext');await page.reload();
  assert(await page.evaluate(()=>progress.buddy===1&&progress.aprons[1]===1&&progress.decor[0]===1));
- await tap('#start');await tap('#myBook');await tap('[data-do=shelf-4]');await tap('[data-do=dish-59]');await tap('#modalNext');
+ await page.waitForSelector('#town.on');await tap('#myBook');await tap('[data-do=shelf-4]');await tap('[data-do=dish-59]');await tap('#modalNext');
  await snap('recipe59');await tap('[data-do=bake]');await page.waitForFunction(()=>progress.sold[59]===2,null,{timeout:15000});
  assert(await page.evaluate(()=>progress.sold[59]===2));
  await page.evaluate(()=>{startLevel(34)});await snap('conveyor');

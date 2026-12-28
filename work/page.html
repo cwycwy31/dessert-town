@@ -36,16 +36,19 @@
  </section>
  <section id="town" class="screen">
    <header>
-    <button id="wardrobe" aria-label="伙伴衣橱"></button>
-    <button id="townDay" aria-label="小镇营业记录"></button>
-    <button id="budget"></button><button class="audio" aria-label="游戏设置"></button>
+    <button id="wardrobe"></button>
+    <div class="stash"><svg class="isoStar"><use href="#star"/></svg><b id="starsHeld"></b></div>
+    <div class="stash"><i class="doubloon"></i><b id="budget"></b></div>
+    <button class="audio" aria-label="游戏设置"></button>
     <button id="ledgerBack" aria-label="回到小镇"><svg><use href="#back"/></svg>小镇</button>
    </header>
    <div id="townContent"></div>
    <nav id="pier" aria-label="小镇导航">
-     <button id="village"><svg viewBox="0 0 28 28"><path d="M4 12v12h20V12M2 11l3-7h18l3 7q-3 5-6 0-3 5-6 0-3 5-6 0-3 5-6 0ZM11 24v-7h6v7"/></svg>管理</button>
-     <button id="trade"><b></b><small></small></button>
-     <button id="myBook"><svg viewBox="0 0 28 28"><path d="M2 5Q9 3 14 7Q19 3 26 5V24Q18 22 14 25Q10 22 2 24ZM14 7V25"/></svg>图鉴</button>
+     <button id="townHome"><svg viewBox="0 0 42 42"><path fill="#ffe1a2" d="M7 18h28v19H7Z"/><path fill="#de5442" d="M3 19 8 6h26l5 13v2q-4 6-9 0-4 6-9 0-4 6-9 0-4 6-9 0Z"/><path stroke="none" fill="#fff1c1" d="m14 7-3 12h6L19 7m5 0 1 12h6L28 7"/><path fill="#a86437" d="M17 37v-6a4 4 0 0 1 8 0v6Z"/></svg>小镇</button>
+     <button id="village"><svg viewBox="0 0 42 42"><path fill="#c27c3d" d="M5 32 26 12l6 6L11 38q-7-1-6-6Z"/><path fill="#7790aa" d="M10 10q7-9 15-4l12 12-9 10-6-6 1-4q-6-8-13-8Z"/><path fill="#b9d1e7" d="m38 18 3 4-9 10-5-5Z"/></svg>建造</button>
+     <button id="warehouse"><svg viewBox="0 0 42 42"><path fill="#de974b" d="M4 9h34v27H4Z"/><path stroke="#914d25" d="M14 12v20m14-20v20M6 11l30 22"/><path fill="#ffd081" d="M3 6h36v6H3Zm0 24h36v7H3Z"/></svg>仓库</button>
+     <button id="myBook"><svg viewBox="0 0 42 42"><path fill="#74a56a" d="M3 8h36v29H3Z"/><path fill="#fff2c9" d="M6 5q8-2 15 3 7-5 15-3v27q-8-2-15 2-7-4-15-2ZM21 8v26"/><path stroke="#c58250" d="M10 13h7m-7 6h7m-7 6h7m9-1h6"/><path fill="#fb6c50" d="M25 13q4-4 8 0t-4 7q-5-4-4-7Z"/></svg>图鉴</button>
+     <button id="trade"></button>
    </nav>
    <div id="shopMenu" hidden>
     <div class="menuHead"><b>小镇经营</b><button id="how">玩法</button><button id="closeBusiness" aria-label="收起">×</button></div>

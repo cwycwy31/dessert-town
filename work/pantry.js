@@ -35,6 +35,12 @@ function migrate(old={},total=60){
  p.coins=natural(old.coins)+gift*5;p.stats=record(old.stats);p.claimed=record(old.claimed);
  p.market=api.market.restore(old.market,p,old.version!==5);
  api.quests.restore(p,old.guide);
+ if(old.orchard?.version===2&&Array.isArray(old.orchard.items)&&old.orchard.items.length<=961)
+  p.orchard={version:2,items:old.orchard.items.map(row=>Array.isArray(row)?row.slice(0,3):[])};
+ p.plots=Array.from({length:3},(_,i)=>{
+  const src=old.plots?.[i],crop=Math.min(4,natural(src?.crop));
+  return {crop,ripe:crop?Math.min(natural(src?.ripe),Date.now()+4800):0}
+ });
  if(old.layout?.version===1&&Array.isArray(old.layout.items)&&old.layout.items.length<=155)
   p.layout={version:1,items:old.layout.items.map(row=>Array.isArray(row)?row.slice(0,3):[])};
  p.today=record(old.today);p.endless=natural(old.endless);p.bonus=natural(old.bonus);

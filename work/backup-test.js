@@ -24,7 +24,7 @@ for(const [w,h] of [[320,568],[390,844],[430,932],[1366,768]]){
   const err=[];for(let tab=0;tab<5;tab++){
    visit(tab);
    const body=$('townContent');if(body.scrollWidth>body.clientWidth+2||!tab&&body.scrollHeight>body.clientHeight+3)err.push([tab,body.scrollWidth,body.scrollHeight]);
-   if(!tab&&(!parkMap.scene.ok||!parkMap.scene.doors.has('shop1')||!$('townStage').clientWidth))err.push('missing store');
+   if(!tab&&(!parkMap.scene.ok||parkMap.scene.doors.size!==1||!progress.built[1]||!$('townStage').clientWidth))err.push('missing store');
   }return err;
  });assert.deepEqual(bad,[]);
 }

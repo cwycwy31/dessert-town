@@ -1,16 +1,30 @@
 // Shop and farm share the same construction costs as the guidance and reward screen.
+let activeField='farm';
+function fieldState(k=activeField){
+ return k==='farm'?progress.market:progress.plots[G.fields.indexOf(k)-1]
+}
+// Both the original and the three separately located beds use the same
+// planting/harvest code, timers, yields and inventory limits.
+function useField(op){
+ const p=progress,bed=fieldState();
+ if(bed===p.market)return op(p);
+ const market={...p.market,...bed},result=op({...p,market});
+ if(result){bed.crop=market.crop;bed.ripe=market.ripe;p.market.harvest=market.harvest}
+ return result
+}
 function projectBenefit(j){
  if(j===5)return '每次收获 3 → 5 份，成熟更快';
  if(!progress.built[j])return '解锁'+dishes[j*2]+'和独立烤箱';
  return '烤位 2 → 4，每份多赚 4 金'
 }
 function inspectProject(j){
+ if(j>0&&j<5)return visit();
  if(j===5){deskOpen=true;shop=5;drawTown();recenter(true)}
  else changeShop(j)
 }
 function buildProject(j){
  const p=progress;
- if(j<5&&!p.built[j]&&parkMap)return selectAsset(parkMap,'shop'+j);
+ if(j>0&&j<5)return;
  if(!P.upgrade(p,j))return;
  save();deskOpen=false;drawTown();recenter(false);
  counterCue('coins');toast(siteName(j)+' · '+(j===5?'每次收获 5 份':p.built[j]===2?'双层烤箱开工了':'可以开工了'));
@@ -44,25 +58,26 @@ function shopDesk(){
  (m.seats[j]<2?button('expand','加座','op'):'')+(level===2?button('decor','外观','op'):'')+'</div>'+(level===1?construction(j):'')
 }
 function farmDesk(){
- const p=progress,m=p.market;
- const top='<div class="deskTop"><b>河畔农田</b><small>Lv.'+m.field+' · 同收饼干粉 × '+M.cropYield(p)+'</small>'+closeDesk+'</div>';
+ const p=progress,m={...p.market,...fieldState()};
+ const top='<div class="deskTop"><b>农田</b><small>Lv.'+m.field+' · 同收饼干粉 × '+M.cropYield(p)+'</small>'+closeDesk+'</div>';
  const opts=m.crop?'<div class="fieldCrop">'+image(C.TYPES[m.crop-1])+supplies[m.crop-1]+(m.ripe>Date.now()?'<span data-grow></span>':button('collect','收获'))+'</div>':
  '<div class="plantChoices">'+supplies.slice(0,4).map((t,i)=>button('sow-'+i,image(C.TYPES[i])+'<span>'+t+' × '+p.stock[i]+'</span>','seedChoice')).join('')+'</div>';
  return top+opts+(m.field<2?construction(5):'')
 }
-function farmChoices(){
- const m=progress.market;
+function farmChoices(k='farm'){
+ activeField=k;
+ const m={...progress.market,...fieldState()};
  if(m.crop&&m.ripe<=Date.now())return harvest();
  if(!m.crop&&Q.current(progress).action==='plant'&&!m.harvest&&!progress.guide.quiet)return sow(0);
  inspectProject(5)
 }
 function sow(k){
- if(!M.plant(progress,k)){toast('这两样食材已满');return}
- save();deskOpen=false;drawTown();recenter();counterCue('leaves')
+ if(!useField(p=>M.plant(p,k))){toast('这两样食材已满');return}
+ save();if(deskOpen){deskOpen=false;drawTown();recenter()}else drawTown();counterCue('leaves')
 }
 function harvest(){
- const r=M.collect(progress);if(!r)return;
- save();deskOpen=false;drawTown();recenter();counterCue('leaves');
+ const r=useField(p=>M.collect(p));if(!r)return;
+ save();if(deskOpen){deskOpen=false;drawTown();recenter()}else drawTown();counterCue('leaves');
  toast(supplies[r[0]]+' +'+r[1]+'　饼干粉 +'+r[2])
 }
 function marketDialog(title,desc,actions,label='返回店铺',fn=null,id=shop){

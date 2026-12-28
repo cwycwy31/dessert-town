@@ -56,10 +56,11 @@
 #townStage:active{cursor:grabbing}
 #town header{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;width:100%;height:72px;gap:9px;padding:13px 12px 9px}
 #town.inPark header{pointer-events:none}
-#town header .audio,#town #wardrobe,#town .stash{display:flex;align-items:center;justify-content:center;background:#fff2cd;border:2px solid #c67f3b;border-radius:14px;color:#703915;font-weight:850;height:39px;gap:7px;font-size:17px;box-shadow:0 3px 0 #9f5929,0 5px 4px #6b401738}
-#town .stash{flex:1;padding:0 5px;min-width:0}
+#town header .audio,#town #wardrobe,#town .stash{display:flex;align-items:center;justify-content:center;background:#fff4d9;border:1.5px solid #c0854f;border-radius:21px;color:#613719;font-weight:800;height:35px;gap:5px;font-size:16px;box-shadow:0 2px 0 #b47740,0 4px 6px #5d38122b}
+#town .stash{flex:1;max-width:106px;padding:0 5px;min-width:0}
+#town .stash+.stash{margin-right:auto}
 #town header button{pointer-events:auto}
-#town #wardrobe{position:static;flex-direction:row;min-width:68px;padding:0 12px;gap:3px;background:#e37837;border-color:#fff0ba;color:#fff;font-size:21px;height:44px}
+#town #wardrobe{position:static;flex-direction:row;min-width:68px;padding:0 12px;gap:3px;background:#d95b42;border:2px solid #ffecc3;color:#fff;font-size:18px;height:39px}
 #wardrobe span{font-size:14px}
 #town header .audio{width:44px;height:44px}
 #town header .gear{stroke-width:2.3;width:25px;height:25px}
@@ -70,18 +71,18 @@
 #town .doubloon:after{content:"";width:5px;height:10px;position:absolute;left:6px;top:4px;border-radius:2px;background:#e69421}
 #town.inPark :is(#ledgerBack,#townNav),#town:not(.inPark) :is(#wardrobe,#pier),#town.placing #pier{display:none}
 #town #ledgerBack{order:-1;font-size:15px;min-width:66px;height:44px}
-#town #pier{position:absolute;bottom:13px;left:8px;right:8px;height:79px;display:grid;grid-template-columns:repeat(4,1fr) 1.97fr;gap:1px;padding:6px;background:#fff2cc;border-radius:18px;border:2px solid #c07837;box-shadow:0 4px #9a5731,0 6px 8px #75472c4d}
+#town #pier{position:absolute;bottom:17px;left:10px;right:10px;height:65px;display:grid;grid-template-columns:repeat(4,1fr) 1.78fr;gap:2px;align-items:center;padding:3px 6px 5px;background:#fff2cf;border-radius:21px;border:2px solid #edbb78;box-shadow:0 3px #ae693e,0 5px 7px #6941224a}
 #town.placing #pier{display:none}
-#pier button{display:flex;flex-direction:column;align-items:center;justify-content:center;background:none;color:#75421d;border-radius:10px;font-size:13px;gap:2px;font-weight:800}
+#pier button{display:flex;flex-direction:column;align-items:center;justify-content:center;background:none;color:#75421d;border-radius:15px;font-size:12px;gap:0;height:53px;font-weight:800}
 #pier button.active{background:#ffda92}
-#pier svg{width:34px;height:34px;stroke:#8b4e29;stroke-width:2.1;stroke-linejoin:round}
-#town #pier #trade{background:#629d35;box-shadow:0 3px #39732a;color:white;border:2px solid #50832c;gap:2px;margin:0 0 3px 3px;border-radius:12px;line-height:1.3}
-#town #trade b{font-size:16px;white-space:nowrap}
+#pier svg{width:32px;height:32px;stroke:#8b4e29;stroke-width:2.1;stroke-linejoin:round}
+#town #pier #trade{background:#398766;box-shadow:0 3px #285e43;color:white;border:0;gap:0;margin:0 0 2px 2px;border-radius:16px;line-height:1.3;height:50px}
+#town #trade b{font-size:15px;white-space:nowrap}
 #town #trade small{color:#fff7dd;font-size:11px;display:flex;align-items:center;font-weight:700}
 #town #trade img,#town #trade svg{width:17px;height:17px;margin-right:2px;object-fit:contain}
 #town #trade img{margin-left:5px}
-#town #counterDesk,#town #buildShelf,#town #editBar{position:absolute;left:8px;right:8px;bottom:101px;padding:10px 13px 12px;background:#fff5db;border:2px solid #cd8c48;border-radius:15px;box-shadow:0 3px #ac652f}
-#town #editBar{bottom:16px;display:flex;align-items:center;gap:6px}
+#town #counterDesk,#town #buildShelf,#town #editBar{position:absolute;left:8px;right:8px;bottom:90px;padding:8px 12px 9px;background:#fff5db;border:2px solid #cd8c48;border-radius:15px;box-shadow:0 3px #ac652f}
+ #town #editBar{bottom:17px;display:flex;align-items:center;gap:6px}
 #editBar div{flex:1}
 #editBar b,#editBar small{display:block}
 #town #editBar small{font-size:12px;color:#517635;line-height:1.4}
@@ -96,12 +97,12 @@
 #town .buildTop small{color:#885125;font-size:12px}
 #closeShelf{height:42px;width:42px;font-size:25px}
 .buildList{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#cc8947 #ffefd2;gap:5px;padding-bottom:2px}
-.buildList button{display:flex;flex-direction:column;flex:none;align-items:center;justify-content:space-between;min-width:77px;min-height:105px;gap:3px;touch-action:pan-x;font-size:13px;background:#fce8bf;padding:6px 5px;border-radius:9px}
+.buildList button{display:flex;flex-direction:column;flex:none;align-items:center;justify-content:space-between;width:63px;min-height:72px;gap:1px;touch-action:pan-x;font-size:12px;font-weight:700;padding:0 3px 4px}
 #town .buildList small{font-size:11px;color:#915d2b}
  .buildList::-webkit-scrollbar{height:4px}
 .buildList::-webkit-scrollbar-thumb{background:#cc8947;border-radius:4px}
-.buildList img{width:62px;height:58px;object-fit:contain;pointer-events:none}
-.roadSample{width:36px;height:36px;background:conic-gradient(#ffe3a7 25%,#e9bd76 25% 50%,#ffdfa3 50% 75%,#efca85 75%);border:3px solid #bf8b42;border-radius:6px;transform:scaleY(.6) rotate(45deg);margin:12px}
+.buildList img{width:56px;height:49px;object-fit:contain;pointer-events:none}
+.roadSample{width:36px;height:36px;background:conic-gradient(#ffe3a7 25%,#e9bd76 25% 50%,#ffdfa3 50% 75%,#efca85 75%);border:3px solid #bf8b42;border-radius:6px;transform:scaleY(.6) rotate(45deg);margin:7px 10px}
 .saleGold{position:absolute;top:0;left:0;z-index:6;pointer-events:none;background:#fff5c1;padding:3px 9px;border-radius:10px;color:#9c4b15;font-weight:900}
 .townLinks{display:flex;justify-content:center;gap:10px}
 .townLinks button{min-height:41px;color:#8c4622;padding:0 6px}

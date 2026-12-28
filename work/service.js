@@ -14,17 +14,19 @@ function coinFlight(x,y,price){
  counterCue('coins')
 }
 function updateTimers(now=Date.now()){
- const m=progress.market;
+ const m=fieldState();
  const seconds=t=>Math.max(1,Math.ceil((t-now)/1000))+' 秒';
  for(const el of document.querySelectorAll('[data-grow]'))el.textContent=seconds(m.ripe);
  for(const el of document.querySelectorAll('[data-oven]')){
-  const job=m.queue[el.dataset.oven][0];el.textContent=job?seconds(job.end)+' 出炉':'烤箱空闲'
+  const job=progress.market.queue[el.dataset.oven][0];el.textContent=job?seconds(job.end)+' 出炉':'烤箱空闲'
  }
 }
-function walkPath(path,pos,look){
+function walkPath(path,pos,look,reverse=false){
  const i=Math.min(path.length-2,Math.floor(pos)),t=clampView(pos-i,0,1);
  const [u,v]=path[i].map((x,k)=>x+(path[i+1][k]-x)*t);
- return {u,v,look,h:(u>4&&u<7&&v>6.3&&v<10.7?.25:0)+.07*Math.abs(Math.sin(pos*5))}
+ const dx=path[i+1][0]-path[i][0],dy=path[i+1][1]-path[i][1];
+ const facing=((dx===1?0:dy===1?1:dx===-1?2:3)+(reverse?2:0))%4;
+ return {u,v,look,facing,step:Math.floor(pos*3)%2,h:.063*Math.abs(Math.sin(pos*5))}
 }
 function openStreet(m){
  if(!m||m.frame||view!=='town'||tab||document.hidden)return;
@@ -39,7 +41,7 @@ function openStreet(m){
    m.clock+=m.last?Math.min(200,t-m.last):0;m.last=t;
    const now=Date.now(),p=progress;
    if(!m.nextDue||now>=m.nextDue){
-    const ready=M.settle(p,now),ripe=!!p.market.crop&&p.market.ripe<=now;m.nextDue=now+185;
+    const ready=M.settle(p,now),ripe=G.fields.map(k=>{const b=fieldState(k);return b.crop&&b.ripe<=now?1:0}).join('');m.nextDue=now+185;
     if(ready.length||ripe!==m.ripe){
      m.ripe=ripe;
      if(ready.length){save();counterCue('oven')}
@@ -49,11 +51,19 @@ function openStreet(m){
    }
    m.people=[];
    if(!lowMotion.matches){
-    if(!m.walk)m.walk=G.route(m.scene,m.scene.doors.get('farm'));
-    const len=m.walk.length-1;
-    if(len>0)m.people.push(walkPath(m.walk,len-Math.abs(len-(m.clock/630+6)%(2*len)),2))
+    if(!m.walk){
+     const door=m.scene.doors.get('shop0');
+     const walk=G.route(m.scene,door);
+     const crossing=G.route(m.scene,[15,1],[-15,-8]);
+     m.walk=[walk,crossing]
+    }
+    m.walk.forEach((path,i)=>{
+     const len=path.length-1;if(len<1)return;
+     const at=m.clock/(i?615:720)+(i?25.8:10.1);
+     m.people.push(walkPath(path,len-Math.abs(len-at%(2*len)),i?1:2,at%(2*len)>len))
+    })
    }
-   for(let j=0;j<5;j++){
+   for(let j=0;j<1;j++){
     if(!p.built[j])continue;
     const g=m.agents.get(j);
     if(!g&&m.next[j]<=m.clock){

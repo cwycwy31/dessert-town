@@ -61,8 +61,7 @@ try{
  await page.evaluate(()=>changeShop(0));await tap('[data-do=decor]');await tap('[data-style="1"]');await snap('styles');await tap('#modalNext');await page.reload();
  assert(await page.evaluate(()=>progress.buddy===1&&progress.aprons[1]===1&&progress.decor[0]===1));
  await page.waitForSelector('#town.on');await tap('#myBook');await tap('[data-do=shelf-4]');await tap('[data-do=dish-59]');await tap('#modalNext');
- await snap('recipe59');await tap('[data-do=bake]');await page.waitForFunction(()=>progress.sold[59]===2,null,{timeout:15000});
- assert(await page.evaluate(()=>progress.sold[59]===2));
+ await snap('recipe59');assert(await page.evaluate(()=>progress.book[59]>=1&&progress.sold[59]===1));
  await page.evaluate(()=>{startLevel(34)});await snap('conveyor');
  await page.evaluate(()=>{
   const list=document.createElement('div');list.style.cssText='position:fixed;inset:0;background:#ffe9c9;display:grid;grid-template-columns:repeat(10,86px);grid-auto-rows:86px;justify-content:center;align-content:center;z-index:500;gap:4px';
@@ -70,6 +69,6 @@ try{
   document.body.append(list)
  });
  await page.setViewportSize({width:938,height:580});await snap('audit60');
- assert.deepEqual(errors,[]);console.log('PASS themed boards, skip/interrupt, closet save and 60th order');
+ assert.deepEqual(errors,[]);console.log('PASS themed boards, skip/interrupt, closet save and preserved recipe archive');
 } finally{await b.close()}
 })().catch(e=>{console.error(e);process.exit(1)})

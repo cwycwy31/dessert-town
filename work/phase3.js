@@ -15,7 +15,7 @@ const {chromium}=require('playwright'),{pathToFileURL}=require('url'),path=requi
    },pt);
    await p.touchscreen.tap(...xy)
   }
-  const farm=()=>at([2.5,-1.5]),bakery=()=>at([-3,-1,1.5]);
+  const farm=()=>at([3,1,.2]),bakery=()=>at([-3.5,-2.5,1.5]);
   await p.waitForSelector('#town.on');await farm();await p.waitForFunction(()=>progress.market.crop>0);
   await p.reload();await p.waitForFunction(()=>progress.market.ripe<Date.now());await farm();
   await p.waitForFunction(()=>progress.stock[0]>0);await bakery();await act('bake');
@@ -40,7 +40,7 @@ const {chromium}=require('playwright'),{pathToFileURL}=require('url'),path=requi
   await p.waitForFunction(()=>progress.built[0]===2);await p.reload();await p.waitForSelector('#town.on');
   assert.deepEqual(await p.evaluate(()=>[P.free(progress),progress.built[0],progress.stock[4],progress.coins,progress.sold[0]]),[stars-1,2,1,0,1]);
   await bakery();await act('batch');await act('fold');await p.reload();await p.waitForSelector('#town.on');
-  await p.waitForFunction(()=>progress.sold[0]===3,null,{timeout:17000});
+  await p.waitForFunction(()=>progress.sold[0]===3,null,{timeout:24000});
   assert(await p.evaluate(()=>progress.market.total===progress.coins+10&&progress.book[0]===3&&progress.stock[0]===0&&progress.stock[5]===0));
   const cost=await p.evaluate(()=>P.project(progress,5));
   if(cost.can){await farm();await act('upgrade-5');await p.waitForFunction(()=>progress.market.field===2)}

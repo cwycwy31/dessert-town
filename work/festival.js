@@ -1,10 +1,13 @@
 'use strict';
 const C=window.DessertCore, $=id=>document.getElementById(id);
 const names={berry:'草莓',lemon:'柠檬',mint:'薄荷糖',blueberry:'马卡龙',cookie:'饼干',candy:'紫莓糖',jam:'果酱',bake:'特殊糖',fruit:'樱桃',ice:'冰块',lock:'锁链',honey:'蜂蜜',box:'饼干箱',choco:'巧克力'};
-const total=C.LEVELS.length,progressKey='dessert-town-v3-island',wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const total=C.LEVELS.length,progressKey='dessert-town-orchard',wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const P=window.Pantry;
 let progress;
-try{const src=localStorage.getItem(progressKey)||localStorage.getItem(progressKey+'-backup')?progressKey:'dessert-town-progress';progress=P.read(localStorage,src,total)}catch{progress=P.migrate()}
+try{
+ const src=[progressKey,'dessert-town-v3-island','dessert-town-progress'].find(k=>localStorage.getItem(k)||localStorage.getItem(k+'-backup'));
+ progress=src?P.read(localStorage,src,total):P.migrate()
+}catch{progress=P.migrate()}
 function save(){try{P.write(localStorage,progressKey,progress)}catch{toast('浏览器未能保存，请勿关闭本页')}}
 let state=null,view='',drag=null,chapter=0,audio=null,toastHandle,hintHandle,countdownHandle,attention;
 const slots=$('slots'),pieces=$('piecesLayer'),deck=[],tools=[...document.querySelectorAll('[data-tool]')];

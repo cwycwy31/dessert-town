@@ -21,6 +21,7 @@ safeBind('visit',()=>visit());safeBind('events',()=>visit(3));safeBind('myRecipe
 
 function panelPic(i){$('modalIcon').style.setProperty('--icon','none');$('modalIcon').innerHTML=dessertArt(i,90)}
 function changeShop(i,j){
+ if(i!==0&&i!==5)return visit();
  shop=i;
  if(j!=null&&M.select(progress,i,j))save();
  order=M.menu(progress,i);deskOpen=true;
@@ -40,7 +41,8 @@ function drawTown(keep=false){
  const level=P.sum(progress.built)+progress.market.field-1;
  $('wardrobe').innerHTML='<span>Lv.</span>'+level;
  $('wardrobe').setAttribute('aria-label','小镇等级 '+level+'，查看伙伴');
- $('trade').innerHTML='<b>三消 · 第 '+nextStage()+' 关</b><small>'+svg('star')+' 星星 '+image('candy')+' 紫莓糖</small>';
+ $('trade').innerHTML='<b>三消 · 第 '+nextStage()+' 关</b><small>'+svg('star')+' '+image('candy')+'</small>';
+ $('trade').setAttribute('aria-label','三消第 '+nextStage()+' 关，奖励星星和紫莓糖');
  $('townNav').innerHTML=tab===0?'':counter.map((x,i)=>button('tab-'+i,pic([10,5,7,4,9][i],37)+x,'townTab'+(i===tab?' active':''))).join('');
  if(!tab){el.className='park';refreshDistrict(el);return}
  el.className='ledger';
@@ -48,6 +50,7 @@ function drawTown(keep=false){
 }
 function readStory(i){
  const p=progress,j=P.shopOf(i),can=P.unlocked(p,i),level=p.built[j]>=P.tier(i);
+ if(j!==0){modal(dishes[i],stories[i].story,'返回图鉴',null,1,'','<div class="records">制作 '+p.book[i]+' 份　售出 '+p.sold[i]+' 份</div>');panelPic(i);return}
  modal(dishes[i],stories[i].name+'\n'+(p.sold[i]?stories[i].story:stories[i].ask),
  can?'设为招牌':level?'去选关':'前往'+shops[j],!can&&level?openMap:()=>changeShop(j,can?i:undefined),1,'',
  '<div class="records">'+P.recipes[i].map(k=>supplies[k]).join(' + ')+(can?'':'<br>'+lockHint(i))+'<br>制作 '+p.book[i]+' 份　售出 '+p.sold[i]+' 份</div>'+button('book','返回图鉴','chip'));
@@ -83,8 +86,9 @@ $('details').addEventListener('click',e=>{if(e.target.closest('[data-do="book"]'
 function victoryLink(newDish){
  const q=Q.current(progress),go=$('modalNext'),extra=$('details'),id=state.id;
  $('extra').hidden=true;
- go.textContent=q.action==='upgrade'?(q.j===5||progress.built[q.j]?'回镇升级 · ':'回镇开店 · ')+siteName(q.j):'回到小镇';
- go.onclick=()=>{visit();if(q.action==='upgrade')inspectProject(q.j)};
+ const local=q.action==='upgrade'&&(q.j===0||q.j===5);
+ go.textContent=local?(q.j===5||progress.built[q.j]?'回镇升级 · ':'回镇开店 · ')+siteName(q.j):'回到小镇';
+ go.onclick=()=>{visit();if(local)inspectProject(q.j)};
  if(newDish>=10)extra.insertAdjacentHTML('beforeend','<div>新配方 · '+dishes[newDish]+'</div>');
  if(id<total){
   extra.insertAdjacentHTML('beforeend','<button class="chip" id="another">继续闯关</button>');
